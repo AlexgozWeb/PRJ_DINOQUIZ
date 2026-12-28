@@ -1,0 +1,20 @@
+{
+  "name": "Dino Quiz!",
+  "short_name": "Dino Quiz",
+  "description": "Mini gioco educativo sui dinosauri per bambini di 3-4 anni.",
+  "lang": "it",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#e4f4df",
+  "theme_color": "#6bcb77",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

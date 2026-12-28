@@ -1,0 +1,12 @@
+# Vercel CLI
+.vercel
+
+# File di sistema
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor e log
+.vscode/
+*.swp
+*.log
