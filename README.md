@@ -3,7 +3,7 @@
 Mini web app educativa statica pensata per bambini di 3–4 anni, con zero dipendenze esterne e zero backend, installabile come PWA con supporto offline completo e deploy statico su Vercel.
 
 ## Caratteristiche
-- **Landing page iniziale** con logo **Dino Quiz!** e menu (`Nuova partita`, `Opzioni`, `Crediti` — *Creato da AlexgozWeb*, con QR code dell'app a scomparsa). Quando si torna al menu durante una partita compare anche **Riprendi partita**.
+- **Landing page iniziale** con logo **Dino Quiz!** e menu (`Nuova partita`, `Opzioni`, `Crediti` — *Creato da AlexgozWeb*, con QR code dell'app a scomparsa — ed `Esci`, di colore distinto per uscire dall'app o aprire la schermata di saluto). Quando si torna al menu durante una partita compare anche **Riprendi partita**.
 - **3 tipi di quiz e 275 domande uniche** (`N001`–`N065`, `S001`–`S170`, `D001`–`D040`), con **ogni partita sempre composta da 3 numeriche (1–5) + 4 SÌ/NO + 3 Sinistra/Destra**, mischiate in ordine casuale non sequenziale e pescate **senza ripetizioni per categoria tra una partita e l'altra**:
   - **65 domande numeriche** (`1–5` su 13 soggetti, con pulsanti illustrati a mano + cifra sotto).
   - **170 domande SÌ / NO** su 12 scene cartoon `.webp`.

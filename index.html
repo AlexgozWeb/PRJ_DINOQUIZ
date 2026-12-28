@@ -267,6 +267,36 @@
     .menu-btn.new-secondary { background: var(--orange); color: #fff; }
     .menu-btn.options { background: var(--sky); color: #fff; }
     .menu-btn.credits { background: var(--sun); color: var(--ink); }
+    .menu-btn.exit {
+      background: var(--coral);
+      color: #fff;
+      margin-top: 6px;
+    }
+    .landing-title-pill h2 {
+      margin: 0;
+      font-size: clamp(1.7rem, 4.4vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+    .exit-dino-wrap {
+      width: 155px;
+      height: 165px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .exit-dino-wrap svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 5px 0 rgba(43, 41, 39, 0.16));
+    }
+    .exit-hint {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #6b6763;
+      line-height: 1.4;
+    }
 
     .home-btn {
       width: 52px;
@@ -1106,8 +1136,24 @@
         <button id="menu-new-game-btn" class="cartoon-btn menu-btn play" type="button">▶ Nuova partita</button>
         <button id="menu-options-btn" class="cartoon-btn menu-btn options" type="button">⚙️ Opzioni</button>
         <button id="menu-credits-btn" class="cartoon-btn menu-btn credits" type="button">⭐ Crediti</button>
+        <button id="menu-exit-btn" class="cartoon-btn menu-btn exit" type="button">🚪 Esci</button>
       </nav>
-      <div class="app-version" data-app-version>Versione v1.0.6</div>
+      <div class="app-version" data-app-version>Versione v1.0.7</div>
+    </div>
+  </section>
+
+  <!-- SCHERMATA DI SALUTO / USCITA -->
+  <section id="exit-screen" class="landing-screen is-hidden" aria-label="Uscita da Dino Quiz">
+    <div class="cartoon-card landing-card">
+      <div id="exit-dino-slot" class="exit-dino-wrap" aria-hidden="true"></div>
+      <div class="landing-title-pill">
+        <h2>Ciao ciao! 👋</h2>
+      </div>
+      <p class="landing-subtitle">Alla prossima avventura con i dinosauri! 🦖</p>
+      <p class="exit-hint">Puoi chiudere questa scheda o premere il tasto Home del dispositivo.</p>
+      <nav class="landing-menu" aria-label="Torna all'app">
+        <button id="exit-return-btn" class="cartoon-btn menu-btn play" type="button">Torna a Dino Quiz! 🦖</button>
+      </nav>
     </div>
   </section>
 
@@ -1352,7 +1398,7 @@
       <img src="./icon.svg" alt="Logo Dino Quiz!" class="credits-logo" draggable="false" />
       <h2 style="margin:0; font-size:1.85rem;">Dino Quiz! 🦖</h2>
       <div class="credits-author">Creato da AlexgozWeb</div>
-      <div class="app-version" data-app-version>Versione v1.0.6</div>
+      <div class="app-version" data-app-version>Versione v1.0.7</div>
       <button id="credits-qr-toggle" class="cartoon-btn credits-qr-toggle" type="button" aria-expanded="false" aria-controls="credits-qr-box">📱 Mostra QR code dell’app ▾</button>
       <div id="credits-qr-box" class="credits-qr-box is-hidden">
         <img src="./qrcode-dinoquiz.png" alt="QR code per aprire Dino Quiz!" class="credits-qr-img" draggable="false" />
@@ -1366,7 +1412,7 @@
   <script src="./images-config.js"></script>
   <script src="./questions.js"></script>
   <script>
-    const APP_VERSION = 'v1.0.6';
+    const APP_VERSION = 'v1.0.7';
 
     // =========================================================================
     // 1. AUDIO SINTETIZZATO (Web Audio API) E VOCE ITALIANA (Web Speech API)
@@ -1614,6 +1660,7 @@
     let isVoiceSpeaking = false;
     let musicStarted = false;
     let musicUnlockAttached = false;
+    let isExited = false;
 
     const bgMusicEl = document.getElementById('bg-music');
     const musicToggleBtn = document.getElementById('music-toggle-btn');
@@ -1698,7 +1745,7 @@
     }
 
     function tryStartBgMusic() {
-      if (!bgMusicEl) return;
+      if (!bgMusicEl || isExited) return;
       applyMusicState();
       if (!musicPrefs.enabled || musicPrefs.volume <= 0) {
         try { bgMusicEl.pause(); } catch (e) {}
@@ -1712,6 +1759,11 @@
         const p = bgMusicEl.play();
         if (p && typeof p.then === 'function') {
           p.then(() => {
+            if (isExited) {
+              try { bgMusicEl.pause(); } catch (e) {}
+              musicStarted = false;
+              return;
+            }
             musicStarted = true;
             removeMusicUnlockListeners();
           }).catch(() => {
@@ -2558,6 +2610,10 @@
     const menuNewGameBtn = document.getElementById('menu-new-game-btn');
     const menuOptionsBtn = document.getElementById('menu-options-btn');
     const menuCreditsBtn = document.getElementById('menu-credits-btn');
+    const exitScreen = document.getElementById('exit-screen');
+    const exitDinoSlot = document.getElementById('exit-dino-slot');
+    const menuExitBtn = document.getElementById('menu-exit-btn');
+    const exitReturnBtn = document.getElementById('exit-return-btn');
     const homeBtn = document.getElementById('home-btn');
     const gameOptionsBtn = document.getElementById('game-options-btn');
     const optionsModal = document.getElementById('options-modal');
@@ -2842,9 +2898,41 @@
       optionsModal.classList.remove('visible');
       creditsModal.classList.remove('visible');
       reviewModal.classList.remove('visible');
+      if (exitScreen) exitScreen.classList.add('is-hidden');
       gameScreen.classList.add('is-hidden');
       landingScreen.classList.remove('is-hidden');
       syncLandingMenu();
+    }
+
+    function exitApp() {
+      isExited = true;
+      removeMusicUnlockListeners();
+      clearNextTimer();
+      stopSpeechNow();
+      try {
+        if (bgMusicEl) bgMusicEl.pause();
+      } catch (e) {}
+      musicStarted = false;
+      winModal.classList.remove('visible');
+      optionsModal.classList.remove('visible');
+      creditsModal.classList.remove('visible');
+      reviewModal.classList.remove('visible');
+      landingScreen.classList.add('is-hidden');
+      gameScreen.classList.add('is-hidden');
+      if (exitDinoSlot) {
+        exitDinoSlot.innerHTML = renderDinoVisual('happy', 3);
+      }
+      if (exitScreen) {
+        exitScreen.classList.remove('is-hidden');
+      }
+      // Tenta la chiusura diretta (funziona in PWA standalone o schede aperte da script)
+      try { window.close(); } catch (e) {}
+    }
+
+    function returnFromExit() {
+      isExited = false;
+      showLanding();
+      tryStartBgMusic();
     }
 
     function resumeGame() {
@@ -3236,6 +3324,8 @@
     menuNewGameBtn.addEventListener('click', enterGame);
     menuOptionsBtn.addEventListener('click', openOptionsModal);
     menuCreditsBtn.addEventListener('click', openCreditsModal);
+    if (menuExitBtn) menuExitBtn.addEventListener('click', exitApp);
+    if (exitReturnBtn) exitReturnBtn.addEventListener('click', returnFromExit);
     homeBtn.addEventListener('click', showLanding);
     gameOptionsBtn.addEventListener('click', openOptionsModal);
     optionsCloseBtn.addEventListener('click', closeOptionsModal);
@@ -3376,7 +3466,7 @@
       if (!bgMusicEl) return;
       if (document.hidden) {
         try { bgMusicEl.pause(); } catch (e) {}
-      } else if (musicPrefs.enabled && musicPrefs.volume > 0) {
+      } else if (!isExited && musicPrefs.enabled && musicPrefs.volume > 0) {
         tryStartBgMusic();
       }
     });
