@@ -3,7 +3,7 @@
 Mini web app educativa statica pensata per bambini di 3–4 anni, con zero dipendenze esterne e zero backend, installabile come PWA con supporto offline completo e deploy statico su Vercel.
 
 ## Caratteristiche
-- **Landing page iniziale** con logo **Dino Quiz!** e menu (`Nuova partita`, `Opzioni`, `Crediti` — *Creato da AlexgozWeb*). Quando si torna al menu durante una partita compare anche **Riprendi partita**.
+- **Landing page iniziale** con logo **Dino Quiz!** e menu (`Nuova partita`, `Opzioni`, `Crediti` — *Creato da AlexgozWeb*, con QR code dell'app a scomparsa). Quando si torna al menu durante una partita compare anche **Riprendi partita**.
 - **3 tipi di quiz e 275 domande uniche** (`N001`–`N065`, `S001`–`S170`, `D001`–`D040`), con **ogni partita sempre composta da 3 numeriche (1–5) + 4 SÌ/NO + 3 Sinistra/Destra**, mischiate in ordine casuale non sequenziale e pescate **senza ripetizioni per categoria tra una partita e l'altra**:
   - **65 domande numeriche** (`1–5` su 13 soggetti, con pulsanti illustrati a mano + cifra sotto).
   - **170 domande SÌ / NO** su 12 scene cartoon `.webp`.
@@ -22,7 +22,7 @@ Mini web app educativa statica pensata per bambini di 3–4 anni, con zero dipen
 - `index.html` — Solo motore dell'app, grafica UI, dinosauri laterali, assistente vocale e meta tag PWA.
 - `questions.js` — Tutte le 275 domande e risposte (`countSubjects`, `yesNo`, `leftRight`).
 - `images-config.js` — Tutti i collegamenti alle immagini (`scenes`, `lrScenes`, `items`, `itemBackgrounds`, `hands`, `audio`, `dinos` opzionale, `questionOverrides` opzionale).
-- `sw.js` — Service Worker per funzionamento offline completo (`60` risorse precache).
+- `sw.js` — Service Worker per funzionamento offline completo (`61` risorse precache).
 - `images/scenes/` — Le 12 illustrazioni cartoon WebP (`800×500`) delle domande SÌ/NO.
 - `images/lr/` — Le 20 illustrazioni animate WebP (`16:9`, loop continuo) delle domande Sinistra/Destra.
 - `images/items/` — Le 13 icone degli oggetti da contare (12 `.svg` + `cosciotti.png`).

@@ -1,11 +1,12 @@
 /* Service Worker di Dino Quiz! per funzionamento completo offline */
-const CACHE_NAME = 'dino-quiz-v8';
+const CACHE_NAME = 'dino-quiz-v9';
 
 const PRECACHE_URLS = [
   './',
   './index.html',
   './manifest.json',
   './icon.svg',
+  './qrcode-dinoquiz.png',
   './icons/icon-180.png',
   './icons/icon-192.png',
   './icons/icon-512.png',
