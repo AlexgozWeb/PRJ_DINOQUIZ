@@ -90,7 +90,7 @@ window.DINO_QUESTIONS = {
     ['Il Triceratopo camminava su quattro zampe?', 'SI', 'triceratops'],
     ['I dinosauri mangiavano il gelato alla fragola?', 'NO', 'food'],
     ['Lo Pterodattilo volava in alto nel cielo?', 'SI', 'fly'],
-    ['Le uova di dinosauro sono quadrati?', 'NO', 'egg'],
+    ['Le uova di dinosauro sono quadrate?', 'NO', 'egg'],
     ['Il T-Rex aveva le braccia corte?', 'SI', 'trex'],
     ['I dinosauri si facevano i selfie?', 'NO', 'tech'],
     ['Il dinosauro in figura è nella vasca da bagno?', 'NO', 'water'],

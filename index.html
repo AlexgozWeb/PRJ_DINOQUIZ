@@ -11,7 +11,8 @@
   <meta name="apple-mobile-web-app-title" content="Dino Quiz!" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png" />
   <title>Dino Quiz! 🦖</title>
   <style>
     :root {
@@ -192,10 +193,186 @@
       background: #d6dce0;
       color: #555;
     }
-    .voice-divider {
-      border-top: 2.5px dashed #d7d2c5;
-      margin: 2px 0;
+    .is-hidden { display: none !important; }
+
+    /* Landing page / Menu principale */
+    .landing-screen {
+      position: relative;
+      z-index: 10;
+      min-height: 100dvh;
+      width: 100%;
+      padding: 20px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
+    .landing-card {
+      width: 100%;
+      max-width: 440px;
+      padding: 28px 22px 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      text-align: center;
+      animation: popIn 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .landing-logo {
+      width: clamp(130px, 34vw, 175px);
+      height: auto;
+      display: block;
+      border-radius: 34px;
+      filter: drop-shadow(0 6px 0 rgba(43, 41, 39, 0.18));
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+    .landing-title-pill {
+      background: var(--sun);
+      border: 4px solid var(--ink);
+      border-radius: 999px;
+      padding: 8px 28px;
+      box-shadow: 0 5px 0 var(--ink);
+    }
+    .landing-title-pill h1 {
+      margin: 0;
+      font-size: clamp(1.85rem, 4.8vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+    .landing-subtitle {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #555;
+    }
+    .landing-menu {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 4px;
+    }
+    .menu-btn {
+      width: 100%;
+      border-radius: 999px;
+      padding: 14px 22px;
+      font-size: clamp(1.2rem, 3vw, 1.45rem);
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .menu-btn.play { background: var(--leaf); color: #fff; }
+    .menu-btn.resume { background: var(--leaf); color: #fff; }
+    .menu-btn.new-secondary { background: var(--orange); color: #fff; }
+    .menu-btn.options { background: var(--sky); color: #fff; }
+    .menu-btn.credits { background: var(--sun); color: var(--ink); }
+
+    .home-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 999px;
+      background: var(--orange);
+      color: #fff;
+      font-size: 1.35rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Modali Opzioni e Crediti */
+    .overlay-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 85;
+      background: rgba(43, 41, 39, 0.52);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .overlay-modal.visible {
+      display: flex;
+    }
+    .options-card {
+      width: 100%;
+      max-width: 460px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      padding: 20px 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .opt-section {
+      background: #f7fbf5;
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .opt-section-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .credits-card {
+      width: 100%;
+      max-width: 400px;
+      padding: 24px 22px 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+      animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .credits-logo {
+      width: 96px;
+      height: 96px;
+      border-radius: 22px;
+      display: block;
+    }
+    .credits-author {
+      background: var(--sun);
+      border: 3.5px solid var(--ink);
+      border-radius: 18px;
+      padding: 12px 22px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      box-shadow: 0 4px 0 var(--ink);
+    }
+    .win-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+    .menu-back-btn {
+      background: var(--sun);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 14px 26px;
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+    .options-done-btn {
+      width: 100%;
+      background: var(--leaf);
+      color: #fff;
+      border-radius: 999px;
+      padding: 12px 20px;
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
     .volume-row {
       display: flex;
       align-items: center;
@@ -207,37 +384,21 @@
       cursor: pointer;
     }
     .volume-val {
-      min-width: 38px;
+      min-width: 42px;
       text-align: right;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
     }
     .top-bar { position: relative; }
-    .voice-panel {
-      position: absolute;
-      top: calc(100% + 10px);
-      right: 0;
-      z-index: 60;
-      width: min(320px, calc(100vw - 24px));
-      padding: 14px 16px;
-      display: none;
-      flex-direction: column;
-      gap: 11px;
-      background: var(--cream);
-      border: 4px solid var(--ink);
-      border-radius: 22px;
-      box-shadow: 0 7px 0 var(--ink);
-    }
-    .voice-panel.open {
-      display: flex;
-      animation: popIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-    }
     .voice-panel-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       font-weight: 800;
-      font-size: 1.05rem;
+      font-size: 1.2rem;
+    }
+    .modal-head-full {
+      width: 100%;
     }
     .voice-close-btn {
       width: 30px;
@@ -601,6 +762,11 @@
       margin: 0;
       font-size: clamp(1.8rem, 4vw, 2.5rem);
     }
+    .win-medal {
+      font-size: 3.4rem;
+      line-height: 1;
+      animation: bounceGrow 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
     .win-dinos {
       width: 100%;
       display: grid;
@@ -741,7 +907,24 @@
   <!-- Canvas coriandoli -->
   <canvas id="confetti-canvas"></canvas>
 
-  <div class="app-shell">
+  <!-- LANDING PAGE / MENU PRINCIPALE -->
+  <section id="landing-screen" class="landing-screen" aria-label="Menu principale Dino Quiz">
+    <div class="cartoon-card landing-card">
+      <img src="./icon.svg" alt="Logo Dino Quiz!" class="landing-logo" draggable="false" />
+      <div class="landing-title-pill">
+        <h1>Dino Quiz!</h1>
+      </div>
+      <p class="landing-subtitle">Il quiz dei dinosauri per piccoli esploratori! 🦖</p>
+      <nav class="landing-menu" aria-label="Menu principale">
+        <button id="menu-resume-game-btn" class="cartoon-btn menu-btn resume is-hidden" type="button">▶ Riprendi partita</button>
+        <button id="menu-new-game-btn" class="cartoon-btn menu-btn play" type="button">▶ Nuova partita</button>
+        <button id="menu-options-btn" class="cartoon-btn menu-btn options" type="button">⚙️ Opzioni</button>
+        <button id="menu-credits-btn" class="cartoon-btn menu-btn credits" type="button">⭐ Crediti</button>
+      </nav>
+    </div>
+  </section>
+
+  <div id="game-screen" class="app-shell is-hidden">
     <!-- HEADER -->
     <header class="top-bar">
       <div class="brand-pill">
@@ -766,43 +949,8 @@
           </svg>
         </button>
         <button id="music-toggle-btn" class="cartoon-btn music-btn" type="button" aria-label="Attiva o disattiva musica" title="Musica di sottofondo">🎵</button>
-        <button id="voice-settings-btn" class="cartoon-btn voice-btn" type="button" aria-label="Impostazioni audio e voce" aria-expanded="false" title="Impostazioni audio e voce">🎙️</button>
-      </div>
-
-      <!-- Pannello impostazioni audio e assistente di lettura -->
-      <div id="voice-panel" class="voice-panel" role="dialog" aria-label="Impostazioni audio e voce">
-        <div class="voice-panel-head">
-          <span>Audio e Voce</span>
-          <button id="voice-close-btn" class="voice-close-btn" type="button" aria-label="Chiudi">×</button>
-        </div>
-        <label class="voice-toggle-row" for="music-enabled-toggle">
-          <span>Musica di sottofondo</span>
-          <input id="music-enabled-toggle" type="checkbox" checked />
-        </label>
-        <label class="voice-field" for="music-volume-slider">
-          <span>Volume musica</span>
-          <div class="volume-row">
-            <input id="music-volume-slider" type="range" min="0" max="100" step="1" value="18" />
-            <span id="music-volume-value" class="volume-val">18%</span>
-          </div>
-        </label>
-        <div class="voice-divider"></div>
-        <label class="voice-toggle-row" for="auto-read-toggle">
-          <span>Leggi domande in automatico</span>
-          <input id="auto-read-toggle" type="checkbox" checked />
-        </label>
-        <div class="voice-field">
-          <span>Stile della voce</span>
-          <div class="voice-style-row">
-            <button id="style-playful-btn" class="voice-style-btn active" type="button">Voce simpatica 🦖</button>
-            <button id="style-calm-btn" class="voice-style-btn" type="button">Voce calma 😊</button>
-          </div>
-        </div>
-        <label class="voice-field" for="voice-select">
-          <span>Voce italiana</span>
-          <select id="voice-select" class="voice-select"></select>
-        </label>
-        <button id="voice-test-btn" class="cartoon-btn voice-test-btn" type="button">Prova voce 🔊</button>
+        <button id="game-options-btn" class="cartoon-btn voice-btn" type="button" aria-label="Opzioni" title="Opzioni">⚙️</button>
+        <button id="home-btn" class="cartoon-btn home-btn" type="button" aria-label="Torna al menu principale" title="Menu principale">🏠</button>
       </div>
     </header>
 
@@ -873,6 +1021,7 @@
   <!-- MODALE DI FINE PARTITA -->
   <div id="win-modal" class="win-modal" role="dialog" aria-modal="true" aria-labelledby="win-title">
     <div class="cartoon-card win-card">
+      <div id="win-medal" class="win-medal" aria-hidden="true">🏆</div>
       <h2 id="win-title">Evviva! Partita finita! 🎉</h2>
       <p id="win-summary" style="margin:0; font-size:1.3rem; font-weight:700; color:#555;"></p>
       <div class="win-dinos">
@@ -887,7 +1036,101 @@
           <span id="win-grumpy-lvl" class="dino-lvl-tag"></span>
         </div>
       </div>
-      <button id="restart-btn" class="cartoon-btn restart-btn" type="button">Gioca ancora! 🦖</button>
+      <div class="win-actions">
+        <button id="restart-btn" class="cartoon-btn restart-btn" type="button">Gioca ancora! 🦖</button>
+        <button id="win-menu-btn" class="cartoon-btn menu-back-btn" type="button">Menu principale 🏠</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE OPZIONI (VOCE, SUONI, MUSICA) -->
+  <div id="options-modal" class="overlay-modal" role="dialog" aria-modal="true" aria-labelledby="options-title">
+    <div class="cartoon-card options-card">
+      <div class="voice-panel-head">
+        <span id="options-title">⚙️ Opzioni</span>
+        <button id="options-close-btn" class="voice-close-btn" type="button" aria-label="Chiudi">×</button>
+      </div>
+
+      <!-- Voce -->
+      <div class="opt-section">
+        <div class="opt-section-title">🗣️ Voce</div>
+        <label class="voice-toggle-row" for="voice-enabled-toggle">
+          <span>Attiva voce</span>
+          <input id="voice-enabled-toggle" type="checkbox" checked />
+        </label>
+        <label class="voice-field" for="voice-volume-slider">
+          <span>Volume voce</span>
+          <div class="volume-row">
+            <input id="voice-volume-slider" type="range" min="0" max="100" step="1" value="100" />
+            <span id="voice-volume-value" class="volume-val">100%</span>
+          </div>
+        </label>
+        <label class="voice-toggle-row" for="auto-read-toggle">
+          <span>Leggi domande in automatico</span>
+          <input id="auto-read-toggle" type="checkbox" checked />
+        </label>
+        <div class="voice-field">
+          <span>Stile della voce</span>
+          <div class="voice-style-row">
+            <button id="style-playful-btn" class="voice-style-btn active" type="button">Voce simpatica 🦖</button>
+            <button id="style-calm-btn" class="voice-style-btn" type="button">Voce calma 😊</button>
+          </div>
+        </div>
+        <label class="voice-field" for="voice-select">
+          <span>Voce italiana</span>
+          <select id="voice-select" class="voice-select"></select>
+        </label>
+        <button id="voice-test-btn" class="cartoon-btn voice-test-btn" type="button">Prova voce 🔊</button>
+      </div>
+
+      <!-- Suoni -->
+      <div class="opt-section">
+        <div class="opt-section-title">🔔 Suoni</div>
+        <label class="voice-toggle-row" for="sfx-enabled-toggle">
+          <span>Attiva suoni</span>
+          <input id="sfx-enabled-toggle" type="checkbox" checked />
+        </label>
+        <label class="voice-field" for="sfx-volume-slider">
+          <span>Volume suoni</span>
+          <div class="volume-row">
+            <input id="sfx-volume-slider" type="range" min="0" max="100" step="1" value="80" />
+            <span id="sfx-volume-value" class="volume-val">80%</span>
+          </div>
+        </label>
+        <button id="sfx-test-btn" class="cartoon-btn voice-test-btn" type="button">Prova suono 🔔</button>
+      </div>
+
+      <!-- Musica di sottofondo -->
+      <div class="opt-section">
+        <div class="opt-section-title">🎵 Musica di sottofondo</div>
+        <label class="voice-toggle-row" for="music-enabled-toggle">
+          <span>Attiva musica</span>
+          <input id="music-enabled-toggle" type="checkbox" checked />
+        </label>
+        <label class="voice-field" for="music-volume-slider">
+          <span>Volume musica</span>
+          <div class="volume-row">
+            <input id="music-volume-slider" type="range" min="0" max="100" step="1" value="18" />
+            <span id="music-volume-value" class="volume-val">18%</span>
+          </div>
+        </label>
+      </div>
+
+      <button id="options-done-btn" class="cartoon-btn options-done-btn" type="button">Salva e chiudi</button>
+    </div>
+  </div>
+
+  <!-- MODALE CREDITI -->
+  <div id="credits-modal" class="overlay-modal" role="dialog" aria-modal="true" aria-labelledby="credits-title">
+    <div class="cartoon-card credits-card">
+      <div class="voice-panel-head modal-head-full">
+        <span id="credits-title">⭐ Crediti</span>
+        <button id="credits-close-btn" class="voice-close-btn" type="button" aria-label="Chiudi">×</button>
+      </div>
+      <img src="./icon.svg" alt="Logo Dino Quiz!" class="credits-logo" draggable="false" />
+      <h2 style="margin:0; font-size:1.85rem;">Dino Quiz! 🦖</h2>
+      <div class="credits-author">Creato da AlexgozWeb</div>
+      <button id="credits-back-btn" class="cartoon-btn options-done-btn" type="button">Torna indietro</button>
     </div>
   </div>
 
@@ -907,10 +1150,40 @@
       return audioCtx;
     }
 
+    // Preferenze effetti sonori (SFX) salvate sul dispositivo
+    const SFX_PREFS_KEY = 'dinoquiz_sfx_prefs';
+    const DEFAULT_SFX_PREFS = { enabled: true, volume: 0.8 };
+    let sfxPrefs = loadSfxPrefs();
+
+    function loadSfxPrefs() {
+      try {
+        const raw = localStorage.getItem(SFX_PREFS_KEY);
+        if (!raw) return { ...DEFAULT_SFX_PREFS };
+        const parsed = JSON.parse(raw);
+        const vol = typeof parsed.volume === 'number' && !Number.isNaN(parsed.volume)
+          ? Math.max(0, Math.min(1, parsed.volume))
+          : DEFAULT_SFX_PREFS.volume;
+        return {
+          enabled: typeof parsed.enabled === 'boolean' ? parsed.enabled : true,
+          volume: vol
+        };
+      } catch (e) {
+        return { ...DEFAULT_SFX_PREFS };
+      }
+    }
+
+    function saveSfxPrefs() {
+      try {
+        localStorage.setItem(SFX_PREFS_KEY, JSON.stringify(sfxPrefs));
+      } catch (e) {}
+    }
+
     function playHappySound() {
       try {
+        if (!sfxPrefs.enabled || sfxPrefs.volume <= 0) return;
         const ctx = getAudioCtx();
         if (!ctx) return;
+        const peak = Math.max(0.002, 0.18 * sfxPrefs.volume);
         const notes = [523.25, 659.25, 783.99, 1046.5];
         const now = ctx.currentTime;
         notes.forEach((freq, i) => {
@@ -919,7 +1192,7 @@
           osc.type = 'triangle';
           osc.frequency.setValueAtTime(freq, now + i * 0.08);
           gain.gain.setValueAtTime(0.001, now + i * 0.08);
-          gain.gain.exponentialRampToValueAtTime(0.18, now + i * 0.08 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(peak, now + i * 0.08 + 0.02);
           gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.28);
           osc.connect(gain);
           gain.connect(ctx.destination);
@@ -931,15 +1204,17 @@
 
     function playGrumpySound() {
       try {
+        if (!sfxPrefs.enabled || sfxPrefs.volume <= 0) return;
         const ctx = getAudioCtx();
         if (!ctx) return;
+        const peak = Math.max(0.002, 0.09 * sfxPrefs.volume);
         const now = ctx.currentTime;
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = 'sawtooth';
         osc.frequency.setValueAtTime(220, now);
         osc.frequency.exponentialRampToValueAtTime(140, now + 0.28);
-        gain.gain.setValueAtTime(0.09, now);
+        gain.gain.setValueAtTime(peak, now);
         gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
         osc.connect(gain);
         gain.connect(ctx.destination);
@@ -950,15 +1225,17 @@
 
     function playHintSound() {
       try {
+        if (!sfxPrefs.enabled || sfxPrefs.volume <= 0) return;
         const ctx = getAudioCtx();
         if (!ctx) return;
+        const peak = Math.max(0.002, 0.11 * sfxPrefs.volume);
         const now = ctx.currentTime;
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = 'sine';
         osc.frequency.setValueAtTime(440, now);
         osc.frequency.exponentialRampToValueAtTime(587.33, now + 0.14);
-        gain.gain.setValueAtTime(0.11, now);
+        gain.gain.setValueAtTime(peak, now);
         gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
         osc.connect(gain);
         gain.connect(ctx.destination);
@@ -967,9 +1244,39 @@
       } catch (e) {}
     }
 
+    function playChampionFanfare() {
+      try {
+        if (!sfxPrefs.enabled || sfxPrefs.volume <= 0) return;
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const peak = Math.max(0.002, 0.2 * sfxPrefs.volume);
+        const seq = [
+          { f: 523.25, t: 0.00, d: 0.14 },
+          { f: 659.25, t: 0.11, d: 0.14 },
+          { f: 783.99, t: 0.22, d: 0.14 },
+          { f: 1046.5, t: 0.34, d: 0.42 },
+          { f: 783.99, t: 0.34, d: 0.42 }
+        ];
+        const now = ctx.currentTime;
+        seq.forEach(({ f, t, d }) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(f, now + t);
+          gain.gain.setValueAtTime(0.001, now + t);
+          gain.gain.exponentialRampToValueAtTime(peak, now + t + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + t + d);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + t);
+          osc.stop(now + t + d + 0.03);
+        });
+      } catch (e) {}
+    }
+
     // Preferenze assistente vocale salvate sul dispositivo
     const VOICE_PREFS_KEY = 'dinoquiz_voice_prefs';
-    const DEFAULT_VOICE_PREFS = { autoRead: true, style: 'playful', voiceURI: '' };
+    const DEFAULT_VOICE_PREFS = { enabled: true, volume: 1.0, autoRead: true, style: 'playful', voiceURI: '' };
     let voicePrefs = loadVoicePrefs();
     let cachedVoices = [];
     let speakDelayTimer = null;
@@ -983,7 +1290,12 @@
         const raw = localStorage.getItem(VOICE_PREFS_KEY);
         if (!raw) return { ...DEFAULT_VOICE_PREFS };
         const parsed = JSON.parse(raw);
+        const vol = typeof parsed.volume === 'number' && !Number.isNaN(parsed.volume)
+          ? Math.max(0, Math.min(1, parsed.volume))
+          : DEFAULT_VOICE_PREFS.volume;
         return {
+          enabled: typeof parsed.enabled === 'boolean' ? parsed.enabled : true,
+          volume: vol,
           autoRead: typeof parsed.autoRead === 'boolean' ? parsed.autoRead : true,
           style: parsed.style === 'calm' ? 'calm' : 'playful',
           voiceURI: typeof parsed.voiceURI === 'string' ? parsed.voiceURI : ''
@@ -1167,6 +1479,7 @@
     function speakText(text, opts = {}) {
       try {
         if (!('speechSynthesis' in window) || !text) return;
+        if (!opts.force && (!voicePrefs.enabled || voicePrefs.volume <= 0)) return;
         if (speakDelayTimer) {
           clearTimeout(speakDelayTimer);
           speakDelayTimer = null;
@@ -1194,6 +1507,8 @@
             }
             if (typeof opts.pitch === 'number') utter.pitch = opts.pitch;
             if (typeof opts.rate === 'number') utter.rate = opts.rate;
+            const targetVol = voicePrefs.volume > 0 ? voicePrefs.volume : 1;
+            utter.volume = Math.max(0, Math.min(1, targetVol));
 
             utter.onstart = () => setSpeakingVisual(true);
             utter.onend = () => setSpeakingVisual(false);
@@ -1474,7 +1789,7 @@
       const cfg = window.DINO_IMAGES || {};
       const overrides = cfg.questionOverrides || {};
       const scenes = cfg.scenes || {};
-      const src = overrides[q.text] || scenes[q.scene] || `./images/scenes/${q.scene}.png`;
+      const src = overrides[q.text] || scenes[q.scene] || `./images/scenes/${q.scene}.webp`;
       return `<img class="scene-img" src="${src}" alt="" draggable="false" />`;
     }
 
@@ -1503,6 +1818,7 @@
       for (let n = 1; n <= 10; n++) {
         const qText = typeof subj.ask === 'function' ? subj.ask(n) : subj.question;
         NUMERIC_QUESTIONS.push({
+          id: `num:${subj.key}:${n}`,
           type: 'num',
           answer: n,
           itemKey: subj.key,
@@ -1512,6 +1828,7 @@
     }
 
     const YESNO_QUESTIONS = YESNO_DATA.map(([text, answer, scene]) => ({
+      id: `yn:${text}`,
       type: 'yn',
       answer,
       scene,
@@ -1530,6 +1847,8 @@
     let grumpyCount = 0;
     let answeredCurrent = false;
     let nextQuestionTimer = null;
+    let hasActiveGame = false;
+    let pendingAdvanceAfterPause = false;
 
     function clearNextTimer() {
       if (nextQuestionTimer) {
@@ -1552,23 +1871,44 @@
     const yesnoZone = document.getElementById('yesno-zone');
     const btnYes = document.getElementById('btn-yes');
     const btnNo = document.getElementById('btn-no');
+    const landingScreen = document.getElementById('landing-screen');
+    const gameScreen = document.getElementById('game-screen');
+    const menuResumeGameBtn = document.getElementById('menu-resume-game-btn');
+    const menuNewGameBtn = document.getElementById('menu-new-game-btn');
+    const menuOptionsBtn = document.getElementById('menu-options-btn');
+    const menuCreditsBtn = document.getElementById('menu-credits-btn');
+    const homeBtn = document.getElementById('home-btn');
+    const gameOptionsBtn = document.getElementById('game-options-btn');
+    const optionsModal = document.getElementById('options-modal');
+    const optionsCloseBtn = document.getElementById('options-close-btn');
+    const optionsDoneBtn = document.getElementById('options-done-btn');
+    const creditsModal = document.getElementById('credits-modal');
+    const creditsCloseBtn = document.getElementById('credits-close-btn');
+    const creditsBackBtn = document.getElementById('credits-back-btn');
     const speakBtn = document.getElementById('speak-btn');
     const topSpeakBtn = document.getElementById('top-speak-btn');
-    const voiceSettingsBtn = document.getElementById('voice-settings-btn');
-    const voicePanel = document.getElementById('voice-panel');
-    const voiceCloseBtn = document.getElementById('voice-close-btn');
+    const voiceEnabledToggle = document.getElementById('voice-enabled-toggle');
+    const voiceVolumeSlider = document.getElementById('voice-volume-slider');
+    const voiceVolumeValue = document.getElementById('voice-volume-value');
     const autoReadToggle = document.getElementById('auto-read-toggle');
     const stylePlayfulBtn = document.getElementById('style-playful-btn');
     const styleCalmBtn = document.getElementById('style-calm-btn');
     const voiceSelect = document.getElementById('voice-select');
     const voiceTestBtn = document.getElementById('voice-test-btn');
+    const sfxEnabledToggle = document.getElementById('sfx-enabled-toggle');
+    const sfxVolumeSlider = document.getElementById('sfx-volume-slider');
+    const sfxVolumeValue = document.getElementById('sfx-volume-value');
+    const sfxTestBtn = document.getElementById('sfx-test-btn');
     const winModal = document.getElementById('win-modal');
+    const winMedal = document.getElementById('win-medal');
+    const winTitle = document.getElementById('win-title');
     const winSummary = document.getElementById('win-summary');
     const winHappySlot = document.getElementById('win-happy-slot');
     const winGrumpySlot = document.getElementById('win-grumpy-slot');
     const winHappyLvl = document.getElementById('win-happy-lvl');
     const winGrumpyLvl = document.getElementById('win-grumpy-lvl');
     const restartBtn = document.getElementById('restart-btn');
+    const winMenuBtn = document.getElementById('win-menu-btn');
 
     const NUM_COLORS = [
       '#ffd93d', '#ff9f43', '#ff6b6b', '#ff8fab', '#a29bfe',
@@ -1589,14 +1929,61 @@
       }
     }
 
-    // Pesca 10 domande casuali senza ripetizioni dall'archivio di 200
-    function pickRandom10() {
-      const pool = [...QUESTION_BANK];
-      for (let i = pool.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [pool[i], pool[j]] = [pool[j], pool[i]];
+    // Pesca 10 domande senza ripeterle finché non escono tutte quelle in archivio
+    const SEEN_QUESTIONS_KEY = 'dinoquiz_seen_questions';
+
+    function loadSeenQuestionIds() {
+      try {
+        const raw = localStorage.getItem(SEEN_QUESTIONS_KEY);
+        if (!raw) return new Set();
+        const arr = JSON.parse(raw);
+        return new Set(Array.isArray(arr) ? arr : []);
+      } catch (e) {
+        return new Set();
       }
-      return pool.slice(0, 10);
+    }
+
+    function saveSeenQuestionIds(seenSet) {
+      try {
+        localStorage.setItem(SEEN_QUESTIONS_KEY, JSON.stringify([...seenSet]));
+      } catch (e) {}
+    }
+
+    function shuffleCopy(list) {
+      const arr = [...list];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function pickRandom10() {
+      const validIds = new Set(QUESTION_BANK.map(q => q.id));
+      let seen = loadSeenQuestionIds();
+      // Rimuove eventuali ID obsoleti dopo modifiche a questions.js
+      seen = new Set([...seen].filter(id => validIds.has(id)));
+
+      const unseen = QUESTION_BANK.filter(q => !seen.has(q.id));
+      let picked = [];
+
+      if (unseen.length >= 10) {
+        picked = shuffleCopy(unseen).slice(0, 10);
+        picked.forEach(q => seen.add(q.id));
+      } else if (unseen.length > 0) {
+        const firstPart = shuffleCopy(unseen);
+        const usedIds = new Set(firstPart.map(q => q.id));
+        const remainderPool = shuffleCopy(QUESTION_BANK.filter(q => !usedIds.has(q.id)));
+        const secondPart = remainderPool.slice(0, 10 - firstPart.length);
+        picked = [...firstPart, ...secondPart];
+        seen = new Set(picked.map(q => q.id));
+      } else {
+        picked = shuffleCopy(QUESTION_BANK).slice(0, 10);
+        seen = new Set(picked.map(q => q.id));
+      }
+
+      saveSeenQuestionIds(seen);
+      return picked;
     }
 
     function clearAnswerStates() {
@@ -1627,19 +2014,123 @@
     }
 
     function syncVoiceUI() {
-      autoReadToggle.checked = !!voicePrefs.autoRead;
-      stylePlayfulBtn.classList.toggle('active', voicePrefs.style === 'playful');
-      styleCalmBtn.classList.toggle('active', voicePrefs.style === 'calm');
+      const voiceOn = voicePrefs.enabled && voicePrefs.volume > 0;
+      const voicePct = Math.round(voicePrefs.volume * 100);
+      if (voiceEnabledToggle) voiceEnabledToggle.checked = voiceOn;
+      if (voiceVolumeSlider) voiceVolumeSlider.value = String(voicePct);
+      if (voiceVolumeValue) voiceVolumeValue.textContent = `${voicePct}%`;
+      if (autoReadToggle) autoReadToggle.checked = !!voicePrefs.autoRead;
+      if (stylePlayfulBtn) stylePlayfulBtn.classList.toggle('active', voicePrefs.style === 'playful');
+      if (styleCalmBtn) styleCalmBtn.classList.toggle('active', voicePrefs.style === 'calm');
       populateVoiceSelect();
     }
 
-    function toggleVoicePanel(forceState) {
-      const shouldOpen = typeof forceState === 'boolean'
-        ? forceState
-        : !voicePanel.classList.contains('open');
-      voicePanel.classList.toggle('open', shouldOpen);
-      voiceSettingsBtn.setAttribute('aria-expanded', String(shouldOpen));
-      if (shouldOpen) populateVoiceSelect();
+    function syncSfxUI() {
+      const sfxOn = sfxPrefs.enabled && sfxPrefs.volume > 0;
+      const sfxPct = Math.round(sfxPrefs.volume * 100);
+      if (sfxEnabledToggle) sfxEnabledToggle.checked = sfxOn;
+      if (sfxVolumeSlider) sfxVolumeSlider.value = String(sfxPct);
+      if (sfxVolumeValue) sfxVolumeValue.textContent = `${sfxPct}%`;
+    }
+
+    function syncAllAudioUI() {
+      applyMusicState();
+      syncVoiceUI();
+      syncSfxUI();
+    }
+
+    function stopSpeechNow() {
+      try {
+        if (speakDelayTimer) {
+          clearTimeout(speakDelayTimer);
+          speakDelayTimer = null;
+        }
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      } catch (e) {}
+      setSpeakingVisual(false);
+    }
+
+    function syncLandingMenu() {
+      if (hasActiveGame) {
+        const displayIdx = pendingAdvanceAfterPause && currentIndex < gameQuestions.length - 1
+          ? currentIndex + 2
+          : currentIndex + 1;
+        menuResumeGameBtn.textContent = `▶ Riprendi partita (Domanda ${displayIdx}/10)`;
+        menuResumeGameBtn.classList.remove('is-hidden');
+        menuNewGameBtn.textContent = '🔄 Nuova partita';
+        menuNewGameBtn.classList.remove('play');
+        menuNewGameBtn.classList.add('new-secondary');
+      } else {
+        menuResumeGameBtn.classList.add('is-hidden');
+        menuNewGameBtn.textContent = '▶ Nuova partita';
+        menuNewGameBtn.classList.remove('new-secondary');
+        menuNewGameBtn.classList.add('play');
+      }
+    }
+
+    function showLanding() {
+      if (nextQuestionTimer) {
+        clearNextTimer();
+        pendingAdvanceAfterPause = true;
+      }
+      stopSpeechNow();
+      winModal.classList.remove('visible');
+      optionsModal.classList.remove('visible');
+      creditsModal.classList.remove('visible');
+      gameScreen.classList.add('is-hidden');
+      landingScreen.classList.remove('is-hidden');
+      syncLandingMenu();
+    }
+
+    function resumeGame() {
+      if (!hasActiveGame) {
+        enterGame();
+        return;
+      }
+      optionsModal.classList.remove('visible');
+      creditsModal.classList.remove('visible');
+      landingScreen.classList.add('is-hidden');
+      gameScreen.classList.remove('is-hidden');
+      tryStartBgMusic();
+      if (pendingAdvanceAfterPause) {
+        pendingAdvanceAfterPause = false;
+        goNext();
+      } else if (voicePrefs.autoRead && !answeredCurrent && gameQuestions[currentIndex]) {
+        const q = gameQuestions[currentIndex];
+        setTimeout(() => {
+          if (!answeredCurrent && gameQuestions[currentIndex] === q) {
+            speakText(q.text);
+          }
+        }, 120);
+      }
+    }
+
+    function enterGame() {
+      optionsModal.classList.remove('visible');
+      creditsModal.classList.remove('visible');
+      landingScreen.classList.add('is-hidden');
+      gameScreen.classList.remove('is-hidden');
+      tryStartBgMusic();
+      startNewGame();
+    }
+
+    function openOptionsModal() {
+      syncAllAudioUI();
+      creditsModal.classList.remove('visible');
+      optionsModal.classList.add('visible');
+    }
+
+    function closeOptionsModal() {
+      optionsModal.classList.remove('visible');
+    }
+
+    function openCreditsModal() {
+      optionsModal.classList.remove('visible');
+      creditsModal.classList.add('visible');
+    }
+
+    function closeCreditsModal() {
+      creditsModal.classList.remove('visible');
     }
 
     function updateDinos(animateWho = null) {
@@ -1680,6 +2171,9 @@
       feedbackBadge.classList.remove('visible');
       numbersZone.classList.remove('hint-glow');
       yesnoZone.classList.remove('hint-glow');
+      // Mostra solo i pulsanti utili per la domanda corrente
+      numbersZone.classList.toggle('is-hidden', q.type !== 'num');
+      yesnoZone.classList.toggle('is-hidden', q.type !== 'yn');
 
       if (voicePrefs.autoRead) {
         setTimeout(() => {
@@ -1754,15 +2248,56 @@
         currentIndex++;
         loadQuestion();
       } else {
-        winSummary.textContent = `Hai fatto crescere Dino Felice al livello ${happyCount} e Dino Brontolone al livello ${grumpyCount}!`;
+        hasActiveGame = false;
+        pendingAdvanceAfterPause = false;
+        syncLandingMenu();
+
+        let medal = '🏅';
+        let title = 'Evviva! Partita finita! 🎉';
+        let summary = '';
+        let speech = '';
+        let celebrateBig = false;
+
+        if (happyCount === 10) {
+          medal = '🏆';
+          title = 'Campione dei Dinosauri! 🦖';
+          summary = 'Incredibile! Tutte e 10 le risposte giuste! Dino Felice è un super campione!';
+          speech = 'Incredibile! Tutte le risposte giuste! Sei un campione dei dinosauri!';
+          celebrateBig = true;
+        } else if (happyCount > grumpyCount) {
+          medal = '🏅';
+          title = 'Evviva! Ha vinto Dino Felice! 🎉';
+          summary = `Bravissimo! Hai portato Dino Felice al livello ${happyCount} contro il livello ${grumpyCount} di Dino Brontolone!`;
+          speech = 'Evviva! Ha vinto Dino Felice! Sei stato bravissimo!';
+          celebrateBig = true;
+        } else if (happyCount === grumpyCount) {
+          medal = '🤝';
+          title = 'Pareggio tra i Dinosauri! 🦖';
+          summary = `Dino Felice e Dino Brontolone sono entrambi al livello ${happyCount}! Che sfida divertente!`;
+          speech = 'Che bella sfida! Pareggio tra i dinosauri!';
+        } else {
+          medal = '😄';
+          title = 'Dino Brontolone fa il buffone! 🦖';
+          summary = `Questa volta Dino Brontolone è cresciuto di più (${grumpyCount} a ${happyCount}), ma la prossima partita vinciamo noi!`;
+          speech = 'Dino Brontolone fa il buffone! Riproviamo insieme, sei bravissimo!';
+        }
+
+        if (winMedal) winMedal.textContent = medal;
+        if (winTitle) winTitle.textContent = title;
+        winSummary.textContent = summary;
         winHappySlot.innerHTML = renderDinoVisual('happy', happyCount);
         winGrumpySlot.innerHTML = renderDinoVisual('grumpy', grumpyCount);
         winHappyLvl.textContent = `Livello ${happyCount} / 10`;
         winGrumpyLvl.textContent = `Livello ${grumpyCount} / 10`;
         winModal.classList.add('visible');
         launchConfetti();
-        playHappySound();
-        speakText('Evviva! Partita finita!');
+        if (celebrateBig) {
+          playChampionFanfare();
+          if (happyCount === 10) setTimeout(launchConfetti, 350);
+        } else {
+          playHappySound();
+        }
+        speakText(speech);
       }
     }
 
@@ -1773,6 +2308,9 @@
       currentIndex = 0;
       happyCount = 0;
       grumpyCount = 0;
+      hasActiveGame = true;
+      pendingAdvanceAfterPause = false;
+      syncLandingMenu();
       winModal.classList.remove('visible');
       updateDinos();
       loadQuestion();
@@ -1786,17 +2324,48 @@
     questionTextEl.addEventListener('click', () => speakText(gameQuestions[currentIndex].text));
     restartBtn.addEventListener('click', startNewGame);
 
-    // Eventi pannello voce
-    voiceSettingsBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      toggleVoicePanel();
+    // Eventi navigazione menu e modali
+    menuResumeGameBtn.addEventListener('click', resumeGame);
+    menuNewGameBtn.addEventListener('click', enterGame);
+    menuOptionsBtn.addEventListener('click', openOptionsModal);
+    menuCreditsBtn.addEventListener('click', openCreditsModal);
+    homeBtn.addEventListener('click', showLanding);
+    gameOptionsBtn.addEventListener('click', openOptionsModal);
+    optionsCloseBtn.addEventListener('click', closeOptionsModal);
+    optionsDoneBtn.addEventListener('click', closeOptionsModal);
+    optionsModal.addEventListener('click', (e) => {
+      if (e.target === optionsModal) closeOptionsModal();
     });
-    voiceCloseBtn.addEventListener('click', () => toggleVoicePanel(false));
-    voicePanel.addEventListener('click', (e) => e.stopPropagation());
-    document.addEventListener('click', (e) => {
-      if (voicePanel.classList.contains('open') && !voicePanel.contains(e.target) && e.target !== voiceSettingsBtn) {
-        toggleVoicePanel(false);
+    creditsCloseBtn.addEventListener('click', closeCreditsModal);
+    creditsBackBtn.addEventListener('click', closeCreditsModal);
+    creditsModal.addEventListener('click', (e) => {
+      if (e.target === creditsModal) closeCreditsModal();
+    });
+    winMenuBtn.addEventListener('click', showLanding);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeOptionsModal();
+        closeCreditsModal();
       }
+    });
+
+    // Eventi opzioni Voce
+    voiceEnabledToggle.addEventListener('change', () => {
+      voicePrefs.enabled = voiceEnabledToggle.checked;
+      if (voicePrefs.enabled && voicePrefs.volume <= 0) {
+        voicePrefs.volume = DEFAULT_VOICE_PREFS.volume;
+      }
+      if (!voicePrefs.enabled) stopSpeechNow();
+      saveVoicePrefs();
+      syncVoiceUI();
+    });
+    voiceVolumeSlider.addEventListener('input', () => {
+      const vol = Math.max(0, Math.min(1, Number(voiceVolumeSlider.value) / 100));
+      voicePrefs.volume = vol;
+      voicePrefs.enabled = vol > 0;
+      if (vol === 0) stopSpeechNow();
+      saveVoicePrefs();
+      syncVoiceUI();
     });
     autoReadToggle.addEventListener('change', () => {
       voicePrefs.autoRead = autoReadToggle.checked;
@@ -1806,21 +2375,41 @@
       voicePrefs.style = 'playful';
       saveVoicePrefs();
       syncVoiceUI();
-      speakText('Evviva! Ora ho una voce super simpatica!');
+      speakText('Evviva! Ora ho una voce super simpatica!', { force: true });
     });
     styleCalmBtn.addEventListener('click', () => {
       voicePrefs.style = 'calm';
       saveVoicePrefs();
       syncVoiceUI();
-      speakText('Ciao, ora leggo con calma.');
+      speakText('Ciao, ora leggo con calma.', { force: true });
     });
     voiceSelect.addEventListener('change', () => {
       voicePrefs.voiceURI = voiceSelect.value;
       saveVoicePrefs();
-      speakText('Ciao! Sono il tuo amico dinosauro!');
+      speakText('Ciao! Sono il tuo amico dinosauro!', { force: true });
     });
     voiceTestBtn.addEventListener('click', () => {
-      speakText('Ciao! Sono il tuo amico dinosauro! Giochiamo insieme?');
+      speakText('Ciao! Sono il tuo amico dinosauro! Giochiamo insieme?', { force: true });
+    });
+
+    // Eventi opzioni Suoni (SFX)
+    sfxEnabledToggle.addEventListener('change', () => {
+      sfxPrefs.enabled = sfxEnabledToggle.checked;
+      if (sfxPrefs.enabled && sfxPrefs.volume <= 0) {
+        sfxPrefs.volume = DEFAULT_SFX_PREFS.volume;
+      }
+      saveSfxPrefs();
+      syncSfxUI();
+    });
+    sfxVolumeSlider.addEventListener('input', () => {
+      const vol = Math.max(0, Math.min(1, Number(sfxVolumeSlider.value) / 100));
+      sfxPrefs.volume = vol;
+      sfxPrefs.enabled = vol > 0;
+      saveSfxPrefs();
+      syncSfxUI();
+    });
+    sfxTestBtn.addEventListener('click', () => {
+      playHappySound();
     });
 
     if ('speechSynthesis' in window) {
@@ -1875,13 +2464,19 @@
       try { if (bgMusicEl) bgMusicEl.pause(); } catch (e) {}
     });
 
-    // Avvio
+    // Avvio (parte dalla Landing Page con musica continua pronta)
     initBgMusicSource();
-    applyMusicState();
+    syncAllAudioUI();
+    syncLandingMenu();
     tryStartBgMusic();
-    syncVoiceUI();
     buildNumberButtons();
-    startNewGame();
+
+    // Registrazione Service Worker per funzionamento offline (PWA)
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>

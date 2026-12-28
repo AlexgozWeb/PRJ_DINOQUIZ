@@ -13,17 +13,17 @@
 window.DINO_IMAGES = {
   // 11 scene principali usate dalle domande SÌ / NO
   scenes: {
-    trex: './images/scenes/trex.png',
-    longneck: './images/scenes/longneck.png',
-    fly: './images/scenes/fly.png',
-    triceratops: './images/scenes/triceratops.png',
-    egg: './images/scenes/egg.png',
-    sleep: './images/scenes/sleep.png',
-    green: './images/scenes/green.png',
-    tech: './images/scenes/tech.png',
-    food: './images/scenes/food.png',
-    velociraptor_cosciotto: './images/scenes/velociraptor_cosciotto.png',
-    water: './images/scenes/water.png'
+    trex: './images/scenes/trex.webp',
+    longneck: './images/scenes/longneck.webp',
+    fly: './images/scenes/fly.webp',
+    triceratops: './images/scenes/triceratops.webp',
+    egg: './images/scenes/egg.webp',
+    sleep: './images/scenes/sleep.webp',
+    green: './images/scenes/green.webp',
+    tech: './images/scenes/tech.webp',
+    food: './images/scenes/food.webp',
+    velociraptor_cosciotto: './images/scenes/velociraptor_cosciotto.webp',
+    water: './images/scenes/water.webp'
   },
 
   // 13 icone degli oggetti usate nelle domande di conteggio (1-10)
