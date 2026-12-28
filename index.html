@@ -1044,7 +1044,7 @@
         <button id="menu-options-btn" class="cartoon-btn menu-btn options" type="button">⚙️ Opzioni</button>
         <button id="menu-credits-btn" class="cartoon-btn menu-btn credits" type="button">⭐ Crediti</button>
       </nav>
-      <div class="app-version" data-app-version>Versione v1.0.3</div>
+      <div class="app-version" data-app-version>Versione v1.0.4</div>
     </div>
   </section>
 
@@ -1289,7 +1289,7 @@
       <img src="./icon.svg" alt="Logo Dino Quiz!" class="credits-logo" draggable="false" />
       <h2 style="margin:0; font-size:1.85rem;">Dino Quiz! 🦖</h2>
       <div class="credits-author">Creato da AlexgozWeb</div>
-      <div class="app-version" data-app-version>Versione v1.0.3</div>
+      <div class="app-version" data-app-version>Versione v1.0.4</div>
       <button id="credits-back-btn" class="cartoon-btn options-done-btn" type="button">Torna indietro</button>
     </div>
   </div>
@@ -1297,7 +1297,7 @@
   <script src="./images-config.js"></script>
   <script src="./questions.js"></script>
   <script>
-    const APP_VERSION = 'v1.0.3';
+    const APP_VERSION = 'v1.0.4';
 
     // =========================================================================
     // 1. AUDIO SINTETIZZATO (Web Audio API) E VOCE ITALIANA (Web Speech API)
@@ -1818,150 +1818,511 @@
     }
 
     // =========================================================================
-    // 3. DUE DINOSAURI LATERALI CON 10 STATI SVG DISTINTI CIASCUNO (+ STATO 0)
+    // 3. DUE DINOSAURI LATERALI CON 11 STADI SVG IN STILE STORYBOOK (0..10)
     // =========================================================================
     function renderHappyDino(level) {
       const clamped = Math.max(0, Math.min(10, level));
-      // Scala progressiva dal livello 0 (piccolo) al 10 (gigante)
-      const scale = (0.48 + clamped * 0.052).toFixed(2);
-      const bodyColor = clamped >= 8 ? '#2ed5c8' : '#4ecdc4';
-      const bellyColor = '#dffcf8';
+      const scale = (0.72 + clamped * 0.028).toFixed(3);
+      const body = clamped >= 10 ? '#24cfc1' : (clamped >= 8 ? '#31d4c6' : '#4ecdc4');
+      const bodyShade = clamped >= 8 ? '#1eafa3' : '#35b4ab';
+      const belly = '#fff6d6';
+      const bellyLine = '#ebd8a4';
+      const crestA = '#ffd93d';
+      const crestB = '#ff9f43';
+      const crestC = '#ff8fab';
+      const ink = '#2b2927';
 
-      // Stato 0: uovo verde menta pronto a schiudersi
+      const star = (cx, cy, r, fill = '#ffd93d') => {
+        const ri = (r * 0.42).toFixed(1);
+        const pts = [];
+        for (let i = 0; i < 8; i++) {
+          const rad = i % 2 === 0 ? r : Number(ri);
+          const a = (i * Math.PI) / 4 - Math.PI / 2;
+          pts.push(`${(cx + Math.cos(a) * rad).toFixed(1)},${(cy + Math.sin(a) * rad).toFixed(1)}`);
+        }
+        return `<polygon points="${pts.join(' ')}" fill="${fill}" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/>`;
+      };
+
+      const heart = (cx, cy, s, fill = '#ff8fab') =>
+        `<path d="M${cx} ${cy + s * 0.7} C${cx - s * 1.15} ${cy + s * 0.05} ${cx - s * 1.0} ${cy - s * 0.95} ${cx} ${cy - s * 0.35} C${cx + s * 1.0} ${cy - s * 0.95} ${cx + s * 1.15} ${cy + s * 0.05} ${cx} ${cy + s * 0.7} Z" fill="${fill}" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/>`;
+
+      const nest = (shadowColor = '#b7e8e3') => `
+        <ellipse cx="110" cy="212" rx="64" ry="12" fill="${shadowColor}" opacity="0.8"/>
+        <ellipse cx="110" cy="184" rx="62" ry="20" fill="#8b5e34" stroke="${ink}" stroke-width="4"/>
+        <ellipse cx="110" cy="184" rx="46" ry="12" fill="#d9b99b"/>
+        <path d="M52 184 Q110 218 168 184 Q165 212 110 216 Q55 212 52 184 Z" fill="#b07d4f" stroke="${ink}" stroke-width="4.5" stroke-linejoin="round"/>
+        <path d="M70 196 L102 204 M118 204 L148 196 M84 208 L134 208" stroke="#6f4518" stroke-width="3.2" stroke-linecap="round"/>`;
+
+      // Livello 0: uovo maculato intero nel nido
       if (clamped === 0) {
-        return `
-          <svg viewBox="0 0 200 220" style="transform: scale(0.62);">
-            <ellipse cx="100" cy="196" rx="52" ry="12" fill="#b7e8e3" opacity="0.7"/>
-            <path d="M100 68 C58 68 42 126 42 158 C42 186 68 198 100 198 C132 198 158 186 158 158 C158 126 142 68 100 68 Z" fill="#4ecdc4" stroke="#2b2927" stroke-width="6"/>
-            <circle cx="80" cy="128" r="10" fill="#dffcf8"/>
-            <circle cx="124" cy="150" r="13" fill="#dffcf8"/>
-            <circle cx="102" cy="100" r="7" fill="#ffd93d" stroke="#2b2927" stroke-width="3"/>
-          </svg>`;
+        return `<svg viewBox="0 0 220 240" style="transform: scale(${scale});">
+          ${nest('#bcebe6')}
+          <path d="M110 88 C74 88 60 140 60 172 C60 196 82 204 110 204 C138 204 160 196 160 172 C160 140 146 88 110 88 Z" fill="#fffdf5" stroke="${ink}" stroke-width="5"/>
+          <path d="M110 88 C134 88 148 116 154 148 C138 114 124 98 110 98 C92 98 76 116 68 152 C70 116 84 88 110 88 Z" fill="#e8fbf8" opacity="0.7"/>
+          <circle cx="88" cy="144" r="11" fill="#4ecdc4" opacity="0.85" stroke="${ink}" stroke-width="2.5"/>
+          <circle cx="132" cy="158" r="14" fill="#a8e6cf" opacity="0.9" stroke="${ink}" stroke-width="2.5"/>
+          <circle cx="114" cy="116" r="8" fill="#ffd93d" stroke="${ink}" stroke-width="2.5"/>
+          <path d="M98 178 Q110 185 122 178" fill="none" stroke="${ink}" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+          ${star(62, 108, 7)}
+          ${star(158, 98, 6, '#a8e6cf')}
+        </svg>`;
       }
 
-      // Accessori e dettagli crescenti per i 10 stati distinti
-      const extras = [
-        '', // 1: cucciolo timido che sorride
-        `<circle cx="72" cy="104" r="7" fill="#ff8fab" opacity="0.65"/><circle cx="128" cy="104" r="7" fill="#ff8fab" opacity="0.65"/>`, // 2: guanciotte rosa
-        `<path d="M100 50 L108 32 L118 46 Z" fill="#ffd93d" stroke="#2b2927" stroke-width="3"/>`, // 3: piccola cresta dorata
-        `<path d="M150 92 C164 78 176 86 168 104" fill="none" stroke="#ffd93d" stroke-width="6" stroke-linecap="round"/><circle cx="170" cy="82" r="5" fill="#ffd93d"/>`, // 4: braccino che saluta + stellina
-        `<path d="M36 96 L42 84 L48 96 L60 100 L48 104 L42 116 L36 104 L24 100 Z" fill="#ffd93d" stroke="#2b2927" stroke-width="2.5"/>`, // 5: scintilla magica
-        `<path d="M74 62 Q100 44 126 62" fill="none" stroke="#ff6b6b" stroke-width="7" stroke-linecap="round"/><circle cx="100" cy="48" r="8" fill="#ffd93d" stroke="#2b2927" stroke-width="3"/>`, // 6: cappellino festoso
-        `<path d="M164 88 C184 52 178 24 164 18 C150 24 144 52 164 88 Z" fill="#ff6b6b" stroke="#2b2927" stroke-width="3.5"/><line x1="164" y1="88" x2="152" y2="128" stroke="#2b2927" stroke-width="3"/>`, // 7: palloncino rosso
-        `<path d="M36 86 C16 52 22 24 36 18 C50 24 56 52 36 86 Z" fill="#ffd93d" stroke="#2b2927" stroke-width="3.5"/><line x1="36" y1="86" x2="48" y2="128" stroke="#2b2927" stroke-width="3"/>`, // 8: secondo palloncino giallo
-        `<path d="M76 58 L84 36 L100 48 L116 36 L124 58 Z" fill="#ffd93d" stroke="#2b2927" stroke-width="4" stroke-linejoin="round"/>`, // 9: corona reale
-        `<path d="M52 126 Q100 100 148 126 L168 188 L32 188 Z" fill="#ff6b6b" stroke="#2b2927" stroke-width="4.5" stroke-linejoin="round"/>` // 10: mantello da campione
-      ];
-
-      let accumExtras = '';
-      for (let i = 0; i < clamped; i++) {
-        // Il mantello va dietro il corpo nel livello 10
-        if (i !== 9) accumExtras += extras[i];
-      }
-      const cape = clamped === 10 ? extras[9] : '';
-
-      // Bocca sempre più felice
-      let mouth = `<path d="M88 106 Q100 116 112 106" fill="none" stroke="#2b2927" stroke-width="4.5" stroke-linecap="round"/>`;
-      if (clamped >= 4 && clamped <= 7) {
-        mouth = `<path d="M82 104 Q100 124 118 104 Z" fill="#ff6b6b" stroke="#2b2927" stroke-width="4" stroke-linejoin="round"/>`;
-      } else if (clamped >= 8) {
-        mouth = `<path d="M78 102 Q100 130 122 102 Z" fill="#ff6b6b" stroke="#2b2927" stroke-width="4" stroke-linejoin="round"/><path d="M86 104 L114 104" stroke="#ffffff" stroke-width="4"/>`;
+      // Livello 1: uovo che si schiude con occhioni curiosi
+      if (clamped === 1) {
+        return `<svg viewBox="0 0 220 240" style="transform: scale(${scale});">
+          ${nest('#bcebe6')}
+          <!-- Guscio inferiore -->
+          <path d="M62 150 L80 138 L94 152 L110 136 L126 152 L142 138 L158 152 C160 188 140 202 110 202 C80 202 60 188 62 150 Z" fill="#fffdf5" stroke="${ink}" stroke-width="4.5" stroke-linejoin="round"/>
+          <!-- Testa cucciolo che sbuca -->
+          <ellipse cx="110" cy="128" rx="36" ry="29" fill="${body}" stroke="${ink}" stroke-width="4.5"/>
+          <circle cx="95" cy="125" r="8.5" fill="#fffdf5" stroke="${ink}" stroke-width="2.6"/>
+          <circle cx="96" cy="126" r="4.6" fill="${ink}"/>
+          <circle cx="98" cy="123" r="1.8" fill="#fff"/>
+          <circle cx="125" cy="125" r="8.5" fill="#fffdf5" stroke="${ink}" stroke-width="2.6"/>
+          <circle cx="124" cy="126" r="4.6" fill="${ink}"/>
+          <circle cx="126" cy="123" r="1.8" fill="#fff"/>
+          <circle cx="84" cy="136" r="5" fill="#ff8fab" opacity="0.65"/>
+          <circle cx="136" cy="136" r="5" fill="#ff8fab" opacity="0.65"/>
+          <!-- Guscio superiore alzato come cappellino -->
+          <g transform="translate(110,92) rotate(-10)">
+            <path d="M-40 16 C-34 -18 -14 -32 0 -32 C16 -32 34 -18 40 16 L24 6 L10 20 L-4 6 L-18 20 Z" fill="#fffdf5" stroke="${ink}" stroke-width="4.5" stroke-linejoin="round"/>
+            <circle cx="-12" cy="-8" r="6" fill="#ffd93d" stroke="${ink}" stroke-width="2"/>
+            <circle cx="14" cy="-2" r="7" fill="#4ecdc4" opacity="0.85" stroke="${ink}" stroke-width="2"/>
+          </g>
+          ${star(164, 96, 8)}
+          ${star(56, 108, 6, '#ff8fab')}
+        </svg>`;
       }
 
-      // Occhi felici / scintillanti
-      const eyes = clamped >= 7
-        ? `<path d="M76 86 Q84 74 92 86" fill="none" stroke="#2b2927" stroke-width="5" stroke-linecap="round"/>
-           <path d="M108 86 Q116 74 124 86" fill="none" stroke="#2b2927" stroke-width="5" stroke-linecap="round"/>`
-        : `<circle cx="84" cy="86" r="6.5" fill="#2b2927"/><circle cx="86" cy="83.5" r="2.2" fill="#fff"/>
-           <circle cx="116" cy="86" r="6.5" fill="#2b2927"/><circle cx="118" cy="83.5" r="2.2" fill="#fff"/>`;
-
-      return `
-        <svg viewBox="0 0 200 220" style="transform: scale(${scale});">
-          <ellipse cx="100" cy="200" rx="58" ry="12" fill="#b7e8e3" opacity="0.8"/>
-          ${cape}
-          <!-- Coda -->
-          <path d="M58 158 Q26 164 20 144 Q38 140 62 146 Z" fill="${bodyColor}" stroke="#2b2927" stroke-width="5" stroke-linejoin="round"/>
-          <!-- Zampette -->
-          <rect x="68" y="176" width="22" height="24" rx="10" fill="${bodyColor}" stroke="#2b2927" stroke-width="5"/>
-          <rect x="110" y="176" width="22" height="24" rx="10" fill="${bodyColor}" stroke="#2b2927" stroke-width="5"/>
-          <!-- Corpo -->
-          <ellipse cx="100" cy="148" rx="48" ry="40" fill="${bodyColor}" stroke="#2b2927" stroke-width="5.5"/>
-          <ellipse cx="100" cy="152" rx="30" ry="26" fill="${bellyColor}"/>
-          <!-- Braccine -->
-          <path d="M58 138 Q42 126 48 114" fill="none" stroke="#2b2927" stroke-width="7" stroke-linecap="round"/>
-          <path d="M142 138 Q158 122 152 108" fill="none" stroke="#2b2927" stroke-width="7" stroke-linecap="round"/>
+      // Livello 2: cucciolo seduto con cappellino di guscio
+      if (clamped === 2) {
+        return `<svg viewBox="0 0 220 240" style="transform: scale(${scale});">
+          <ellipse cx="110" cy="212" rx="54" ry="11" fill="#bcebe6" opacity="0.85"/>
+          <!-- Codina -->
+          <path d="M76 184 Q46 190 38 172 Q56 168 78 172 Z" fill="${body}" stroke="${ink}" stroke-width="4.5" stroke-linejoin="round"/>
+          <!-- Corpo seduto paffuto -->
+          <ellipse cx="110" cy="176" rx="40" ry="34" fill="${body}" stroke="${ink}" stroke-width="4.8"/>
+          <ellipse cx="110" cy="180" rx="24" ry="22" fill="${belly}"/>
+          <path d="M92 174 Q110 180 128 174 M90 184 Q110 190 130 184" fill="none" stroke="${bellyLine}" stroke-width="2.6" stroke-linecap="round"/>
+          <!-- Zampette davanti sedute -->
+          <ellipse cx="86" cy="204" rx="14" ry="10" fill="${body}" stroke="${ink}" stroke-width="4"/>
+          <ellipse cx="134" cy="204" rx="14" ry="10" fill="${body}" stroke="${ink}" stroke-width="4"/>
+          <!-- Braccine appoggiate -->
+          <path d="M78 164 Q86 178 96 176" fill="none" stroke="${ink}" stroke-width="11" stroke-linecap="round"/>
+          <path d="M78 164 Q86 178 96 176" fill="none" stroke="${body}" stroke-width="5.5" stroke-linecap="round"/>
+          <path d="M142 164 Q134 178 124 176" fill="none" stroke="${ink}" stroke-width="11" stroke-linecap="round"/>
+          <path d="M142 164 Q134 178 124 176" fill="none" stroke="${body}" stroke-width="5.5" stroke-linecap="round"/>
           <!-- Testa -->
-          <circle cx="100" cy="92" r="40" fill="${bodyColor}" stroke="#2b2927" stroke-width="5.5"/>
+          <ellipse cx="110" cy="122" rx="42" ry="36" fill="${body}" stroke="${ink}" stroke-width="4.8"/>
+          <circle cx="93" cy="120" r="9" fill="#fffdf5" stroke="${ink}" stroke-width="2.8"/>
+          <circle cx="95" cy="121" r="4.8" fill="${ink}"/>
+          <circle cx="97" cy="118" r="1.9" fill="#fff"/>
+          <circle cx="127" cy="120" r="9" fill="#fffdf5" stroke="${ink}" stroke-width="2.8"/>
+          <circle cx="125" cy="121" r="4.8" fill="${ink}"/>
+          <circle cx="127" cy="118" r="1.9" fill="#fff"/>
+          <circle cx="80" cy="133" r="6.5" fill="#ff8fab" opacity="0.72"/>
+          <circle cx="140" cy="133" r="6.5" fill="#ff8fab" opacity="0.72"/>
+          <path d="M99 135 Q110 144 121 135" fill="none" stroke="${ink}" stroke-width="3.8" stroke-linecap="round"/>
+          <!-- Cappellino di guscio inclinato -->
+          <g transform="translate(116,86) rotate(12)">
+            <path d="M-30 12 C-26 -14 -12 -24 0 -24 C12 -24 26 -14 30 12 L18 4 L8 14 L-4 4 L-16 14 Z" fill="#fffdf5" stroke="${ink}" stroke-width="4" stroke-linejoin="round"/>
+            <circle cx="-8" cy="-4" r="5" fill="#ffd93d" stroke="${ink}" stroke-width="1.8"/>
+            <circle cx="12" cy="0" r="5" fill="#a8e6cf" stroke="${ink}" stroke-width="1.8"/>
+          </g>
+          ${star(58, 96, 7)}
+        </svg>`;
+      }
+
+      // Livelli 3..10: evoluzione in piedi con pose e accessori puliti
+      const jumpY = clamped === 4 ? -12 : 0;
+      const shadowScale = clamped === 4 ? 'rx="44" ry="9" opacity="0.5"' : 'rx="56" ry="11" opacity="0.82"';
+      const capeBehind = clamped >= 8
+        ? `<path d="M72 138 Q110 124 148 138 L174 202 Q110 190 46 202 Z" fill="#ff6b6b" stroke="${ink}" stroke-width="4.5" stroke-linejoin="round"/>
+           <path d="M76 144 Q110 132 144 144" fill="none" stroke="#ffd93d" stroke-width="4" stroke-linecap="round"/>`
+        : '';
+
+      const eyes = clamped >= 7
+        ? `<path d="M84 106 Q93 92 102 106" fill="none" stroke="${ink}" stroke-width="4.6" stroke-linecap="round"/>
+           <path d="M118 106 Q127 92 136 106" fill="none" stroke="${ink}" stroke-width="4.6" stroke-linecap="round"/>`
+        : `<circle cx="93" cy="106" r="9.2" fill="#fffdf5" stroke="${ink}" stroke-width="2.8"/>
+           <circle cx="95" cy="107" r="5" fill="${ink}"/>
+           <circle cx="97" cy="104" r="2" fill="#fff"/>
+           <circle cx="127" cy="106" r="9.2" fill="#fffdf5" stroke="${ink}" stroke-width="2.8"/>
+           <circle cx="125" cy="107" r="5" fill="${ink}"/>
+           <circle cx="127" cy="104" r="2" fill="#fff"/>`;
+
+      const mouth = clamped >= 4
+        ? `<path d="M94 120 Q110 138 126 120 Z" fill="#ff6b6b" stroke="${ink}" stroke-width="3.6" stroke-linejoin="round"/>
+           <path d="M101 129 Q110 124 119 129" fill="#ff8fab"/>`
+        : `<path d="M97 121 Q110 132 123 121" fill="none" stroke="${ink}" stroke-width="4" stroke-linecap="round"/>`;
+
+      const waveRightArm = clamped === 3 || clamped === 4 || clamped === 9 || clamped === 10
+        ? `<path d="M142 152 Q160 136 158 120" fill="none" stroke="${ink}" stroke-width="13" stroke-linecap="round"/>
+           <path d="M142 152 Q160 136 158 120" fill="none" stroke="${body}" stroke-width="6.5" stroke-linecap="round"/>`
+        : `<path d="M142 154 Q158 160 156 172" fill="none" stroke="${ink}" stroke-width="13" stroke-linecap="round"/>
+           <path d="M142 154 Q158 160 156 172" fill="none" stroke="${body}" stroke-width="6.5" stroke-linecap="round"/>`;
+
+      const leftArm = clamped === 7
+        ? `<path d="M78 152 Q56 144 52 132" fill="none" stroke="${ink}" stroke-width="13" stroke-linecap="round"/>
+           <path d="M78 152 Q56 144 52 132" fill="none" stroke="${body}" stroke-width="6.5" stroke-linecap="round"/>`
+        : `<path d="M78 154 Q62 160 64 172" fill="none" stroke="${ink}" stroke-width="13" stroke-linecap="round"/>
+           <path d="M78 154 Q62 160 64 172" fill="none" stroke="${body}" stroke-width="6.5" stroke-linecap="round"/>`;
+
+      // Accessori dedicati per livello (puliti e senza sovrapposizioni)
+      let stageAcc = '';
+      if (clamped === 3) {
+        stageAcc = star(172, 108, 9) + star(48, 128, 6, '#a8e6cf');
+      } else if (clamped === 4) {
+        stageAcc = star(44, 96, 9) + star(176, 92, 10, '#ff8fab') + star(172, 152, 7, '#4d96ff');
+      } else if (clamped === 5) {
+        stageAcc = `
+          <!-- Papillon festoso -->
+          <path d="M92 140 L110 148 L92 156 Z M128 140 L110 148 L128 156 Z" fill="#ff6b6b" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="110" cy="148" r="5" fill="#ffd93d" stroke="${ink}" stroke-width="2.5"/>
+          ${heart(46, 104, 11)}
+          ${heart(174, 98, 9, '#ff6b6b')}`;
+      } else if (clamped === 6) {
+        stageAcc = `
+          <!-- Cappellino da festa a righe -->
+          <polygon points="88,76 110,22 132,76" fill="#ff6b6b" stroke="${ink}" stroke-width="4" stroke-linejoin="round"/>
+          <line x1="96" y1="58" x2="124" y2="58" stroke="#ffd93d" stroke-width="6" stroke-linecap="round"/>
+          <line x1="102" y1="42" x2="118" y2="42" stroke="#4d96ff" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="110" cy="20" r="8" fill="#ffd93d" stroke="${ink}" stroke-width="3"/>
+          <circle cx="46" cy="96" r="5" fill="#ffd93d" stroke="${ink}" stroke-width="2"/>
+          <rect x="168" y="102" width="9" height="9" rx="2" transform="rotate(20 172 106)" fill="#4d96ff" stroke="${ink}" stroke-width="2"/>
+          ${star(178, 66, 8, '#ff8fab')}`;
+      } else if (clamped === 7) {
+        stageAcc = `
+          <!-- Palloncino rosso sx -->
+          <path d="M52 132 Q36 106 34 84" fill="none" stroke="${ink}" stroke-width="2.6"/>
+          <ellipse cx="32" cy="58" rx="20" ry="25" fill="#ff6b6b" stroke="${ink}" stroke-width="3.8"/>
+          <ellipse cx="25" cy="48" rx="5" ry="9" transform="rotate(-15 25 48)" fill="#fff" opacity="0.55"/>
+          <polygon points="28,83 36,83 32,89" fill="#ff6b6b" stroke="${ink}" stroke-width="2"/>
+          <!-- Palloncino giallo dx -->
+          <path d="M156 172 Q180 124 186 84" fill="none" stroke="${ink}" stroke-width="2.6"/>
+          <ellipse cx="188" cy="58" rx="20" ry="25" fill="#ffd93d" stroke="${ink}" stroke-width="3.8"/>
+          <ellipse cx="181" cy="48" rx="5" ry="9" transform="rotate(-15 181 48)" fill="#fff" opacity="0.6"/>
+          <polygon points="184,83 192,83 188,89" fill="#ffd93d" stroke="${ink}" stroke-width="2"/>`;
+      } else if (clamped === 8) {
+        stageAcc = `
+          <!-- Stella da super-dino sul pancino -->
+          ${star(110, 174, 12, '#ffd93d')}
+          ${star(44, 92, 9, '#ffd93d')}
+          ${star(178, 98, 9, '#ff8fab')}`;
+      } else if (clamped === 9) {
+        stageAcc = `
+          <!-- Corona reale -->
+          <path d="M78 78 L84 40 L98 58 L110 34 L122 58 L136 40 L142 78 Z" fill="#ffd93d" stroke="${ink}" stroke-width="4" stroke-linejoin="round"/>
+          <circle cx="96" cy="68" r="4" fill="#ff6b6b"/>
+          <circle cx="110" cy="68" r="4.5" fill="#4d96ff"/>
+          <circle cx="124" cy="68" r="4" fill="#6bcb77"/>
+          <!-- Bacchetta con stella -->
+          <line x1="158" y1="122" x2="184" y2="82" stroke="#8b5e34" stroke-width="5.5" stroke-linecap="round"/>
+          ${star(188, 76, 15, '#ffd93d')}
+          ${star(42, 92, 8, '#ff8fab')}`;
+      } else if (clamped === 10) {
+        stageAcc = `
+          <!-- Corona reale + alone di stelle -->
+          <path d="M78 78 L84 38 L98 56 L110 30 L122 56 L136 38 L142 78 Z" fill="#ffd93d" stroke="${ink}" stroke-width="4.2" stroke-linejoin="round"/>
+          <circle cx="96" cy="67" r="4.2" fill="#ff6b6b"/>
+          <circle cx="110" cy="67" r="4.8" fill="#4d96ff"/>
+          <circle cx="124" cy="67" r="4.2" fill="#6bcb77"/>
+          <!-- Coppa d'oro -->
+          <g transform="translate(182, 106)">
+            <path d="M-18 -14 L18 -14 L14 8 Q0 20 -14 8 Z" fill="#ffd93d" stroke="${ink}" stroke-width="3.4" stroke-linejoin="round"/>
+            <path d="M-18 -10 Q-28 -8 -24 2 Q-20 6 -14 4 M18 -10 Q28 -8 24 2 Q20 6 14 4" fill="none" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>
+            <rect x="-5" y="14" width="10" height="10" fill="#ffd93d" stroke="${ink}" stroke-width="3"/>
+            <rect x="-12" y="23" width="24" height="6" rx="2" fill="#ff9f43" stroke="${ink}" stroke-width="2.8"/>
+          </g>
+          ${star(40, 80, 12, '#ffd93d')}
+          ${star(56, 42, 8, '#ff8fab')}
+          ${star(172, 42, 9, '#4d96ff')}
+          ${star(110, 14, 8, '#ffd93d')}`;
+      }
+
+      return `<svg viewBox="0 0 220 240" style="transform: scale(${scale});">
+        <ellipse cx="110" cy="212" ${shadowScale} fill="#b7e8e3"/>
+        <g transform="translate(0, ${jumpY})">
+          ${capeBehind}
+          <!-- Coda morbida -->
+          <path d="M76 178 Q36 188 24 162 Q48 156 80 164 Z" fill="${body}" stroke="${ink}" stroke-width="4.8" stroke-linejoin="round"/>
+          <!-- Creste dorsali morbide -->
+          <path d="M74 106 Q58 100 66 86 Q76 86 78 96 Z" fill="${crestA}" stroke="${ink}" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M72 132 Q54 128 62 114 Q74 114 76 124 Z" fill="${crestB}" stroke="${ink}" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M62 162 Q46 156 54 144 Q64 146 66 156 Z" fill="${crestC}" stroke="${ink}" stroke-width="3.2" stroke-linejoin="round"/>
+          <!-- Zampette paffute -->
+          <rect x="80" y="186" width="26" height="27" rx="12" fill="${bodyShade}" stroke="${ink}" stroke-width="4.6"/>
+          <circle cx="88" cy="209" r="3" fill="#fffdf5"/><circle cx="94" cy="210" r="3" fill="#fffdf5"/><circle cx="100" cy="209" r="3" fill="#fffdf5"/>
+          <rect x="114" y="186" width="26" height="27" rx="12" fill="${body}" stroke="${ink}" stroke-width="4.6"/>
+          <circle cx="122" cy="209" r="3" fill="#fffdf5"/><circle cx="128" cy="210" r="3" fill="#fffdf5"/><circle cx="134" cy="209" r="3" fill="#fffdf5"/>
+          <!-- Corpo morbido -->
+          <ellipse cx="110" cy="166" rx="40" ry="34" fill="${body}" stroke="${ink}" stroke-width="4.8"/>
+          <ellipse cx="110" cy="171" rx="25" ry="22" fill="${belly}"/>
+          <path d="M92 164 Q110 170 128 164 M90 176 Q110 182 130 176" fill="none" stroke="${bellyLine}" stroke-width="2.5" stroke-linecap="round"/>
+          ${leftArm}
+          ${waveRightArm}
+          <!-- Testa tenera -->
+          <ellipse cx="110" cy="108" rx="44" ry="36" fill="${body}" stroke="${ink}" stroke-width="4.8"/>
+          <!-- Guanciotte rosa -->
+          <circle cx="80" cy="120" r="6.5" fill="#ff8fab" opacity="0.68"/>
+          <circle cx="140" cy="120" r="6.5" fill="#ff8fab" opacity="0.68"/>
           ${eyes}
           ${mouth}
-          ${accumExtras}
-        </svg>`;
+          ${stageAcc}
+        </g>
+      </svg>`;
     }
 
     function renderGrumpyDino(level) {
       const clamped = Math.max(0, Math.min(10, level));
-      const scale = (0.48 + clamped * 0.052).toFixed(2);
-      const bodyColor = clamped >= 7 ? '#ff6b6b' : '#ff9f43';
-      const bellyColor = '#ffe8d6';
+      const scale = (0.72 + clamped * 0.028).toFixed(3);
+      // Colori caldi e simpatici, mai aggressivi
+      const body = clamped >= 8 ? '#ff8e66' : (clamped >= 5 ? '#ff9c5a' : '#ffad5a');
+      const bodyShade = clamped >= 8 ? '#e5724c' : (clamped >= 5 ? '#e6823f' : '#e8913d');
+      const belly = '#fff0dc';
+      const bellyLine = '#efd0b0';
+      const ink = '#2b2927';
 
-      // Stato 0: uovo arancione addormentato
+      const nest = `
+        <ellipse cx="110" cy="212" rx="64" ry="12" fill="#f7d2c2" opacity="0.8"/>
+        <ellipse cx="110" cy="184" rx="62" ry="20" fill="#8b5e34" stroke="${ink}" stroke-width="4"/>
+        <ellipse cx="110" cy="184" rx="46" ry="12" fill="#d9b99b"/>
+        <path d="M52 184 Q110 218 168 184 Q165 212 110 216 Q55 212 52 184 Z" fill="#b07d4f" stroke="${ink}" stroke-width="4.5" stroke-linejoin="round"/>
+        <path d="M70 196 L102 204 M118 204 L148 196 M84 208 L134 208" stroke="#6f4518" stroke-width="3.2" stroke-linecap="round"/>`;
+
+      const puff = (cx, cy, r) => `
+        <g fill="#f8f9fa" stroke="${ink}" stroke-width="2.8">
+          <circle cx="${cx}" cy="${cy}" r="${r}"/>
+          <circle cx="${(cx + r * 0.72).toFixed(1)}" cy="${(cy - r * 0.2).toFixed(1)}" r="${(r * 0.62).toFixed(1)}"/>
+        </g>`;
+
+      const star = (cx, cy, r, fill = '#ffd93d') => {
+        const ri = (r * 0.42).toFixed(1);
+        const pts = [];
+        for (let i = 0; i < 8; i++) {
+          const rad = i % 2 === 0 ? r : Number(ri);
+          const a = (i * Math.PI) / 4 - Math.PI / 2;
+          pts.push(`${(cx + Math.cos(a) * rad).toFixed(1)},${(cy + Math.sin(a) * rad).toFixed(1)}`);
+        }
+        return `<polygon points="${pts.join(' ')}" fill="${fill}" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/>`;
+      };
+
+      const jesterHat = (cx, cy) => `
+        <g transform="translate(${cx}, ${cy})">
+          <!-- Punta sinistra viola -->
+          <path d="M-8 10 Q-34 -18 -54 2 Q-40 -34 -2 -20 Z" fill="#a29bfe" stroke="${ink}" stroke-width="3.8" stroke-linejoin="round"/>
+          <!-- Punta destra gialla -->
+          <path d="M8 10 Q34 -18 54 2 Q40 -34 2 -20 Z" fill="#ffd93d" stroke="${ink}" stroke-width="3.8" stroke-linejoin="round"/>
+          <!-- Fascia centrale -->
+          <path d="M-30 12 Q0 -12 30 12 Q0 4 -30 12 Z" fill="#6bcb77" stroke="${ink}" stroke-width="3.5" stroke-linejoin="round"/>
+          <!-- Campanellini tondi -->
+          <circle cx="-55" cy="5" r="7.5" fill="#ffd93d" stroke="${ink}" stroke-width="3"/>
+          <circle cx="55" cy="5" r="7.5" fill="#a29bfe" stroke="${ink}" stroke-width="3"/>
+          <circle cx="0" cy="-22" r="6.5" fill="#ff8fab" stroke="${ink}" stroke-width="2.8"/>
+        </g>`;
+
+      // Livello 0: uovo birichino storto con ciuffetto a ricciolo
       if (clamped === 0) {
-        return `
-          <svg viewBox="0 0 200 220" style="transform: scale(0.62);">
-            <ellipse cx="100" cy="196" rx="52" ry="12" fill="#f7c5b2" opacity="0.7"/>
-            <path d="M100 68 C58 68 42 126 42 158 C42 186 68 198 100 198 C132 198 158 186 158 158 C158 126 142 68 100 68 Z" fill="#ff9f43" stroke="#2b2927" stroke-width="6"/>
-            <circle cx="78" cy="134" r="9" fill="#ffe8d6"/>
-            <circle cx="122" cy="152" r="12" fill="#ffe8d6"/>
-            <path d="M84 114 L116 114" stroke="#2b2927" stroke-width="4.5" stroke-linecap="round"/>
-          </svg>`;
-      }
-
-      // Accessori buffamente brontoloni per i 10 stati
-      const extras = [
-        `<path d="M74 74 L92 80" stroke="#2b2927" stroke-width="5" stroke-linecap="round"/>`, // 1: sopracciglio perplesso
-        `<path d="M126 74 L108 80" stroke="#2b2927" stroke-width="5" stroke-linecap="round"/>`, // 2: entrambe le sopracciglia
-        `<circle cx="70" cy="104" r="8" fill="#ff4d4d" opacity="0.55"/><circle cx="130" cy="104" r="8" fill="#ff4d4d" opacity="0.55"/>`, // 3: guance rosse
-        `<path d="M72 142 L128 142" stroke="#2b2927" stroke-width="8" stroke-linecap="round"/>`, // 4: braccia conserte
-        `<circle cx="52" cy="64" r="11" fill="#e9ecef" stroke="#2b2927" stroke-width="3.5"/>`, // 5: sbuffo di fumo sx
-        `<circle cx="148" cy="60" r="13" fill="#e9ecef" stroke="#2b2927" stroke-width="3.5"/>`, // 6: sbuffo di fumo dx
-        `<circle cx="38" cy="48" r="9" fill="#dee2e6" stroke="#2b2927" stroke-width="3"/>`, // 7: altra nuvoletta
-        `<path d="M100 44 L88 22 L106 24 L94 4" fill="none" stroke="#ffd93d" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>`, // 8: fulmine buffo
-        `<path d="M138 36 L146 20 L158 26 L166 10" fill="none" stroke="#ffd93d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>`, // 9: secondo fulmine
-        `<text x="64" y="34" font-family="Fredoka, sans-serif" font-size="28" font-weight="800" fill="#ff4d4d" stroke="#2b2927" stroke-width="1.5">UFF!</text>` // 10: UFF! fumetto
-      ];
-
-      let accumExtras = '';
-      for (let i = 0; i < clamped; i++) {
-        accumExtras += extras[i];
-      }
-
-      // Bocca sempre più imbronciata (ma buffa)
-      let mouth = `<path d="M88 112 Q100 104 112 112" fill="none" stroke="#2b2927" stroke-width="4.5" stroke-linecap="round"/>`;
-      if (clamped >= 4 && clamped <= 7) {
-        mouth = `<path d="M82 114 L92 106 L100 114 L108 106 L118 114" fill="none" stroke="#2b2927" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>`;
-      } else if (clamped >= 8) {
-        mouth = `<ellipse cx="100" cy="112" rx="16" ry="10" fill="#2b2927"/><path d="M90 110 L110 110" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`;
-      }
-
-      return `
-        <svg viewBox="0 0 200 220" style="transform: scale(${scale});">
-          <ellipse cx="100" cy="200" rx="58" ry="12" fill="#f7c5b2" opacity="0.8"/>
-          <!-- Coda -->
-          <path d="M142 158 Q174 164 180 144 Q162 140 138 146 Z" fill="${bodyColor}" stroke="#2b2927" stroke-width="5" stroke-linejoin="round"/>
-          <!-- Zampette -->
-          <rect x="68" y="176" width="22" height="24" rx="10" fill="${bodyColor}" stroke="#2b2927" stroke-width="5"/>
-          <rect x="110" y="176" width="22" height="24" rx="10" fill="${bodyColor}" stroke="#2b2927" stroke-width="5"/>
-          <!-- Corpo -->
-          <ellipse cx="100" cy="148" rx="48" ry="40" fill="${bodyColor}" stroke="#2b2927" stroke-width="5.5"/>
-          <ellipse cx="100" cy="152" rx="30" ry="26" fill="${bellyColor}"/>
-          <!-- Testa -->
-          <circle cx="100" cy="92" r="40" fill="${bodyColor}" stroke="#2b2927" stroke-width="5.5"/>
-          <!-- Occhi -->
-          <circle cx="84" cy="90" r="6" fill="#2b2927"/>
-          <circle cx="116" cy="90" r="6" fill="#2b2927"/>
-          ${mouth}
-          ${accumExtras}
+        return `<svg viewBox="0 0 220 240" style="transform: scale(${scale});">
+          ${nest}
+          <g transform="translate(110,148) rotate(8)">
+            <!-- Ciuffetto buffo -->
+            <path d="M-2 -60 C-8 -76 12 -80 8 -66 C6 -58 -6 -60 -2 -60" fill="none" stroke="${ink}" stroke-width="4" stroke-linecap="round"/>
+            <path d="M0 -60 C-36 -60 -50 -8 -50 24 C-50 48 -28 56 0 56 C28 56 50 48 50 24 C50 -8 36 -60 0 -60 Z" fill="${body}" stroke="${ink}" stroke-width="5"/>
+            <circle cx="-22" cy="-2" r="10" fill="${belly}"/>
+            <circle cx="22" cy="22" r="12" fill="${belly}"/>
+            <circle cx="14" cy="-22" r="7" fill="#ffd93d" stroke="${ink}" stroke-width="2.2"/>
+            <!-- Faccina assonnata/birichina -->
+            <path d="M-16 -10 Q-10 -4 -4 -10 M4 -10 Q10 -4 16 -10" fill="none" stroke="${ink}" stroke-width="3.2" stroke-linecap="round"/>
+            <circle cx="0" cy="4" r="3.8" fill="${ink}"/>
+          </g>
         </svg>`;
+      }
+
+      // Livello 1: guscio di traverso con occhioni buffi e asimmetrici
+      if (clamped === 1) {
+        return `<svg viewBox="0 0 220 240" style="transform: scale(${scale});">
+          ${nest}
+          <path d="M62 150 L80 138 L94 152 L110 136 L126 152 L142 138 L158 152 C160 188 140 202 110 202 C80 202 60 188 62 150 Z" fill="#fff0dc" stroke="${ink}" stroke-width="4.5" stroke-linejoin="round"/>
+          <ellipse cx="110" cy="128" rx="36" ry="29" fill="${body}" stroke="${ink}" stroke-width="4.5"/>
+          <circle cx="95" cy="126" r="9" fill="#fffdf5" stroke="${ink}" stroke-width="2.6"/>
+          <circle cx="97" cy="126" r="4.6" fill="${ink}"/>
+          <circle cx="99" cy="123" r="1.8" fill="#fff"/>
+          <circle cx="125" cy="128" r="6.8" fill="#fffdf5" stroke="${ink}" stroke-width="2.6"/>
+          <circle cx="124" cy="128" r="3.8" fill="${ink}"/>
+          <circle cx="126" cy="125" r="1.4" fill="#fff"/>
+          <path d="M84 113 Q95 107 104 114" fill="none" stroke="${ink}" stroke-width="3.5" stroke-linecap="round"/>
+          <!-- Guscio superiore calato buffo di traverso -->
+          <g transform="translate(114,92) rotate(16)">
+            <path d="M-40 16 C-34 -18 -14 -32 0 -32 C16 -32 34 -18 40 16 L24 6 L10 20 L-4 6 L-18 20 Z" fill="#fff0dc" stroke="${ink}" stroke-width="4.5" stroke-linejoin="round"/>
+            <circle cx="-12" cy="-6" r="6" fill="${body}" stroke="${ink}" stroke-width="2"/>
+            <circle cx="14" cy="0" r="5" fill="#ffd93d" stroke="${ink}" stroke-width="1.8"/>
+          </g>
+        </svg>`;
+      }
+
+      // Livello 2: cucciolo seduto perplesso (un sopracciglio su e uno giù + zampina sul mento)
+      if (clamped === 2) {
+        return `<svg viewBox="0 0 220 240" style="transform: scale(${scale});">
+          <ellipse cx="110" cy="212" rx="54" ry="11" fill="#f7d2c2" opacity="0.85"/>
+          <path d="M144 184 Q176 190 184 170 Q164 166 142 172 Z" fill="${body}" stroke="${ink}" stroke-width="4.5" stroke-linejoin="round"/>
+          <ellipse cx="110" cy="176" rx="40" ry="34" fill="${body}" stroke="${ink}" stroke-width="4.8"/>
+          <ellipse cx="110" cy="180" rx="24" ry="22" fill="${belly}"/>
+          <path d="M92 174 Q110 180 128 174 M90 184 Q110 190 130 184" fill="none" stroke="${bellyLine}" stroke-width="2.5" stroke-linecap="round"/>
+          <ellipse cx="86" cy="204" rx="14" ry="10" fill="${body}" stroke="${ink}" stroke-width="4"/>
+          <ellipse cx="134" cy="204" rx="14" ry="10" fill="${body}" stroke="${ink}" stroke-width="4"/>
+          <!-- Zampina sinistra rilassata -->
+          <path d="M78 164 Q68 172 72 182" fill="none" stroke="${ink}" stroke-width="11" stroke-linecap="round"/>
+          <path d="M78 164 Q68 172 72 182" fill="none" stroke="${body}" stroke-width="5.5" stroke-linecap="round"/>
+          <!-- Testa -->
+          <ellipse cx="110" cy="122" rx="42" ry="36" fill="${body}" stroke="${ink}" stroke-width="4.8"/>
+          <!-- Zampina destra sul mento "mmh?" -->
+          <path d="M142 162 Q144 146 128 144" fill="none" stroke="${ink}" stroke-width="11" stroke-linecap="round"/>
+          <path d="M142 162 Q144 146 128 144" fill="none" stroke="${body}" stroke-width="5.5" stroke-linecap="round"/>
+          <circle cx="93" cy="120" r="8.8" fill="#fffdf5" stroke="${ink}" stroke-width="2.6"/>
+          <circle cx="95" cy="119" r="4.5" fill="${ink}"/>
+          <circle cx="97" cy="116" r="1.8" fill="#fff"/>
+          <circle cx="127" cy="120" r="8.8" fill="#fffdf5" stroke="${ink}" stroke-width="2.6"/>
+          <circle cx="129" cy="119" r="4.5" fill="${ink}"/>
+          <circle cx="131" cy="116" r="1.8" fill="#fff"/>
+          <!-- Sopracciglia asimmetriche buffe -->
+          <path d="M82 104 Q93 96 102 104" fill="none" stroke="${ink}" stroke-width="3.8" stroke-linecap="round"/>
+          <path d="M118 109 L136 107" fill="none" stroke="${ink}" stroke-width="3.8" stroke-linecap="round"/>
+          <circle cx="79" cy="132" r="5.5" fill="#ff8fab" opacity="0.65"/>
+          <circle cx="141" cy="132" r="5.5" fill="#ff8fab" opacity="0.65"/>
+          <circle cx="106" cy="137" r="4.5" fill="none" stroke="${ink}" stroke-width="3.4"/>
+          <text x="160" y="96" font-family="Fredoka, Nunito, sans-serif" font-size="24" font-weight="800" fill="#a29bfe" stroke="${ink}" stroke-width="1">?</text>
+        </svg>`;
+      }
+
+      // Livelli 3..10: sempre più buffo, giocoso e mattacchione (zero denti / zero fulmini / zero rabbia)
+      const eyes = clamped === 6
+        ? `<circle cx="92" cy="105" r="9.5" fill="#fffdf5" stroke="${ink}" stroke-width="2.8"/>
+           <circle cx="94" cy="99" r="4.4" fill="${ink}"/>
+           <circle cx="128" cy="105" r="9.5" fill="#fffdf5" stroke="${ink}" stroke-width="2.8"/>
+           <circle cx="126" cy="99" r="4.4" fill="${ink}"/>`
+        : clamped >= 9
+          ? `<path d="M84 100 L100 106 L84 112" fill="none" stroke="${ink}" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+             <path d="M136 100 L120 106 L136 112" fill="none" stroke="${ink}" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>`
+          : `<circle cx="92" cy="106" r="9.2" fill="#fffdf5" stroke="${ink}" stroke-width="2.8"/>
+             <circle cx="94" cy="107" r="4.8" fill="${ink}"/>
+             <circle cx="96" cy="104" r="1.9" fill="#fff"/>
+             <circle cx="128" cy="106" r="9.2" fill="#fffdf5" stroke="${ink}" stroke-width="2.8"/>
+             <circle cx="126" cy="107" r="4.8" fill="${ink}"/>
+             <circle cx="128" cy="104" r="1.9" fill="#fff"/>`;
+
+      const brows = clamped >= 9
+        ? ''
+        : (clamped === 3 || clamped === 4 || clamped === 7)
+          ? `<path d="M82 91 Q92 84 102 91" fill="none" stroke="${ink}" stroke-width="3.8" stroke-linecap="round"/>
+             <path d="M118 93 L137 91" fill="none" stroke="${ink}" stroke-width="3.8" stroke-linecap="round"/>`
+          : `<path d="M82 92 Q92 86 101 92 M119 92 Q128 86 138 92" fill="none" stroke="${ink}" stroke-width="3.6" stroke-linecap="round"/>`;
+
+      const cheeks = clamped === 5
+        ? `<circle cx="72" cy="118" r="14" fill="#ffb3b3" stroke="${ink}" stroke-width="3"/>
+           <circle cx="148" cy="118" r="14" fill="#ffb3b3" stroke="${ink}" stroke-width="3"/>`
+        : `<circle cx="79" cy="119" r="7" fill="#ff8fab" opacity="0.68"/>
+           <circle cx="141" cy="119" r="7" fill="#ff8fab" opacity="0.68"/>`;
+
+      let mouth = `<circle cx="110" cy="126" r="5.5" fill="#ff8fab" stroke="${ink}" stroke-width="3.2"/>`; // lvl 3: "o" buffo
+      if (clamped === 4 || clamped === 7 || clamped === 8 || clamped === 10) {
+        mouth = `
+          <path d="M96 122 Q110 132 124 122" fill="none" stroke="${ink}" stroke-width="3.8" stroke-linecap="round"/>
+          <!-- Linguaccia rosa buffa -->
+          <path d="M110 126 C110 140 124 140 122 124 Z" fill="#ff8fab" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/>
+          <line x1="116" y1="126" x2="116" y2="133" stroke="#e05d80" stroke-width="2" stroke-linecap="round"/>`;
+      } else if (clamped === 5) {
+        mouth = `<path d="M98 125 Q104 131 110 125 Q116 131 122 125" fill="none" stroke="${ink}" stroke-width="3.8" stroke-linecap="round"/>`;
+      } else if (clamped === 6) {
+        mouth = `<ellipse cx="110" cy="127" rx="7" ry="8" fill="#ff8fab" stroke="${ink}" stroke-width="3.2"/>`;
+      } else if (clamped === 9) {
+        mouth = `<path d="M92 121 Q110 139 128 121 Z" fill="#ff8fab" stroke="${ink}" stroke-width="3.6" stroke-linejoin="round"/>`;
+      }
+
+      // Nasino rosso da pagliaccio ai livelli 9 e 10
+      const clownNose = clamped >= 9
+        ? `<circle cx="110" cy="115" r="8" fill="#ff595e" stroke="${ink}" stroke-width="3"/>
+           <circle cx="107" cy="112" r="2.6" fill="#fff" opacity="0.75"/>`
+        : '';
+
+      // Braccine sempre simpatiche e vivaci
+      const arms = clamped >= 8
+        ? `<path d="M78 152 Q56 138 54 122" fill="none" stroke="${ink}" stroke-width="13" stroke-linecap="round"/>
+           <path d="M78 152 Q56 138 54 122" fill="none" stroke="${body}" stroke-width="6.4" stroke-linecap="round"/>
+           <path d="M142 152 Q164 138 166 122" fill="none" stroke="${ink}" stroke-width="13" stroke-linecap="round"/>
+           <path d="M142 152 Q164 138 166 122" fill="none" stroke="${body}" stroke-width="6.4" stroke-linecap="round"/>`
+        : `<path d="M78 154 Q58 158 60 170" fill="none" stroke="${ink}" stroke-width="13" stroke-linecap="round"/>
+           <path d="M78 154 Q58 158 60 170" fill="none" stroke="${body}" stroke-width="6.4" stroke-linecap="round"/>
+           <path d="M142 154 Q162 158 160 170" fill="none" stroke="${ink}" stroke-width="13" stroke-linecap="round"/>
+           <path d="M142 154 Q162 158 160 170" fill="none" stroke="${body}" stroke-width="6.4" stroke-linecap="round"/>`;
+
+      let stageAcc = '';
+      if (clamped === 3) {
+        stageAcc = star(50, 96, 7, '#a29bfe');
+      } else if (clamped === 4) {
+        stageAcc = puff(48, 114, 9);
+      } else if (clamped === 5) {
+        stageAcc = puff(42, 118, 9) + puff(170, 114, 9);
+      } else if (clamped === 6) {
+        stageAcc = `
+          <!-- Nuvoletta azzurra birichina (soffice, non temporale) -->
+          <path d="M76 46 C62 46 62 28 76 26 C82 12 104 10 114 22 C126 12 146 20 144 34 C156 36 154 46 140 46 Z" fill="#a8dadc" stroke="${ink}" stroke-width="3.6" stroke-linejoin="round"/>
+          <path d="M96 54 Q92 60 96 64 Q100 60 96 54 Z M124 54 Q120 60 124 64 Q128 60 124 54 Z" fill="#4d96ff" stroke="${ink}" stroke-width="1.8" stroke-linejoin="round"/>`;
+      } else if (clamped === 7) {
+        stageAcc = `
+          <!-- Grande foglia verde in testa come ombrellino buffo -->
+          <path d="M110 74 L110 56" stroke="#6f4518" stroke-width="5" stroke-linecap="round"/>
+          <path d="M110 58 C78 60 56 34 62 22 C86 10 126 12 158 28 C154 46 136 60 110 58 Z" fill="#6bcb77" stroke="${ink}" stroke-width="3.8" stroke-linejoin="round"/>
+          <path d="M68 26 Q110 38 150 32" fill="none" stroke="#3c9149" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M84 64 Q80 70 84 74 Q88 70 84 64 Z" fill="#4d96ff" stroke="${ink}" stroke-width="1.8"/>`;
+      } else if (clamped === 8) {
+        stageAcc = jesterHat(110, 74) + star(42, 102, 7) + star(178, 104, 7, '#a29bfe');
+      } else if (clamped === 9) {
+        stageAcc = jesterHat(110, 74)
+          + `<circle cx="46" cy="96" r="10" fill="#ff6b6b" stroke="${ink}" stroke-width="3"/>
+             <circle cx="174" cy="96" r="10" fill="#4d96ff" stroke="${ink}" stroke-width="3"/>
+             <circle cx="38" cy="134" r="9" fill="#ffd93d" stroke="${ink}" stroke-width="3"/>
+             <circle cx="182" cy="134" r="9" fill="#6bcb77" stroke="${ink}" stroke-width="3"/>`;
+      } else if (clamped === 10) {
+        stageAcc = jesterHat(94, 74)
+          + `<circle cx="38" cy="98" r="9" fill="#4d96ff" stroke="${ink}" stroke-width="2.8"/>
+             <circle cx="40" cy="138" r="8" fill="#ffd93d" stroke="${ink}" stroke-width="2.6"/>
+             ${star(182, 104, 9, '#ffd93d')}
+             ${star(186, 146, 7, '#6bcb77')}
+             <!-- Fumetto allegro UFFI! -->
+             <g transform="translate(168, 34)">
+               <path d="M-38 -18 L38 -18 Q44 -18 44 -10 L44 10 Q44 18 36 18 L-10 18 L-20 30 L-16 18 L-36 18 Q-44 18 -44 10 L-44 -10 Q-44 -18 -38 -18 Z" fill="#fffdf5" stroke="${ink}" stroke-width="3.4" stroke-linejoin="round"/>
+               <text x="0" y="6" text-anchor="middle" font-family="Fredoka, Nunito, sans-serif" font-size="20" font-weight="800" fill="#ff7f50">UFFI!</text>
+             </g>`;
+      }
+
+      return `<svg viewBox="0 0 220 240" style="transform: scale(${scale});">
+        <ellipse cx="110" cy="212" rx="56" ry="11" fill="#f7d2c2" opacity="0.82"/>
+        <!-- Codina arricciata giocosa -->
+        <path d="M144 178 Q186 186 192 156 Q178 148 172 162 Q160 166 140 164 Z" fill="${body}" stroke="${ink}" stroke-width="4.8" stroke-linejoin="round"/>
+        <!-- Crestine pastello -->
+        <path d="M146 106 Q162 100 154 86 Q144 86 142 96 Z" fill="#ffd93d" stroke="${ink}" stroke-width="3.4" stroke-linejoin="round"/>
+        <path d="M148 132 Q166 128 158 114 Q146 114 144 124 Z" fill="#a29bfe" stroke="${ink}" stroke-width="3.4" stroke-linejoin="round"/>
+        <!-- Zampette paffute -->
+        <rect x="80" y="186" width="26" height="27" rx="12" fill="${bodyShade}" stroke="${ink}" stroke-width="4.6"/>
+        <circle cx="88" cy="209" r="3" fill="#fffdf5"/><circle cx="94" cy="210" r="3" fill="#fffdf5"/><circle cx="100" cy="209" r="3" fill="#fffdf5"/>
+        <rect x="114" y="186" width="26" height="27" rx="12" fill="${body}" stroke="${ink}" stroke-width="4.6"/>
+        <circle cx="122" cy="209" r="3" fill="#fffdf5"/><circle cx="128" cy="210" r="3" fill="#fffdf5"/><circle cx="134" cy="209" r="3" fill="#fffdf5"/>
+        <!-- Corpo morbido -->
+        <ellipse cx="110" cy="166" rx="40" ry="34" fill="${body}" stroke="${ink}" stroke-width="4.8"/>
+        <ellipse cx="110" cy="171" rx="25" ry="22" fill="${belly}"/>
+        <path d="M92 164 Q110 170 128 164 M90 176 Q110 182 130 176" fill="none" stroke="${bellyLine}" stroke-width="2.5" stroke-linecap="round"/>
+        ${arms}
+        <!-- Testa tonda e buffa -->
+        <ellipse cx="110" cy="108" rx="44" ry="36" fill="${body}" stroke="${ink}" stroke-width="4.8"/>
+        ${eyes}
+        ${brows}
+        ${cheeks}
+        ${mouth}
+        ${clownNose}
+        ${stageAcc}
+      </svg>`;
     }
 
     // =========================================================================
@@ -2727,9 +3088,9 @@
           celebrateBig = true;
         } else if (happyCount > grumpyCount) {
           medal = '🏅';
-          title = 'Evviva! Ha vinto Dino Felice! 🎉';
+          title = 'Wow! Ha vinto Dino Felice! 🎉';
           summary = `Bravissimo! Hai portato Dino Felice al livello ${happyCount} contro il livello ${grumpyCount} di Dino Brontolone!`;
-          speech = 'Evviva! Ha vinto Dino Felice! Sei stato bravissimo!';
+          speech = 'Wow! Ha vinto Dino Felice! Sei stato bravissimo!';
           celebrateBig = true;
         } else if (happyCount === grumpyCount) {
           medal = '🤝';
@@ -2738,9 +3099,9 @@
           speech = 'Che bella sfida! Pareggio tra i dinosauri!';
         } else {
           medal = '😄';
-          title = 'Dino Brontolone fa il buffone! 🦖';
+          title = 'Dino Brontolone fa il mattacchione! 🦖';
           summary = `Questa volta Dino Brontolone è cresciuto di più (${grumpyCount} a ${happyCount}), ma la prossima partita vinciamo noi!`;
-          speech = 'Dino Brontolone fa il buffone! Riproviamo insieme, sei bravissimo!';
+          speech = 'Dino Brontolone ha fatto il mattacchione! Riproviamo insieme?!';
         }
 
         if (winMedal) winMedal.textContent = medal;
