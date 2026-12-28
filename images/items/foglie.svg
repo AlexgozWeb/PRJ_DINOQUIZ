@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img" aria-label="Foglia">
+  <ellipse cx="40" cy="72" rx="18" ry="4" fill="#2b2927" opacity="0.12"/>
+  <path d="M40 10 C64 22 66 50 40 66 C14 50 16 22 40 10 Z" fill="#6bcb77" stroke="#2b2927" stroke-width="4.2" stroke-linejoin="round"/>
+  <path d="M40 18 L40 71" stroke="#2b2927" stroke-width="4" stroke-linecap="round"/>
+  <path d="M40 32 L52 24 M40 42 L28 34 M40 50 L50 43 M40 56 L30 49" stroke="#2b2927" stroke-width="3" stroke-linecap="round"/>
+</svg>

@@ -164,6 +164,127 @@
       justify-content: center;
       flex-shrink: 0;
     }
+    .voice-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 999px;
+      background: var(--purple);
+      color: #fff;
+      font-size: 1.4rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .top-bar { position: relative; }
+    .voice-panel {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      z-index: 60;
+      width: min(320px, calc(100vw - 24px));
+      padding: 14px 16px;
+      display: none;
+      flex-direction: column;
+      gap: 11px;
+      background: var(--cream);
+      border: 4px solid var(--ink);
+      border-radius: 22px;
+      box-shadow: 0 7px 0 var(--ink);
+    }
+    .voice-panel.open {
+      display: flex;
+      animation: popIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .voice-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+    .voice-close-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 2.5px solid var(--ink);
+      background: var(--sage);
+      color: var(--ink);
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .voice-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .voice-toggle-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--leaf);
+      cursor: pointer;
+    }
+    .voice-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+    .voice-select {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 7px 10px;
+      border: 3px solid var(--ink);
+      border-radius: 12px;
+      background: #fff;
+      color: var(--ink);
+    }
+    .voice-style-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .voice-style-btn {
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 800;
+      padding: 7px 8px;
+      border-radius: 12px;
+      border: 3px solid var(--ink);
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .voice-style-btn.active {
+      background: var(--sun);
+    }
+    .voice-test-btn {
+      width: 100%;
+      border-radius: 14px;
+      padding: 8px 12px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      background: var(--mint);
+      color: var(--ink);
+    }
+    @keyframes speakPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 5px 0 var(--ink); }
+      50% { transform: scale(1.09); box-shadow: 0 6px 0 var(--ink), 0 0 0 6px rgba(77, 150, 255, 0.35); }
+    }
+    .speak-btn.is-speaking {
+      animation: speakPulse 0.75s ease-in-out infinite;
+    }
+    .question-text.is-speaking {
+      color: #1f5fb8;
+    }
 
     /* Palcoscenico centrale con i 2 dinosauri ai lati */
     .stage-grid {
@@ -281,10 +402,49 @@
       align-items: center;
       justify-content: center;
     }
-    .scene-box svg {
+    .scene-box img.scene-img {
       width: 100%;
       height: 100%;
+      object-fit: cover;
       display: block;
+    }
+    .count-scene {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      overflow: hidden;
+    }
+    .count-scene.has-hill::after {
+      content: "";
+      position: absolute;
+      left: -8%;
+      right: -8%;
+      bottom: -24px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(107, 203, 119, 0.28);
+      pointer-events: none;
+    }
+    .count-row {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .count-item-img {
+      display: block;
+      object-fit: contain;
+      flex-shrink: 0;
+      filter: drop-shadow(0 3px 2px rgba(43, 41, 39, 0.16));
     }
 
     .question-row {
@@ -301,22 +461,18 @@
       font-weight: 800;
       line-height: 1.25;
       color: var(--ink);
+      cursor: pointer;
     }
 
-    .next-btn {
-      display: none;
-      background: var(--sun);
-      color: var(--ink);
-      border-radius: 999px;
-      padding: 12px 30px;
-      font-size: 1.35rem;
-      font-weight: 800;
-      align-items: center;
-      gap: 8px;
+    .ans-correct {
+      outline: 5px solid var(--leaf);
+      outline-offset: 2px;
+      transform: scale(1.08);
+      filter: brightness(1.06);
     }
-    .next-btn.visible {
-      display: inline-flex;
-      animation: popIn 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    .ans-wrong {
+      outline: 5px solid var(--orange);
+      outline-offset: 2px;
     }
 
     /* Pulsanti numerici 1-10 */
@@ -572,6 +728,31 @@
             <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
           </svg>
         </button>
+        <button id="voice-settings-btn" class="cartoon-btn voice-btn" type="button" aria-label="Impostazioni voce" aria-expanded="false" title="Impostazioni voce">🎙️</button>
+      </div>
+
+      <!-- Pannello impostazioni assistente di lettura -->
+      <div id="voice-panel" class="voice-panel" role="dialog" aria-label="Impostazioni assistente vocale">
+        <div class="voice-panel-head">
+          <span>Assistente vocale</span>
+          <button id="voice-close-btn" class="voice-close-btn" type="button" aria-label="Chiudi">×</button>
+        </div>
+        <label class="voice-toggle-row" for="auto-read-toggle">
+          <span>Leggi domande in automatico</span>
+          <input id="auto-read-toggle" type="checkbox" checked />
+        </label>
+        <div class="voice-field">
+          <span>Stile della voce</span>
+          <div class="voice-style-row">
+            <button id="style-playful-btn" class="voice-style-btn active" type="button">Voce simpatica 🦖</button>
+            <button id="style-calm-btn" class="voice-style-btn" type="button">Voce calma 😊</button>
+          </div>
+        </div>
+        <label class="voice-field" for="voice-select">
+          <span>Voce italiana</span>
+          <select id="voice-select" class="voice-select"></select>
+        </label>
+        <button id="voice-test-btn" class="cartoon-btn voice-test-btn" type="button">Prova voce 🔊</button>
       </div>
     </header>
 
@@ -594,7 +775,7 @@
         <div id="scene-container" class="scene-box pop-in"></div>
 
         <div class="question-row">
-          <h2 id="question-text" class="question-text">Caricamento...</h2>
+          <h2 id="question-text" class="question-text" title="Tocca per ascoltare la domanda">Caricamento...</h2>
           <button id="speak-btn" class="cartoon-btn speak-btn" type="button" aria-label="Ascolta la domanda" title="Ascolta la domanda">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
               <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" fill-opacity="0.25"/>
@@ -603,11 +784,6 @@
             </svg>
           </button>
         </div>
-
-        <button id="next-btn" class="cartoon-btn next-btn" type="button">
-          <span>PROSSIMA DOMANDA</span>
-          <span aria-hidden="true">➡️</span>
-        </button>
       </main>
 
       <!-- DINO BRONTOLONE (destra) -->
@@ -665,6 +841,8 @@
     </div>
   </div>
 
+  <script src="./images-config.js"></script>
+  <script src="./questions.js"></script>
   <script>
     // =========================================================================
     // 1. AUDIO SINTETIZZATO (Web Audio API) E VOCE ITALIANA (Web Speech API)
@@ -739,17 +917,146 @@
       } catch (e) {}
     }
 
-    function speakText(text) {
+    // Preferenze assistente vocale salvate sul dispositivo
+    const VOICE_PREFS_KEY = 'dinoquiz_voice_prefs';
+    const DEFAULT_VOICE_PREFS = { autoRead: true, style: 'playful', voiceURI: '' };
+    let voicePrefs = loadVoicePrefs();
+    let cachedVoices = [];
+    let speakDelayTimer = null;
+    let happyPhraseIdx = 0;
+    let grumpyPhraseIdx = 0;
+    const HAPPY_PHRASES = ['Bravo!', 'Evviva!', 'Super!', 'Fantastico!', 'Urrà!', 'Grande!'];
+    const GRUMPY_PHRASES = ['Ops!', 'Quasi!', 'Pazienza!', 'Oh no!'];
+
+    function loadVoicePrefs() {
       try {
-        if (!('speechSynthesis' in window)) return;
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = 'it-IT';
-        utter.rate = 0.92;
-        utter.pitch = 1.08;
-        window.speechSynthesis.speak(utter);
+        const raw = localStorage.getItem(VOICE_PREFS_KEY);
+        if (!raw) return { ...DEFAULT_VOICE_PREFS };
+        const parsed = JSON.parse(raw);
+        return {
+          autoRead: typeof parsed.autoRead === 'boolean' ? parsed.autoRead : true,
+          style: parsed.style === 'calm' ? 'calm' : 'playful',
+          voiceURI: typeof parsed.voiceURI === 'string' ? parsed.voiceURI : ''
+        };
+      } catch (e) {
+        return { ...DEFAULT_VOICE_PREFS };
+      }
+    }
+
+    function saveVoicePrefs() {
+      try {
+        localStorage.setItem(VOICE_PREFS_KEY, JSON.stringify(voicePrefs));
       } catch (e) {}
     }
+
+    function scoreItalianVoice(v) {
+      const name = (v.name || '').toLowerCase();
+      const lang = (v.lang || '').toLowerCase();
+      let score = 0;
+      if (/natural|neural|online|premium|enhanced|siri/.test(name)) score += 60;
+      if (name.includes('google')) score += 40;
+      if (/elsa|isabella|alice|federica|paola|fabiola|imelda|irma|palmira|chiara|silvia|sofia|bianca/.test(name)) score += 30;
+      if (lang === 'it-it') score += 10;
+      if (/espeak|compact/.test(name)) score -= 35;
+      return score;
+    }
+
+    function getItalianVoices() {
+      try {
+        if (!('speechSynthesis' in window)) return [];
+        const all = window.speechSynthesis.getVoices() || [];
+        if (all.length > 0) cachedVoices = all;
+        return cachedVoices
+          .filter(v => (v.lang || '').toLowerCase().startsWith('it'))
+          .sort((a, b) => scoreItalianVoice(b) - scoreItalianVoice(a));
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function getSelectedItalianVoice() {
+      const italian = getItalianVoices();
+      if (italian.length === 0) return null;
+      if (voicePrefs.voiceURI) {
+        const chosen = italian.find(v => v.voiceURI === voicePrefs.voiceURI);
+        if (chosen) return chosen;
+      }
+      return italian[0];
+    }
+
+    function setSpeakingVisual(active) {
+      const s1 = document.getElementById('speak-btn');
+      const s2 = document.getElementById('top-speak-btn');
+      const qt = document.getElementById('question-text');
+      [s1, s2, qt].forEach(el => {
+        if (!el) return;
+        el.classList.toggle('is-speaking', active);
+      });
+    }
+
+    function speakText(text, opts = {}) {
+      try {
+        if (!('speechSynthesis' in window) || !text) return;
+        if (speakDelayTimer) {
+          clearTimeout(speakDelayTimer);
+          speakDelayTimer = null;
+        }
+        window.speechSynthesis.cancel();
+        speakDelayTimer = setTimeout(() => {
+          speakDelayTimer = null;
+          try {
+            const utter = new SpeechSynthesisUtterance(text);
+            const voice = getSelectedItalianVoice();
+            if (voice) {
+              utter.voice = voice;
+              utter.lang = voice.lang || 'it-IT';
+            } else {
+              utter.lang = 'it-IT';
+            }
+            const voiceName = (voice && voice.name ? voice.name : '').toLowerCase();
+            const isNatural = /natural|neural|online/.test(voiceName);
+            if (voicePrefs.style === 'calm') {
+              utter.pitch = 1.0;
+              utter.rate = 0.88;
+            } else {
+              utter.pitch = isNatural ? 1.07 : 1.18;
+              utter.rate = isNatural ? 0.98 : 0.96;
+            }
+            if (typeof opts.pitch === 'number') utter.pitch = opts.pitch;
+            if (typeof opts.rate === 'number') utter.rate = opts.rate;
+
+            utter.onstart = () => setSpeakingVisual(true);
+            utter.onend = () => setSpeakingVisual(false);
+            utter.onerror = () => setSpeakingVisual(false);
+            window.speechSynthesis.speak(utter);
+          } catch (err) {
+            setSpeakingVisual(false);
+          }
+        }, 50);
+      } catch (e) {
+        setSpeakingVisual(false);
+      }
+    }
+
+    function speakFeedback(isCorrect) {
+      if (isCorrect) {
+        const phrase = HAPPY_PHRASES[happyPhraseIdx % HAPPY_PHRASES.length];
+        happyPhraseIdx++;
+        speakText(phrase);
+      } else {
+        const phrase = GRUMPY_PHRASES[grumpyPhraseIdx % GRUMPY_PHRASES.length];
+        grumpyPhraseIdx++;
+        speakText(phrase);
+      }
+    }
+
+    function unlockAudioOnce() {
+      getAudioCtx();
+      try {
+        if ('speechSynthesis' in window) getItalianVoices();
+      } catch (e) {}
+    }
+    document.addEventListener('pointerdown', unlockAudioOnce, { once: true });
 
     // =========================================================================
     // 2. CORIANDOLI (Canvas)
@@ -962,277 +1269,77 @@
     }
 
     // =========================================================================
-    // 4. GENERATORE DINAMICO DI SCENE SVG PER LA FINESTRA CENTRALE
+    // 4. CARICAMENTO IMMAGINI ESTERNE (images/ + images-config.js)
     // =========================================================================
-    const ITEM_ICONS = {
-      uova: () => `<g stroke="#2b2927" stroke-width="3"><ellipse cx="0" cy="0" rx="16" ry="21" fill="#fffdf5"/><circle cx="-4" cy="-6" r="4" fill="#6bcb77" stroke="none"/><circle cx="6" cy="8" r="3.5" fill="#ffd93d" stroke="none"/></g>`,
-      foglie: () => `<g stroke="#2b2927" stroke-width="3"><path d="M0 -20 C16 -10 16 10 0 20 C-16 10 -16 -10 0 -20 Z" fill="#6bcb77"/><line x1="0" y1="-15" x2="0" y2="21" stroke-width="3" stroke-linecap="round"/></g>`,
-      impronte: () => `<g fill="#ff9f43" stroke="#2b2927" stroke-width="2.5"><circle cx="0" cy="7" r="9"/><ellipse cx="-11" cy="-7" rx="4" ry="7" transform="rotate(-24 -11 -7)"/><ellipse cx="0" cy="-11" rx="4.5" ry="7.5"/><ellipse cx="11" cy="-7" rx="4" ry="7" transform="rotate(24 11 -7)"/></g>`,
-      stelle: () => `<path d="M0 -20 L5.5 -6.5 L20 -5.5 L9 4 L12.5 18 L0 10.5 L-12.5 18 L-9 4 L-20 -5.5 L-5.5 -6.5 Z" fill="#ffd93d" stroke="#2b2927" stroke-width="3" stroke-linejoin="round"/>`,
-      vulcani: () => `<g stroke="#2b2927" stroke-width="3" stroke-linejoin="round"><path d="M-20 18 L-7 -12 L7 -12 L20 18 Z" fill="#9c6644"/><path d="M-7 -12 L7 -12 L10 -3 L0 2 L-10 -3 Z" fill="#ff6b6b"/></g>`,
-      cuccioli: () => `<g stroke="#2b2927" stroke-width="2.8"><ellipse cx="-2" cy="6" rx="13" ry="9" fill="#4ecdc4"/><circle cx="10" cy="-6" r="8" fill="#4ecdc4"/><circle cx="13" cy="-8" r="2" fill="#2b2927" stroke="none"/><line x1="-12" y1="6" x2="-20" y2="10" stroke-width="3.5" stroke-linecap="round"/></g>`,
-      ossa: () => `<g fill="#fffdf5" stroke="#2b2927" stroke-width="2.8"><rect x="-15" y="-5" width="30" height="10" rx="3"/><circle cx="-16" cy="-5" r="5"/><circle cx="-16" cy="5" r="5"/><circle cx="16" cy="-5" r="5"/><circle cx="16" cy="5" r="5"/></g>`,
-      nuvole: () => `<g fill="#ffffff" stroke="#2b2927" stroke-width="3"><ellipse cx="-8" cy="4" rx="11" ry="8"/><ellipse cx="8" cy="4" rx="11" ry="8"/><ellipse cx="0" cy="-4" rx="12" ry="9"/></g>`,
-      pesci: () => `<g stroke="#2b2927" stroke-width="2.8" stroke-linejoin="round"><path d="M12 0 L22 -9 L22 9 Z" fill="#4d96ff"/><ellipse cx="-2" cy="0" rx="15" ry="10" fill="#4d96ff"/><circle cx="-9" cy="-2" r="2.2" fill="#2b2927" stroke="none"/></g>`,
-      fiori: () => `<g stroke="#2b2927" stroke-width="2.5"><circle cx="0" cy="-12" r="7" fill="#ff8fab"/><circle cx="11" cy="-3" r="7" fill="#ff8fab"/><circle cx="7" cy="10" r="7" fill="#ff8fab"/><circle cx="-7" cy="10" r="7" fill="#ff8fab"/><circle cx="-11" cy="-3" r="7" fill="#ff8fab"/><circle cx="0" cy="0" r="6" fill="#ffd93d"/></g>`,
-      cuori: () => `<path d="M0 16 C-22 2 -22 -18 -8 -18 C-2 -18 0 -12 0 -10 C0 -12 2 -18 8 -18 C22 -18 22 2 0 16 Z" fill="#ff6b6b" stroke="#2b2927" stroke-width="3" stroke-linejoin="round"/>`,
-      mele: () => `<g stroke="#2b2927" stroke-width="2.8"><circle cx="0" cy="2" r="15" fill="#ff6b6b"/><path d="M0 -13 Q4 -21 10 -19" fill="none" stroke-linecap="round"/><ellipse cx="7" cy="-15" rx="6" ry="3.5" fill="#6bcb77" transform="rotate(-20 7 -15)"/></g>`
-    };
+    function renderCountScene(itemKey, count) {
+      const cfg = window.DINO_IMAGES || {};
+      const src = (cfg.items && cfg.items[itemKey]) || `./images/items/${itemKey}.svg`;
+      const bg = (cfg.itemBackgrounds && cfg.itemBackgrounds[itemKey]) || '#eef8ff';
+      const hillClass = itemKey === 'stelle' ? '' : ' has-hill';
 
-    function generateCountSVG(itemKey, count) {
-      const bgMap = {
-        uova: '#fff8e1', foglie: '#e9f9e6', impronte: '#f9ecdc', stelle: '#2c3e50',
-        vulcani: '#ffeedb', cuccioli: '#e6f9f7', ossa: '#eef3f8', nuvole: '#c9ecff',
-        pesci: '#d4f1ff', fiori: '#fff0f6', cuori: '#fff0f3', mele: '#f5fbe7'
+      const makeRow = (n, sizePx) => {
+        let html = '<div class="count-row">';
+        for (let i = 0; i < n; i++) {
+          html += `<img class="count-item-img" src="${src}" alt="${itemKey}" draggable="false" style="width:${sizePx}px; height:${sizePx}px;" />`;
+        }
+        html += '</div>';
+        return html;
       };
-      const bg = bgMap[itemKey] || '#eef8ff';
-      const cols = count <= 5 ? count : 5;
-      const rows = count <= 5 ? 1 : 2;
-      const iconFn = ITEM_ICONS[itemKey] || ITEM_ICONS.uova;
 
-      let itemsSvg = '';
-      for (let i = 0; i < count; i++) {
-        const r = Math.floor(i / 5);
-        const c = i % 5;
-        const itemsInRow = r === 0 ? Math.min(5, count) : count - 5;
-        const spacingX = itemsInRow === 1 ? 0 : Math.min(62, 260 / itemsInRow);
-        const startX = 160 - ((itemsInRow - 1) * spacingX) / 2;
-        const x = startX + c * spacingX;
-        const y = rows === 1 ? 100 : (r === 0 ? 64 : 140);
-        const scale = count > 8 ? 0.86 : 1;
-        itemsSvg += `<g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)}) scale(${scale})">${iconFn()}</g>`;
+      let rowsHtml = '';
+      if (count <= 5) {
+        const size = count === 1 ? 120 : (count === 2 ? 104 : (count === 3 ? 90 : (count === 4 ? 76 : 66)));
+        rowsHtml = makeRow(count, size);
+      } else {
+        const top = Math.ceil(count / 2);
+        const bottom = count - top;
+        const size = count <= 8 ? 64 : 58;
+        rowsHtml = makeRow(top, size) + makeRow(bottom, size);
       }
 
-      return `
-        <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
-          <rect width="320" height="200" fill="${bg}"/>
-          ${itemKey === 'stelle' ? '' : '<ellipse cx="160" cy="190" rx="165" ry="26" fill="rgba(107,203,119,0.28)"/>'}
-          ${itemsSvg}
-        </svg>`;
+      return `<div class="count-scene${hillClass}" style="background:${bg};">${rowsHtml}</div>`;
     }
 
-    function generateYesNoSVG(sceneKey) {
-      const scenes = {
-        trex: `
-          <svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#e8f7ff"/>
-          <rect x="0" y="160" width="320" height="40" fill="#b7e4a7" stroke="#2b2927" stroke-width="4"/>
-          <path d="M68 128 Q35 128 24 148 Q50 150 76 140 Z" fill="#6bcb77" stroke="#2b2927" stroke-width="4"/>
-          <ellipse cx="118" cy="126" rx="48" ry="34" fill="#6bcb77" stroke="#2b2927" stroke-width="4.5"/>
-          <rect x="92" y="148" width="22" height="28" rx="8" fill="#6bcb77" stroke="#2b2927" stroke-width="4"/>
-          <rect x="128" y="148" width="22" height="28" rx="8" fill="#6bcb77" stroke="#2b2927" stroke-width="4"/>
-          <path d="M136 52 Q216 42 228 74 Q228 96 178 96 L136 96 Z" fill="#6bcb77" stroke="#2b2927" stroke-width="4.5"/>
-          <path d="M168 94 L176 106 L184 94 L192 106 L200 94" fill="#fff" stroke="#2b2927" stroke-width="3"/>
-          <circle cx="174" cy="70" r="5" fill="#2b2927"/></svg>`,
-        longneck: `
-          <svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#e8f7ff"/>
-          <rect x="0" y="166" width="320" height="34" fill="#b7e4a7" stroke="#2b2927" stroke-width="4"/>
-          <ellipse cx="106" cy="140" rx="52" ry="30" fill="#4ecdc4" stroke="#2b2927" stroke-width="4.5"/>
-          <rect x="74" y="158" width="18" height="24" rx="7" fill="#4ecdc4" stroke="#2b2927" stroke-width="4"/>
-          <rect x="122" y="158" width="18" height="24" rx="7" fill="#4ecdc4" stroke="#2b2927" stroke-width="4"/>
-          <path d="M142 128 L194 42 L218 50 L162 142 Z" fill="#4ecdc4" stroke="#2b2927" stroke-width="4.5" stroke-linejoin="round"/>
-          <ellipse cx="220" cy="46" rx="22" ry="14" fill="#4ecdc4" stroke="#2b2927" stroke-width="4"/>
-          <circle cx="228" cy="43" r="3.5" fill="#2b2927"/></svg>`,
-        fly: `
-          <svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#c9ecff"/>
-          <ellipse cx="64" cy="46" rx="32" ry="16" fill="#fff" stroke="#2b2927" stroke-width="3.5"/>
-          <ellipse cx="256" cy="154" rx="36" ry="16" fill="#fff" stroke="#2b2927" stroke-width="3.5"/>
-          <path d="M160 98 L36 62 L92 128 L160 112 L228 128 L284 62 Z" fill="#ff9f43" stroke="#2b2927" stroke-width="4.5" stroke-linejoin="round"/>
-          <ellipse cx="160" cy="108" rx="22" ry="30" fill="#ffd93d" stroke="#2b2927" stroke-width="4.5"/>
-          <path d="M148 74 L160 36 L174 74 Z" fill="#ff6b6b" stroke="#2b2927" stroke-width="4"/>
-          <circle cx="154" cy="84" r="3.5" fill="#2b2927"/><circle cx="166" cy="84" r="3.5" fill="#2b2927"/></svg>`,
-        triceratops: `
-          <svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#fff6d6"/>
-          <rect x="0" y="164" width="320" height="36" fill="#b7e4a7" stroke="#2b2927" stroke-width="4"/>
-          <ellipse cx="116" cy="132" rx="58" ry="34" fill="#4d96ff" stroke="#2b2927" stroke-width="4.5"/>
-          <path d="M168 92 Q212 58 214 112 Q208 142 168 134 Z" fill="#a29bfe" stroke="#2b2927" stroke-width="4.5"/>
-          <path d="M166 104 Q220 86 244 120 Q244 144 198 142 Z" fill="#4d96ff" stroke="#2b2927" stroke-width="4.5"/>
-          <path d="M196 94 L250 60 L208 106 Z" fill="#ffd93d" stroke="#2b2927" stroke-width="3.5"/>
-          <path d="M214 100 L266 78 L224 110 Z" fill="#ffd93d" stroke="#2b2927" stroke-width="3.5"/>
-          <circle cx="206" cy="116" r="4.5" fill="#2b2927"/></svg>`,
-        egg: `
-          <svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#fff3e0"/>
-          <ellipse cx="160" cy="176" rx="140" ry="26" fill="#b7e4a7" stroke="#2b2927" stroke-width="4"/>
-          <ellipse cx="160" cy="104" rx="52" ry="68" fill="#fffdf5" stroke="#2b2927" stroke-width="5"/>
-          <circle cx="140" cy="84" r="10" fill="#6bcb77"/><circle cx="180" cy="126" r="13" fill="#ffd93d"/>
-          <circle cx="152" cy="138" r="8" fill="#4ecdc4"/></svg>`,
-        sleep: `
-          <svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#2e4057"/>
-          <circle cx="58" cy="48" r="22" fill="#ffd93d" stroke="#2b2927" stroke-width="3.5"/>
-          <rect x="0" y="150" width="320" height="50" fill="#3a6b4c" stroke="#2b2927" stroke-width="4"/>
-          <ellipse cx="148" cy="128" rx="68" ry="38" fill="#6bcb77" stroke="#2b2927" stroke-width="4.5"/>
-          <circle cx="204" cy="116" r="26" fill="#6bcb77" stroke="#2b2927" stroke-width="4.5"/>
-          <path d="M196 116 Q206 124 216 116" fill="none" stroke="#2b2927" stroke-width="4" stroke-linecap="round"/>
-          <text x="234" y="88" font-family="Fredoka, sans-serif" font-size="30" font-weight="800" fill="#ffd93d">Z z z</text></svg>`,
-        green: `
-          <svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#e9f9e6"/>
-          <ellipse cx="160" cy="128" rx="60" ry="38" fill="#6bcb77" stroke="#2b2927" stroke-width="5"/>
-          <circle cx="206" cy="86" r="28" fill="#6bcb77" stroke="#2b2927" stroke-width="5"/>
-          <circle cx="216" cy="80" r="4.5" fill="#2b2927"/>
-          <path d="M204 94 Q216 102 224 92" fill="none" stroke="#2b2927" stroke-width="4" stroke-linecap="round"/></svg>`,
-        tech: `
-          <svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#f3e8ff"/>
-          <ellipse cx="116" cy="126" rx="50" ry="38" fill="#a29bfe" stroke="#2b2927" stroke-width="4.5"/>
-          <circle cx="146" cy="78" r="26" fill="#a29bfe" stroke="#2b2927" stroke-width="4.5"/>
-          <circle cx="154" cy="72" r="4.5" fill="#2b2927"/>
-          <rect x="196" y="72" width="52" height="84" rx="10" fill="#2b2927"/>
-          <rect x="202" y="80" width="40" height="64" rx="5" fill="#4d96ff"/>
-          <text x="256" y="74" font-family="Fredoka, sans-serif" font-size="40" font-weight="800" fill="#ff6b6b">?</text></svg>`,
-        food: `
-          <svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#fff3e0"/>
-          <ellipse cx="102" cy="126" rx="46" ry="36" fill="#ff9f43" stroke="#2b2927" stroke-width="4.5"/>
-          <circle cx="128" cy="78" r="25" fill="#ff9f43" stroke="#2b2927" stroke-width="4.5"/>
-          <circle cx="138" cy="72" r="4" fill="#2b2927"/>
-          <path d="M188 156 L230 62 L274 156 Z" fill="#ffd93d" stroke="#2b2927" stroke-width="4.5" stroke-linejoin="round"/>
-          <circle cx="230" cy="108" r="8" fill="#ff6b6b"/><circle cx="216" cy="136" r="8" fill="#ff6b6b"/><circle cx="246" cy="136" r="8" fill="#ff6b6b"/></svg>`,
-        water: `
-          <svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#d4f1ff"/>
-          <path d="M0 130 Q80 112 160 130 T320 130 L320 200 L0 200 Z" fill="#4d96ff" stroke="#2b2927" stroke-width="4"/>
-          <ellipse cx="160" cy="124" rx="48" ry="26" fill="#4ecdc4" stroke="#2b2927" stroke-width="4.5"/>
-          <circle cx="192" cy="116" r="4.5" fill="#2b2927"/></svg>`
-      };
-      return scenes[sceneKey] || scenes.trex;
+    function renderYesNoScene(q) {
+      const cfg = window.DINO_IMAGES || {};
+      const overrides = cfg.questionOverrides || {};
+      const scenes = cfg.scenes || {};
+      const src = overrides[q.text] || scenes[q.scene] || `./images/scenes/${q.scene}.png`;
+      return `<img class="scene-img" src="${src}" alt="" draggable="false" />`;
+    }
+
+    function renderDinoVisual(kind, level) {
+      const cfg = window.DINO_IMAGES || {};
+      const customSrc = cfg.dinos && cfg.dinos[kind];
+      if (customSrc) {
+        const clamped = Math.max(0, Math.min(10, level));
+        const scale = (0.55 + clamped * 0.045).toFixed(2);
+        return `<img src="${customSrc}" alt="${kind === 'happy' ? 'Dino Felice' : 'Dino Brontolone'}" draggable="false" style="max-width:195px; width:100%; height:auto; object-fit:contain; transform:scale(${scale}); transform-origin:center bottom;" />`;
+      }
+      return kind === 'happy' ? renderHappyDino(level) : renderGrumpyDino(level);
     }
 
     // =========================================================================
-    // 5. ARCHIVIO DI 200 DOMANDE UNICHE (100 NUMERICHE 1-10 + 100 SÌ/NO)
+    // 5. ARCHIVIO DOMANDE ESTERNO (caricato da questions.js)
     // =========================================================================
-    const COUNT_SUBJECTS = [
-      { key: 'uova',     ask: (n) => `Quante uova ha deposto il dinosauro?` },
-      { key: 'foglie',   ask: (n) => `Quante foglie mangia il Diplodoco?` },
-      { key: 'impronte', ask: (n) => `Quante impronte giganti vedi?` },
-      { key: 'stelle',   ask: (n) => `Quante stelle brillano sopra il dinosauro?` },
-      { key: 'vulcani',  ask: (n) => `Quanti vulcani ci sono nel disegno?` },
-      { key: 'cuccioli', ask: (n) => `Quanti cuccioli di dinosauro vedi?` },
-      { key: 'ossa',     ask: (n) => `Quante ossa di dinosauro ci sono?` },
-      { key: 'nuvole',   ask: (n) => `Quante nuvole ci sono nel cielo?` },
-      { key: 'pesci',    ask: (n) => `Quanti pesci nuotano vicino al dinosauro?` },
-      { key: 'fiori',    ask: (n) => `Quanti fiori sono cresciuti nel prato?` },
-      { key: 'cuori',    ask: (n) => `Quanti cuori vedi per il nostro dino?` },
-      { key: 'mele',     ask: (n) => `Quante mele vuole mangiare il dinosauro?` }
-    ];
+    const QUESTIONS_CFG = window.DINO_QUESTIONS || {};
+    const COUNT_SUBJECTS = Array.isArray(QUESTIONS_CFG.countSubjects) ? QUESTIONS_CFG.countSubjects : [];
+    const YESNO_DATA = Array.isArray(QUESTIONS_CFG.yesNo) ? QUESTIONS_CFG.yesNo : [];
 
-    // 100 domande numeriche uniche (1..10 su 10 soggetti diversi = 100 domande)
+    // Genera 10 domande numeriche (1..10) per ogni soggetto in COUNT_SUBJECTS
     const NUMERIC_QUESTIONS = [];
-    for (let s = 0; s < 10; s++) {
+    for (let s = 0; s < COUNT_SUBJECTS.length; s++) {
       const subj = COUNT_SUBJECTS[s];
       for (let n = 1; n <= 10; n++) {
+        const qText = typeof subj.ask === 'function' ? subj.ask(n) : subj.question;
         NUMERIC_QUESTIONS.push({
           type: 'num',
           answer: n,
           itemKey: subj.key,
-          text: subj.ask(n)
+          text: qText
         });
       }
     }
-
-    // 100 domande SÌ / NO uniche tarate per 3-4 anni
-    const YESNO_DATA = [
-      // 1-20
-      ['Il T-Rex sa volare nel cielo?', 'NO', 'trex'],
-      ['Il Brachiosauro ha il collo lunghissimo?', 'SI', 'longneck'],
-      ['I dinosauri usano il computer?', 'NO', 'tech'],
-      ['Questo dinosauro è verde?', 'SI', 'green'],
-      ['Le uova di dinosauro sono rotonde?', 'SI', 'egg'],
-      ['Lo Pterodattilo aveva le ali per volare?', 'SI', 'fly'],
-      ['Il T-Rex aveva dei denti grandi?', 'SI', 'trex'],
-      ['I dinosauri mangiavano la pizza?', 'NO', 'food'],
-      ['Il Triceratopo aveva delle corna sulla testa?', 'SI', 'triceratops'],
-      ['Il dinosauro in figura sta dormendo?', 'SI', 'sleep'],
-      ['I dinosauri telefonavano con lo smartphone?', 'NO', 'tech'],
-      ['Il T-Rex era più grande di una formica?', 'SI', 'trex'],
-      ['I cuccioli di dinosauro nascevano dalle uova?', 'SI', 'egg'],
-      ['I dinosauri guidavano la macchina?', 'NO', 'tech'],
-      ['Lo Pterodattilo nuotava come un pesce rosso?', 'NO', 'fly'],
-      ['I dinosauri erbivori mangiavano le foglie?', 'SI', 'longneck'],
-      ['Questo dinosauro ha la coda?', 'SI', 'green'],
-      ['Il Triceratopo era rosso come un pompiere?', 'NO', 'triceratops'],
-      ['I dinosauri guardavano la televisione?', 'NO', 'tech'],
-      ['I dinosauri potevano camminare sulla terra?', 'SI', 'trex'],
-      // 21-40
-      ['Il T-Rex sapeva andare in bicicletta?', 'NO', 'trex'],
-      ['Il Brachiosauro arrivava alle foglie alte?', 'SI', 'longneck'],
-      ['I dinosauri portavano le scarpe da ginnastica?', 'NO', 'trex'],
-      ['Le uova di dinosauro hanno il guscio?', 'SI', 'egg'],
-      ['Lo Pterodattilo volava sopra le nuvole?', 'SI', 'fly'],
-      ['Il dinosauro ha gli occhi per vedere?', 'SI', 'green'],
-      ['I dinosauri facevano la spesa al supermercato?', 'NO', 'food'],
-      ['Il Triceratopo usava le corna per difendersi?', 'SI', 'triceratops'],
-      ['Di notte anche i dinosauri dormivano?', 'SI', 'sleep'],
-      ['I dinosauri mandavano messaggi sul tablet?', 'NO', 'tech'],
-      ['Il T-Rex aveva la coda lunga?', 'SI', 'trex'],
-      ['I dinosauri potevano ruggire forte?', 'SI', 'trex'],
-      ['I dinosauri si lavavano i denti con lo spazzolino elettrico?', 'NO', 'tech'],
-      ['Alcuni dinosauri vivevano vicino all’acqua?', 'SI', 'water'],
-      ['Il dinosauro verde è un elefante?', 'NO', 'green'],
-      ['Le uova di dinosauro si possono rompere?', 'SI', 'egg'],
-      ['Lo Pterodattilo aveva un becco?', 'SI', 'fly'],
-      ['I dinosauri cucinavano gli spaghetti?', 'NO', 'food'],
-      ['Il Brachiosauro aveva quattro zampe?', 'SI', 'longneck'],
-      ['Il Triceratopo aveva le ali?', 'NO', 'triceratops'],
-      // 41-60
-      ['I dinosauri giocavano con la PlayStation?', 'NO', 'tech'],
-      ['Il T-Rex era un dinosauro piccolissimo?', 'NO', 'trex'],
-      ['I dinosauri avevano il naso per annusare?', 'SI', 'green'],
-      ['La pizza è un cibo dei dinosauri?', 'NO', 'food'],
-      ['Il Brachiosauro poteva volare?', 'NO', 'longneck'],
-      ['Alcuni dinosauri erano grandi come un pullman?', 'SI', 'longneck'],
-      ['I dinosauri sapevano scrivere con la penna?', 'NO', 'tech'],
-      ['Il dinosauro in figura ha gli occhi chiusi?', 'SI', 'sleep'],
-      ['Le impronte di dinosauro erano molto grandi?', 'SI', 'trex'],
-      ['I dinosauri indossavano il cappello da sole?', 'NO', 'green'],
-      ['Il Triceratopo camminava su quattro zampe?', 'SI', 'triceratops'],
-      ['I dinosauri mangiavano il gelato alla fragola?', 'NO', 'food'],
-      ['Lo Pterodattilo volava in alto nel cielo?', 'SI', 'fly'],
-      ['Le uova di dinosauro sono quadrati?', 'NO', 'egg'],
-      ['Il T-Rex aveva le braccia corte?', 'SI', 'trex'],
-      ['I dinosauri si facevano i selfie?', 'NO', 'tech'],
-      ['Il dinosauro in figura è nella vasca da bagno?', 'NO', 'water'],
-      ['I dinosauri esistevano tanti tanti anni fa?', 'SI', 'trex'],
-      ['Il Brachiosauro mangiava le nuvole?', 'NO', 'longneck'],
-      ['Alcuni dinosauri erano molto veloci?', 'SI', 'trex'],
-      // 61-80
-      ['I dinosauri dormivano nel letto con il cuscino?', 'NO', 'sleep'],
-      ['Il Triceratopo ha un grande collare sulla testa?', 'SI', 'triceratops'],
-      ['I dinosauri bevevano la Coca-Cola?', 'NO', 'food'],
-      ['Lo Pterodattilo poteva planare nell’aria?', 'SI', 'fly'],
-      ['I dinosauri avevano una pelle robusta?', 'SI', 'green'],
-      ['Il T-Rex sapeva nuotare come un delfino?', 'NO', 'water'],
-      ['I dinosauri usavano il navigatore per strada?', 'NO', 'tech'],
-      ['I piccoli dinosauri stavano nel nido?', 'SI', 'egg'],
-      ['Il Brachiosauro era un dinosauro erbivoro?', 'SI', 'longneck'],
-      ['I dinosauri avevano la bocca?', 'SI', 'trex'],
-      ['I dinosauri mangiavano i biscotti al cioccolato?', 'NO', 'food'],
-      ['Il Triceratopo poteva volare come un uccello?', 'NO', 'triceratops'],
-      ['La luna si vede quando il dinosauro dorme?', 'SI', 'sleep'],
-      ['I dinosauri avevano le zampe?', 'SI', 'green'],
-      ['I dinosauri usavano le forbici per tagliare la carta?', 'NO', 'tech'],
-      ['Le uova di dinosauro sono più grandi di una biglia?', 'SI', 'egg'],
-      ['Il T-Rex era un dinosauro carnivoro?', 'SI', 'trex'],
-      ['I dinosauri potevano bere l’acqua del fiume?', 'SI', 'water'],
-      ['Lo Pterodattilo aveva quattro zampe da cane?', 'NO', 'fly'],
-      ['Il Brachiosauro aveva la coda lunga?', 'SI', 'longneck'],
-      // 81-100
-      ['I dinosauri usavano l’orologio da polso?', 'NO', 'tech'],
-      ['Il Triceratopo aveva la testa piccola senza corna?', 'NO', 'triceratops'],
-      ['I dinosauri potevano fare la nanna?', 'SI', 'sleep'],
-      ['Il T-Rex poteva saltare sulla Luna?', 'NO', 'trex'],
-      ['I dinosauri mangiavano i frutti sugli alberi?', 'SI', 'longneck'],
-      ['Questo dinosauro è blu come il mare?', 'NO', 'green'],
-      ['I dinosauri andavano in aereo?', 'NO', 'fly'],
-      ['I dinosauri lasciavano le impronte nel fango?', 'SI', 'trex'],
-      ['Le uova si schiudono quando nasce il cucciolo?', 'SI', 'egg'],
-      ['I dinosauri preparavano le patatine fritte?', 'NO', 'food'],
-      ['Alcuni dinosauri vivevano tra le piante verdi?', 'SI', 'green'],
-      ['Il Triceratopo era più piccolo di un topo?', 'NO', 'triceratops'],
-      ['I dinosauri ascoltavano la musica con le cuffie?', 'NO', 'tech'],
-      ['Alcuni rettili antichi nuotavano nel mare?', 'SI', 'water'],
-      ['Il Brachiosauro si arrampicava sugli alberi come una scimmia?', 'NO', 'longneck'],
-      ['Il dinosauro in figura sta facendo sogni d’oro?', 'SI', 'sleep'],
-      ['Il T-Rex aveva la testa grande?', 'SI', 'trex'],
-      ['I dinosauri usavano il campanello di casa?', 'NO', 'tech'],
-      ['Lo Pterodattilo apriva le ali per volare?', 'SI', 'fly'],
-      ['Le domande sui dinosauri sono divertenti?', 'SI', 'green']
-    ];
 
     const YESNO_QUESTIONS = YESNO_DATA.map(([text, answer, scene]) => ({
       type: 'yn',
@@ -1241,7 +1348,7 @@
       text
     }));
 
-    // Archivio completo: esattamente 200 domande uniche (100 numeriche + 100 SÌ/NO)
+    // Archivio completo caricato dinamicamente da questions.js
     const QUESTION_BANK = [...NUMERIC_QUESTIONS, ...YESNO_QUESTIONS];
 
     // =========================================================================
@@ -1252,6 +1359,14 @@
     let happyCount = 0;
     let grumpyCount = 0;
     let answeredCurrent = false;
+    let nextQuestionTimer = null;
+
+    function clearNextTimer() {
+      if (nextQuestionTimer) {
+        clearTimeout(nextQuestionTimer);
+        nextQuestionTimer = null;
+      }
+    }
 
     const happyScoreEl = document.getElementById('happy-score');
     const grumpyScoreEl = document.getElementById('grumpy-score');
@@ -1263,13 +1378,20 @@
     const feedbackBadge = document.getElementById('feedback-badge');
     const sceneEl = document.getElementById('scene-container');
     const questionTextEl = document.getElementById('question-text');
-    const nextBtn = document.getElementById('next-btn');
     const numbersZone = document.getElementById('numbers-zone');
     const yesnoZone = document.getElementById('yesno-zone');
     const btnYes = document.getElementById('btn-yes');
     const btnNo = document.getElementById('btn-no');
     const speakBtn = document.getElementById('speak-btn');
     const topSpeakBtn = document.getElementById('top-speak-btn');
+    const voiceSettingsBtn = document.getElementById('voice-settings-btn');
+    const voicePanel = document.getElementById('voice-panel');
+    const voiceCloseBtn = document.getElementById('voice-close-btn');
+    const autoReadToggle = document.getElementById('auto-read-toggle');
+    const stylePlayfulBtn = document.getElementById('style-playful-btn');
+    const styleCalmBtn = document.getElementById('style-calm-btn');
+    const voiceSelect = document.getElementById('voice-select');
+    const voiceTestBtn = document.getElementById('voice-test-btn');
     const winModal = document.getElementById('win-modal');
     const winSummary = document.getElementById('win-summary');
     const winHappySlot = document.getElementById('win-happy-slot');
@@ -1307,14 +1429,57 @@
       return pool.slice(0, 10);
     }
 
+    function clearAnswerStates() {
+      document.querySelectorAll('.num-btn, .yn-btn').forEach(b => {
+        b.classList.remove('ans-correct', 'ans-wrong', 'shake');
+      });
+    }
+
+    function populateVoiceSelect() {
+      const voices = getItalianVoices();
+      voiceSelect.innerHTML = '';
+      const autoOpt = document.createElement('option');
+      autoOpt.value = '';
+      autoOpt.textContent = voices.length > 0
+        ? `Migliore voce automatica (${voices[0].name})`
+        : 'Migliore voce automatica';
+      voiceSelect.appendChild(autoOpt);
+      voices.forEach(v => {
+        const opt = document.createElement('option');
+        opt.value = v.voiceURI;
+        opt.textContent = `${v.name} (${v.lang})`;
+        voiceSelect.appendChild(opt);
+      });
+      voiceSelect.value = voicePrefs.voiceURI || '';
+      if (voiceSelect.value !== (voicePrefs.voiceURI || '')) {
+        voiceSelect.value = '';
+      }
+    }
+
+    function syncVoiceUI() {
+      autoReadToggle.checked = !!voicePrefs.autoRead;
+      stylePlayfulBtn.classList.toggle('active', voicePrefs.style === 'playful');
+      styleCalmBtn.classList.toggle('active', voicePrefs.style === 'calm');
+      populateVoiceSelect();
+    }
+
+    function toggleVoicePanel(forceState) {
+      const shouldOpen = typeof forceState === 'boolean'
+        ? forceState
+        : !voicePanel.classList.contains('open');
+      voicePanel.classList.toggle('open', shouldOpen);
+      voiceSettingsBtn.setAttribute('aria-expanded', String(shouldOpen));
+      if (shouldOpen) populateVoiceSelect();
+    }
+
     function updateDinos(animateWho = null) {
       happyScoreEl.textContent = happyCount;
       grumpyScoreEl.textContent = grumpyCount;
       happyLvlLabel.textContent = `Livello ${happyCount} / 10`;
       grumpyLvlLabel.textContent = `Livello ${grumpyCount} / 10`;
 
-      happySlot.innerHTML = renderHappyDino(happyCount);
-      grumpySlot.innerHTML = renderGrumpyDino(grumpyCount);
+      happySlot.innerHTML = renderDinoVisual('happy', happyCount);
+      grumpySlot.innerHTML = renderDinoVisual('grumpy', grumpyCount);
 
       if (animateWho === 'happy') {
         happySlot.classList.remove('bounce-grow');
@@ -1328,6 +1493,8 @@
     }
 
     function loadQuestion() {
+      clearNextTimer();
+      clearAnswerStates();
       answeredCurrent = false;
       const q = gameQuestions[currentIndex];
       counterEl.textContent = `Domanda ${currentIndex + 1} di 10`;
@@ -1336,14 +1503,21 @@
       sceneEl.classList.remove('pop-in');
       void sceneEl.offsetWidth;
       sceneEl.innerHTML = q.type === 'num'
-        ? generateCountSVG(q.itemKey, q.answer)
-        : generateYesNoSVG(q.scene);
+        ? renderCountScene(q.itemKey, q.answer)
+        : renderYesNoScene(q);
       sceneEl.classList.add('pop-in');
 
       feedbackBadge.classList.remove('visible');
-      nextBtn.classList.remove('visible');
       numbersZone.classList.remove('hint-glow');
       yesnoZone.classList.remove('hint-glow');
+
+      if (voicePrefs.autoRead) {
+        setTimeout(() => {
+          if (!answeredCurrent && gameQuestions[currentIndex] === q) {
+            speakText(q.text);
+          }
+        }, 120);
+      }
     }
 
     function showFeedback(text, bg, color = '#2b2927') {
@@ -1376,34 +1550,43 @@
         return;
       }
 
+      // Nessuna conferma: feedback rapido + avanzamento automatico dopo 1 secondo
+      answeredCurrent = true;
+      clearNextTimer();
+      feedbackBadge.classList.remove('visible');
+
       if (value === q.answer) {
-        answeredCurrent = true;
         happyCount = Math.min(10, happyCount + 1);
         updateDinos('happy');
         playHappySound();
         launchConfetti();
-        showFeedback('BRAVO! 🎉', '#4ecdc4', '#2b2927');
-        speakText('Bravo!');
-        nextBtn.classList.add('visible');
+        btnEl.classList.add('ans-correct');
+        speakFeedback(true);
       } else {
         grumpyCount = Math.min(10, grumpyCount + 1);
         updateDinos('grumpy');
         playGrumpySound();
         btnEl.classList.remove('shake');
         void btnEl.offsetWidth;
-        btnEl.classList.add('shake');
-        showFeedback('Ops! Riprova! 😤', '#ff9f43', '#2b2927');
+        btnEl.classList.add('shake', 'ans-wrong');
+        speakFeedback(false);
       }
+
+      nextQuestionTimer = setTimeout(() => {
+        nextQuestionTimer = null;
+        goNext();
+      }, 1000);
     }
 
     function goNext() {
+      clearNextTimer();
       if (currentIndex < gameQuestions.length - 1) {
         currentIndex++;
         loadQuestion();
       } else {
         winSummary.textContent = `Hai fatto crescere Dino Felice al livello ${happyCount} e Dino Brontolone al livello ${grumpyCount}!`;
-        winHappySlot.innerHTML = renderHappyDino(happyCount);
-        winGrumpySlot.innerHTML = renderGrumpyDino(grumpyCount);
+        winHappySlot.innerHTML = renderDinoVisual('happy', happyCount);
+        winGrumpySlot.innerHTML = renderDinoVisual('grumpy', grumpyCount);
         winHappyLvl.textContent = `Livello ${happyCount} / 10`;
         winGrumpyLvl.textContent = `Livello ${grumpyCount} / 10`;
         winModal.classList.add('visible');
@@ -1414,6 +1597,8 @@
     }
 
     function startNewGame() {
+      clearNextTimer();
+      clearAnswerStates();
       gameQuestions = pickRandom10();
       currentIndex = 0;
       happyCount = 0;
@@ -1426,12 +1611,57 @@
     // Eventi
     btnYes.addEventListener('click', () => handleAnswer('yn', 'SI', btnYes));
     btnNo.addEventListener('click', () => handleAnswer('yn', 'NO', btnNo));
-    nextBtn.addEventListener('click', goNext);
     speakBtn.addEventListener('click', () => speakText(gameQuestions[currentIndex].text));
     topSpeakBtn.addEventListener('click', () => speakText(gameQuestions[currentIndex].text));
+    questionTextEl.addEventListener('click', () => speakText(gameQuestions[currentIndex].text));
     restartBtn.addEventListener('click', startNewGame);
 
+    // Eventi pannello voce
+    voiceSettingsBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleVoicePanel();
+    });
+    voiceCloseBtn.addEventListener('click', () => toggleVoicePanel(false));
+    voicePanel.addEventListener('click', (e) => e.stopPropagation());
+    document.addEventListener('click', (e) => {
+      if (voicePanel.classList.contains('open') && !voicePanel.contains(e.target) && e.target !== voiceSettingsBtn) {
+        toggleVoicePanel(false);
+      }
+    });
+    autoReadToggle.addEventListener('change', () => {
+      voicePrefs.autoRead = autoReadToggle.checked;
+      saveVoicePrefs();
+    });
+    stylePlayfulBtn.addEventListener('click', () => {
+      voicePrefs.style = 'playful';
+      saveVoicePrefs();
+      syncVoiceUI();
+      speakText('Evviva! Ora ho una voce super simpatica!');
+    });
+    styleCalmBtn.addEventListener('click', () => {
+      voicePrefs.style = 'calm';
+      saveVoicePrefs();
+      syncVoiceUI();
+      speakText('Ciao, ora leggo con calma.');
+    });
+    voiceSelect.addEventListener('change', () => {
+      voicePrefs.voiceURI = voiceSelect.value;
+      saveVoicePrefs();
+      speakText('Ciao! Sono il tuo amico dinosauro!');
+    });
+    voiceTestBtn.addEventListener('click', () => {
+      speakText('Ciao! Sono il tuo amico dinosauro! Giochiamo insieme?');
+    });
+
+    if ('speechSynthesis' in window) {
+      if (typeof window.speechSynthesis.addEventListener === 'function') {
+        window.speechSynthesis.addEventListener('voiceschanged', populateVoiceSelect);
+      }
+      window.speechSynthesis.onvoiceschanged = populateVoiceSelect;
+    }
+
     // Avvio
+    syncVoiceUI();
     buildNumberButtons();
     startNewGame();
   </script>

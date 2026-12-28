@@ -1,0 +1,75 @@
+/**
+ * Configurazione delle immagini di Dino Quiz!
+ *
+ * Tutto ciò che riguarda immagini, scene, icone degli oggetti e colori di sfondo
+ * è gestito qui, fuori da index.html.
+ *
+ * Per sostituire o aggiungere un'immagine:
+ * 1) Salva il file in images/scenes/ (scene SÌ/NO, consigliato 800×500 PNG)
+ *    o in images/items/ (icone conteggio, consigliato sfondo trasparente).
+ * 2) Aggiungi o aggiorna la riga corrispondente qui sotto.
+ * 3) Se aggiungi un nuovo oggetto/scena per il quiz, collegalo poi in questions.js.
+ */
+window.DINO_IMAGES = {
+  // 11 scene principali usate dalle domande SÌ / NO
+  scenes: {
+    trex: './images/scenes/trex.png',
+    longneck: './images/scenes/longneck.png',
+    fly: './images/scenes/fly.png',
+    triceratops: './images/scenes/triceratops.png',
+    egg: './images/scenes/egg.png',
+    sleep: './images/scenes/sleep.png',
+    green: './images/scenes/green.png',
+    tech: './images/scenes/tech.png',
+    food: './images/scenes/food.png',
+    velociraptor_cosciotto: './images/scenes/velociraptor_cosciotto.png',
+    water: './images/scenes/water.png'
+  },
+
+  // 13 icone degli oggetti usate nelle domande di conteggio (1-10)
+  items: {
+    uova: './images/items/uova.svg',
+    foglie: './images/items/foglie.svg',
+    impronte: './images/items/impronte.svg',
+    stelle: './images/items/stelle.svg',
+    vulcani: './images/items/vulcani.svg',
+    cuccioli: './images/items/cuccioli.svg',
+    ossa: './images/items/ossa.svg',
+    nuvole: './images/items/nuvole.svg',
+    pesci: './images/items/pesci.svg',
+    fiori: './images/items/fiori.svg',
+    cuori: './images/items/cuori.svg',
+    cosciotti: './images/items/cosciotti.png',
+    mele: './images/items/mele.svg'
+  },
+
+  // Colori di sfondo pastello dietro le icone nelle domande di conteggio (1-10)
+  itemBackgrounds: {
+    uova: '#fff8e1',
+    foglie: '#e9f9e6',
+    impronte: '#f9ecdc',
+    stelle: '#2c3e50',
+    vulcani: '#ffeedb',
+    cuccioli: '#e6f9f7',
+    ossa: '#eef3f8',
+    nuvole: '#c9ecff',
+    pesci: '#d4f1ff',
+    fiori: '#fff0f6',
+    cuori: '#fff0f3',
+    cosciotti: '#fff3e0',
+    mele: '#f5fbe7'
+  },
+
+  // Opzionale: sostituisci Dino Felice / Dino Brontolone laterali con immagini fisse
+  // Esempio: happy: './images/dinos/happy.png'
+  dinos: {
+    happy: null,
+    grumpy: null
+  },
+
+  // Opzionale: assegna un'immagine personalizzata a una singola domanda SÌ / NO
+  // usando il testo esatto della domanda come chiave.
+  // Esempio:
+  // 'Il T-Rex sa volare nel cielo?': './images/scenes/trex-custom.png'
+  questionOverrides: {}
+};

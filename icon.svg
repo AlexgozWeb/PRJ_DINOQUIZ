@@ -1,75 +1,208 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Dino Quiz!">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <defs>
-    <clipPath id="badge-clip">
-      <rect x="18" y="18" width="476" height="476" rx="108" />
+    
+    <clipPath id="iconClip">
+      <rect x="28" y="28" width="456" height="456" rx="112" ry="112" />
     </clipPath>
+
+    
+    <radialGradient id="skyGrad" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#FFF078" />
+      <stop offset="55%" stop-color="#FFD23F" />
+      <stop offset="100%" stop-color="#FFA928" />
+    </radialGradient>
+
+    
+    <linearGradient id="grassGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9BE15D" />
+      <stop offset="100%" stop-color="#56B947" />
+    </linearGradient>
+
+    
+    <linearGradient id="dinoBodyGrad" x1="25%" y1="0%" x2="75%" y2="100%">
+      <stop offset="0%" stop-color="#52E5D7" />
+      <stop offset="55%" stop-color="#2FC6BA" />
+      <stop offset="100%" stop-color="#1E9E99" />
+    </linearGradient>
+
+    
+    <radialGradient id="dinoHeadGrad" cx="38%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#6DF0E2" />
+      <stop offset="55%" stop-color="#31C9BD" />
+      <stop offset="100%" stop-color="#1D9894" />
+    </radialGradient>
+
+    
+    <linearGradient id="bellyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F7FFFE" />
+      <stop offset="100%" stop-color="#CBEFEF" />
+    </linearGradient>
+
+    
+    <linearGradient id="spikeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFAC42" />
+      <stop offset="100%" stop-color="#E5671F" />
+    </linearGradient>
+
+    
+    <linearGradient id="bowTieGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF5A6E" />
+      <stop offset="100%" stop-color="#D62839" />
+    </linearGradient>
   </defs>
 
-  <!-- Sfondo giallo sole stile badge del gioco -->
-  <rect x="18" y="18" width="476" height="476" rx="108" fill="#ffd93d" />
+  
+  <rect x="16" y="16" width="480" height="480" rx="122" ry="122" fill="#182C38" />
 
-  <!-- Dettagli di sfondo ritagliati dentro il badge -->
-  <g clip-path="url(#badge-clip)">
-    <!-- Pois morbidi sullo sfondo -->
-    <circle cx="92" cy="86" r="14" fill="#ffe678" />
-    <circle cx="152" cy="64" r="9" fill="#ffe678" />
-    <circle cx="386" cy="70" r="11" fill="#ffe678" />
-    <circle cx="436" cy="186" r="14" fill="#ffe678" />
-    <circle cx="74" cy="212" r="12" fill="#ffe678" />
-    <circle cx="424" cy="310" r="10" fill="#ffe678" />
+  
+  <g clip-path="url(#iconClip)">
+    
+    <rect x="28" y="28" width="456" height="456" fill="url(#skyGrad)" />
 
-    <!-- Prato verde in basso -->
-    <ellipse cx="256" cy="488" rx="300" ry="118" fill="#6bcb77" stroke="#2b2927" stroke-width="14" />
-    <!-- Ombra del dinosauro sul prato -->
-    <ellipse cx="256" cy="422" rx="122" ry="20" fill="#46a352" opacity="0.55" />
+    
+    <g fill="#FFE468" opacity="0.55">
+      <polygon points="256,225 40,28 115,28" />
+      <polygon points="256,225 185,28 245,28" />
+      <polygon points="256,225 315,28 380,28" />
+      <polygon points="256,225 445,28 484,28 484,85" />
+      <polygon points="256,225 484,155 484,220" />
+      <polygon points="256,225 484,290 484,355" />
+      <polygon points="256,225 28,125 28,195" />
+      <polygon points="256,225 28,270 28,340" />
+    </g>
+
+    
+    <g fill="#FFF8D1" opacity="0.72">
+      <circle cx="96" cy="115" r="14" />
+      <circle cx="152" cy="74" r="9" />
+      <circle cx="378" cy="78" r="11" />
+      <circle cx="428" cy="215" r="13" />
+      <circle cx="76" cy="252" r="11" />
+      <circle cx="418" cy="306" r="8" />
+      <circle cx="122" cy="198" r="7" />
+    </g>
+
+    
+    <g fill="#FFFFFF">
+      <path d="M406,96 Q410,126 440,130 Q410,134 406,164 Q402,134 372,130 Q402,126 406,96 Z" />
+      <path d="M366,158 Q368,170 380,172 Q368,174 366,186 Q364,174 352,172 Q364,170 366,158 Z" />
+      <path d="M100,138 Q103,156 121,159 Q103,162 100,180 Q97,162 79,159 Q97,156 100,138 Z" />
+      <path d="M412,248 Q414,261 427,263 Q414,265 412,278 Q410,265 397,263 Q410,261 412,248 Z" />
+    </g>
+
+    
+    <path d="M18,395 Q256,338 494,395 L494,494 L18,494 Z" fill="url(#grassGrad)" stroke="#3D8E34" stroke-width="5" />
+
+    
+    <ellipse cx="256" cy="404" rx="108" ry="20" fill="#3C9136" opacity="0.55" />
+
+    
+    <g fill="#61C148" stroke="#398531" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M62,402 Q58,376 46,368 Q68,378 72,390 Q78,366 90,362 Q84,386 84,400" />
+      <path d="M418,402 Q416,374 404,366 Q426,376 430,388 Q436,366 448,360 Q442,384 440,400" />
+      <path d="M88,452 Q84,424 72,416 Q94,426 100,442 Q108,418 122,412 Q114,436 112,452" />
+      <path d="M388,452 Q386,422 374,412 Q396,424 402,440 Q410,418 424,412 Q416,438 414,452" />
+    </g>
+    <g fill="#8BE05C" stroke="#398531" stroke-width="2.5">
+      <circle cx="152" cy="442" r="5" /><circle cx="160" cy="436" r="5" /><circle cx="160" cy="447" r="5" /><circle cx="168" cy="442" r="5" />
+      <circle cx="338" cy="446" r="5" /><circle cx="346" cy="440" r="5" /><circle cx="346" cy="451" r="5" /><circle cx="354" cy="446" r="5" />
+    </g>
+
+    
+    <g id="dino" stroke="#182C38" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+      
+      <polygon points="108,332 118,302 138,324" fill="url(#spikeGrad)" stroke-width="7" />
+      <polygon points="134,322 146,294 166,316" fill="url(#spikeGrad)" stroke-width="7" />
+
+      
+      <path d="M174,316 Q116,326 84,306 Q72,300 78,318 Q98,374 176,368 Z" fill="url(#dinoBodyGrad)" />
+      <path d="M100,322 Q122,332 152,326" fill="none" stroke="#8CF6EC" stroke-width="5" opacity="0.65" />
+
+      
+      <polygon points="172,150 184,84 228,124" fill="url(#spikeGrad)" />
+      <polygon points="226,112 256,54 286,112" fill="url(#spikeGrad)" />
+      <polygon points="284,124 328,84 340,150" fill="url(#spikeGrad)" />
+
+      
+      <line x1="256" y1="74" x2="244" y2="104" stroke="#FFD68A" stroke-width="4" opacity="0.75" />
+      <line x1="190" y1="100" x2="186" y2="130" stroke="#FFD68A" stroke-width="3.5" opacity="0.7" />
+      <line x1="322" y1="100" x2="326" y2="130" stroke="#FFD68A" stroke-width="3.5" opacity="0.7" />
+
+      
+      <path d="M188,266 Q142,272 136,222 Q134,202 152,208 Q160,210 162,226 Q178,238 202,240" fill="url(#dinoBodyGrad)" />
+      
+      <path d="M324,266 Q370,272 376,222 Q378,202 360,208 Q352,210 350,226 Q334,238 310,240" fill="url(#dinoBodyGrad)" />
+
+      
+      <path d="M168,312 C164,254 202,222 256,222 C310,222 348,254 344,312 C340,368 308,396 256,396 C204,396 172,368 168,312 Z" fill="url(#dinoBodyGrad)" />
+
+      
+      <path d="M186,368 L182,404 Q182,422 212,420 Q232,418 228,392 L224,376" fill="url(#dinoBodyGrad)" />
+      
+      <path d="M294,374 L306,398 Q318,414 340,404 Q360,394 352,374 L334,352 Q314,352 294,374 Z" fill="url(#dinoBodyGrad)" />
+
+      
+      <ellipse cx="256" cy="322" rx="68" ry="56" fill="url(#bellyGrad)" stroke="none" />
+
+      
+      <g id="bowtie" stroke="#182C38" stroke-width="6" stroke-linejoin="round">
+        <path d="M256,282 L218,266 Q210,282 218,298 Z" fill="url(#bowTieGrad)" />
+        <path d="M256,282 L294,266 Q302,282 294,298 Z" fill="url(#bowTieGrad)" />
+        <circle cx="256" cy="282" r="10" fill="#FF7B89" />
+      </g>
+
+      
+      <ellipse cx="256" cy="196" rx="102" ry="86" fill="url(#dinoHeadGrad)" />
+
+      
+      <ellipse cx="212" cy="144" rx="26" ry="15" transform="rotate(-24 212 144)" fill="#FFFFFF" stroke="none" opacity="0.55" />
+      <circle cx="242" cy="128" r="6" fill="#FFFFFF" stroke="none" opacity="0.6" />
+
+      
+      <g>
+        <ellipse cx="206" cy="186" rx="23" ry="26" fill="#FFFFFF" stroke="#182C38" stroke-width="6" />
+        <ellipse cx="209" cy="188" rx="16" ry="19" fill="#182C38" stroke="none" />
+        <circle cx="202" cy="179" r="7" fill="#FFFFFF" stroke="none" />
+        <circle cx="216" cy="197" r="3.5" fill="#FFFFFF" stroke="none" />
+      </g>
+      <g>
+        <ellipse cx="306" cy="186" rx="23" ry="26" fill="#FFFFFF" stroke="#182C38" stroke-width="6" />
+        <ellipse cx="303" cy="188" rx="16" ry="19" fill="#182C38" stroke="none" />
+        <circle cx="296" cy="179" r="7" fill="#FFFFFF" stroke="none" />
+        <circle cx="310" cy="197" r="3.5" fill="#FFFFFF" stroke="none" />
+      </g>
+
+      
+      <ellipse cx="246" cy="204" rx="3.5" ry="5" transform="rotate(-15 246 204)" fill="#182C38" stroke="none" />
+      <ellipse cx="266" cy="204" rx="3.5" ry="5" transform="rotate(15 266 204)" fill="#182C38" stroke="none" />
+
+      
+      <ellipse cx="182" cy="216" rx="18" ry="11" fill="#FF8FA3" stroke="none" opacity="0.9" />
+      <ellipse cx="330" cy="216" rx="18" ry="11" fill="#FF8FA3" stroke="none" opacity="0.9" />
+
+      
+      <path d="M214,222 Q256,214 298,222 Q292,262 256,262 Q220,262 214,222 Z" fill="#5D222B" stroke="#182C38" stroke-width="6" />
+      
+      <path d="M232,248 Q256,236 280,248 Q272,260 256,260 Q240,260 232,248 Z" fill="#FF7382" stroke="none" />
+
+      
+      <g id="glasses">
+        
+        <line x1="154" y1="184" x2="170" y2="184" stroke="#182C38" stroke-width="9" />
+        <line x1="342" y1="184" x2="358" y2="184" stroke="#182C38" stroke-width="9" />
+        
+        <path d="M242,184 Q256,174 270,184" fill="none" stroke="#182C38" stroke-width="9" />
+        
+        <circle cx="206" cy="186" r="36" fill="#E3F9FF" fill-opacity="0.22" stroke="#182C38" stroke-width="9" />
+        
+        <circle cx="306" cy="186" r="36" fill="#E3F9FF" fill-opacity="0.22" stroke="#182C38" stroke-width="9" />
+        
+        <path d="M184,174 L196,162" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.75" />
+        <path d="M284,174 L296,162" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.75" />
+      </g>
+    </g>
   </g>
 
-  <!-- Scintille decorative -->
-  <path d="M416 80 L425 103 L448 112 L425 121 L416 144 L407 121 L384 112 L407 103 Z" fill="#fffdf5" stroke="#2b2927" stroke-width="8" stroke-linejoin="round" />
-  <circle cx="96" cy="126" r="13" fill="#fffdf5" stroke="#2b2927" stroke-width="8" />
-
-  <!-- Cresta del dinosauro (3 punte arancioni dietro la testa) -->
-  <path d="M184 144 L172 82 L226 114 Z" fill="#ff9f43" stroke="#2b2927" stroke-width="13" stroke-linejoin="round" />
-  <path d="M328 144 L340 82 L286 114 Z" fill="#ff9f43" stroke="#2b2927" stroke-width="13" stroke-linejoin="round" />
-  <path d="M226 112 L256 56 L286 112 Z" fill="#ff9f43" stroke="#2b2927" stroke-width="13" stroke-linejoin="round" />
-
-  <!-- Coda -->
-  <path d="M168 355 Q84 366 72 316 Q114 304 176 326 Z" fill="#4ecdc4" stroke="#2b2927" stroke-width="14" stroke-linejoin="round" />
-
-  <!-- Braccine che salutano (dietro il corpo per giunzione pulita) -->
-  <path d="M168 304 Q124 282 116 254" fill="none" stroke="#2b2927" stroke-width="38" stroke-linecap="round" />
-  <path d="M168 304 Q124 282 116 254" fill="none" stroke="#4ecdc4" stroke-width="14" stroke-linecap="round" />
-  <path d="M344 304 Q388 282 396 254" fill="none" stroke="#2b2927" stroke-width="38" stroke-linecap="round" />
-  <path d="M344 304 Q388 282 396 254" fill="none" stroke="#4ecdc4" stroke-width="14" stroke-linecap="round" />
-
-  <!-- Zampette -->
-  <rect x="174" y="362" width="56" height="62" rx="26" fill="#4ecdc4" stroke="#2b2927" stroke-width="14" />
-  <rect x="282" y="362" width="56" height="62" rx="26" fill="#4ecdc4" stroke="#2b2927" stroke-width="14" />
-
-  <!-- Corpo e pancino -->
-  <ellipse cx="256" cy="316" rx="108" ry="84" fill="#4ecdc4" stroke="#2b2927" stroke-width="14" />
-  <ellipse cx="256" cy="328" rx="68" ry="54" fill="#dffcf8" />
-
-  <!-- Testa -->
-  <circle cx="256" cy="192" r="98" fill="#4ecdc4" stroke="#2b2927" stroke-width="14" />
-  <ellipse cx="212" cy="136" rx="22" ry="11" transform="rotate(-28 212 136)" fill="#ffffff" opacity="0.38" />
-
-  <!-- Occhi espressivi -->
-  <circle cx="216" cy="182" r="16" fill="#2b2927" />
-  <circle cx="222" cy="176" r="5.5" fill="#ffffff" />
-  <circle cx="211" cy="188" r="2.5" fill="#ffffff" />
-
-  <circle cx="296" cy="182" r="16" fill="#2b2927" />
-  <circle cx="302" cy="176" r="5.5" fill="#ffffff" />
-  <circle cx="291" cy="188" r="2.5" fill="#ffffff" />
-
-  <!-- Guanciotte rosa -->
-  <ellipse cx="186" cy="216" rx="17" ry="12" fill="#ff8fab" opacity="0.75" />
-  <ellipse cx="326" cy="216" rx="17" ry="12" fill="#ff8fab" opacity="0.75" />
-
-  <!-- Sorriso allegro -->
-  <path d="M214 218 Q256 272 298 218 Z" fill="#ff6b6b" stroke="#2b2927" stroke-width="11" stroke-linejoin="round" />
-
-  <!-- Contorno esterno nitido in stile cartone animato -->
-  <rect x="18" y="18" width="476" height="476" rx="108" fill="none" stroke="#2b2927" stroke-width="18" />
+  
+  <rect x="20" y="20" width="472" height="472" rx="116" ry="116" fill="none" stroke="#182C38" stroke-width="20" />
 </svg>

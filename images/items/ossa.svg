@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img" aria-label="Osso">
+  <g transform="rotate(-18 40 40)" fill="#fffdf5" stroke="#2b2927" stroke-width="4" stroke-linejoin="round">
+    <path d="M22 32 L58 32 A9 9 0 1 1 62 40 A9 9 0 1 1 58 48 L22 48 A9 9 0 1 1 18 40 A9 9 0 1 1 22 32 Z"/>
+  </g>
+  <path d="M28 38 L50 31" stroke="#e9ecef" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

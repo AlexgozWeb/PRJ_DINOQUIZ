@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img" aria-label="Cuore">
+  <path d="M40 67 C8 46 8 18 26 18 C34 18 40 24 40 29 C40 24 46 18 54 18 C72 18 72 46 40 67 Z" fill="#ff6b6b" stroke="#2b2927" stroke-width="4.2" stroke-linejoin="round"/>
+  <ellipse cx="26" cy="31" rx="6" ry="4" transform="rotate(-32 26 31)" fill="#ffa8a8"/>
+</svg>

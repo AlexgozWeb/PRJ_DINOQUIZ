@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img" aria-label="Fiore">
+  <!-- Petali -->
+  <g fill="#ff8fab" stroke="#2b2927" stroke-width="3.8">
+    <circle cx="40" cy="20" r="12"/>
+    <circle cx="59" cy="34" r="12"/>
+    <circle cx="52" cy="56" r="12"/>
+    <circle cx="28" cy="56" r="12"/>
+    <circle cx="21" cy="34" r="12"/>
+  </g>
+  <!-- Centro giallo -->
+  <circle cx="40" cy="40" r="12" fill="#ffd93d" stroke="#2b2927" stroke-width="3.8"/>
+  <circle cx="36" cy="37" r="2.2" fill="#2b2927"/>
+  <circle cx="44" cy="37" r="2.2" fill="#2b2927"/>
+  <path d="M36 43 Q40 47 44 43" fill="none" stroke="#2b2927" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

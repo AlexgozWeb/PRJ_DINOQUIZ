@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img" aria-label="Pesce">
+  <!-- Coda -->
+  <path d="M52 40 L71 23 L71 57 Z" fill="#ffd93d" stroke="#2b2927" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Pinna superiore -->
+  <path d="M28 24 Q38 11 48 25 Z" fill="#ff9f43" stroke="#2b2927" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Corpo -->
+  <ellipse cx="36" cy="40" rx="25" ry="18" fill="#4d96ff" stroke="#2b2927" stroke-width="4.2"/>
+  <!-- Pinna laterale -->
+  <path d="M36 42 Q44 46 42 53 Q33 50 32 42 Z" fill="#74b3ff" stroke="#2b2927" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Occhio -->
+  <circle cx="22" cy="36" r="6" fill="#fffdf5" stroke="#2b2927" stroke-width="2.8"/>
+  <circle cx="20.5" cy="36" r="3" fill="#2b2927"/>
+  <circle cx="19.5" cy="34.8" r="1.1" fill="#fff"/>
+  <!-- Bocca -->
+  <path d="M12 43 Q16 46 20 43" fill="none" stroke="#2b2927" stroke-width="2.6" stroke-linecap="round"/>
+</svg>

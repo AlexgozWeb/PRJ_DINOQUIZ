@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img" aria-label="Impronta">
+  <g fill="#ff9f43" stroke="#2b2927" stroke-width="4" stroke-linejoin="round">
+    <circle cx="40" cy="50" r="17"/>
+    <ellipse cx="19" cy="28" rx="7.5" ry="12" transform="rotate(-24 19 28)"/>
+    <ellipse cx="40" cy="20" rx="8" ry="13"/>
+    <ellipse cx="61" cy="28" rx="7.5" ry="12" transform="rotate(24 61 28)"/>
+  </g>
+  <ellipse cx="40" cy="52" rx="8" ry="6" fill="#ffd199" opacity="0.7"/>
+</svg>

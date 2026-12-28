@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img" aria-label="Vulcano">
+  <!-- Nuvoletta di fumo -->
+  <g fill="#e9ecef" stroke="#2b2927" stroke-width="3">
+    <circle cx="34" cy="18" r="6"/>
+    <circle cx="45" cy="14" r="7.5"/>
+    <circle cx="54" cy="19" r="5"/>
+  </g>
+  <!-- Montagna -->
+  <path d="M10 68 L28 28 L52 28 L70 68 Z" fill="#9c6644" stroke="#2b2927" stroke-width="4.2" stroke-linejoin="round"/>
+  <!-- Lava in cima -->
+  <path d="M28 28 L52 28 L56 42 Q49 36 44 45 Q39 36 33 44 Q28 36 24 41 Z" fill="#ff6b6b" stroke="#2b2927" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Riflesso caldo -->
+  <ellipse cx="40" cy="28" rx="9" ry="3.5" fill="#ffd93d"/>
+</svg>
