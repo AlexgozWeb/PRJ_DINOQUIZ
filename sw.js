@@ -1,5 +1,5 @@
 /* Service Worker di Dino Quiz! per funzionamento completo offline */
-const CACHE_NAME = 'dino-quiz-v5';
+const CACHE_NAME = 'dino-quiz-v6';
 
 const PRECACHE_URLS = [
   './',

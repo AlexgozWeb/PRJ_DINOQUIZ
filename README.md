@@ -11,7 +11,7 @@ Mini web app educativa statica pensata per bambini di 3–4 anni, con zero dipen
 - **ID sequenziale per categoria e revisione a fine partita**: ogni domanda mostra il proprio ID discreto in basso (`N001`–`N130` numeriche, `S001`–`S170` scena SÌ/NO, `D001`–`D040` direzione Sinistra/Destra) e alla fine della partita un link consente di rivedere tutte le domande giocate e copiare l'elenco degli ID.
 - **Pulsanti contestuali**: mostra solo i pulsanti utili per la domanda corrente (`1–10`, `SÌ/NO` oppure `SINISTRA/DESTRA`).
 - **Architettura separata e facile da modificare**: domande, configurazione immagini/sfondi e file grafici vivono tutti fuori da `index.html`.
-- **Avanzamento automatico coordinato con la voce**: alla risposta la voce ripete la scelta fatta seguita da *"Risposta corretta!"* o *"Risposta errata!"*, poi passa automaticamente alla domanda successiva.
+- **Avanzamento automatico coordinato con la voce**: alla risposta la voce usa frasi di esito varie (non ripetitive) — *"Esatto!"*, *"Bene!"*, *"Indovinato!"*, *"Splendido!"* oppure *"Sbagliato!"*, *"Non ci siamo!"*, *"Peccato, hai sbagliato!"*, *"Non credo proprio!"* — ripetendo prima il numero o *"Sì/No"* nelle domande numeriche e di scena, e dicendo solo l'esito nelle domande di direzione.
 - **Schermata finale personalizzata** (campione 10/10 con fanfara, vittoria Dino Felice, pareggio, vittoria buffa Dino Brontolone).
 - **Dino Felice** e **Dino Brontolone** ai lati con stato iniziale + 10 evoluzioni SVG ciascuno.
 - **Opzioni audio complete** (accessibili sia dal menu sia in gioco): attiva/disattiva e volume regolabile separatamente per **Voce**, **Suoni** e **Musica di sottofondo continua**, tutto salvato in `localStorage`.

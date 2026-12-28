@@ -1044,7 +1044,7 @@
         <button id="menu-options-btn" class="cartoon-btn menu-btn options" type="button">⚙️ Opzioni</button>
         <button id="menu-credits-btn" class="cartoon-btn menu-btn credits" type="button">⭐ Crediti</button>
       </nav>
-      <div class="app-version" data-app-version>Versione v1.0.2</div>
+      <div class="app-version" data-app-version>Versione v1.0.3</div>
     </div>
   </section>
 
@@ -1289,7 +1289,7 @@
       <img src="./icon.svg" alt="Logo Dino Quiz!" class="credits-logo" draggable="false" />
       <h2 style="margin:0; font-size:1.85rem;">Dino Quiz! 🦖</h2>
       <div class="credits-author">Creato da AlexgozWeb</div>
-      <div class="app-version" data-app-version>Versione v1.0.2</div>
+      <div class="app-version" data-app-version>Versione v1.0.3</div>
       <button id="credits-back-btn" class="cartoon-btn options-done-btn" type="button">Torna indietro</button>
     </div>
   </div>
@@ -1297,7 +1297,7 @@
   <script src="./images-config.js"></script>
   <script src="./questions.js"></script>
   <script>
-    const APP_VERSION = 'v1.0.2';
+    const APP_VERSION = 'v1.0.3';
 
     // =========================================================================
     // 1. AUDIO SINTETIZZATO (Web Audio API) E VOCE ITALIANA (Web Speech API)
@@ -1443,6 +1443,22 @@
     let cachedVoices = [];
     let speakDelayTimer = null;
     const SPOKEN_NUMBERS = ['Uno', 'Due', 'Tre', 'Quattro', 'Cinque', 'Sei', 'Sette', 'Otto', 'Nove', 'Dieci'];
+    const CORRECT_PHRASES = ['Esatto!', 'Bene!', 'Indovinato!', 'Splendido!'];
+    const WRONG_PHRASES = ['Sbagliato!', 'Non ci siamo!', 'Peccato, hai sbagliato!', 'Non credo proprio!'];
+    let lastCorrectPhraseIdx = -1;
+    let lastWrongPhraseIdx = -1;
+
+    function pickOutcomePhrase(isCorrect) {
+      const list = isCorrect ? CORRECT_PHRASES : WRONG_PHRASES;
+      const lastIdx = isCorrect ? lastCorrectPhraseIdx : lastWrongPhraseIdx;
+      let idx = Math.floor(Math.random() * list.length);
+      if (list.length > 1 && idx === lastIdx) {
+        idx = (idx + 1 + Math.floor(Math.random() * (list.length - 1))) % list.length;
+      }
+      if (isCorrect) lastCorrectPhraseIdx = idx;
+      else lastWrongPhraseIdx = idx;
+      return list[idx];
+    }
 
     function formatAnswerSpoken(inputType, value) {
       if (inputType === 'num') {
@@ -1482,13 +1498,17 @@
 
     function scoreItalianVoice(v) {
       const name = (v.name || '').toLowerCase();
+      const uri = (v.voiceURI || '').toLowerCase();
       const lang = (v.lang || '').toLowerCase();
       let score = 0;
-      if (/natural|neural|online|premium|enhanced|siri/.test(name)) score += 60;
-      if (name.includes('google')) score += 40;
-      if (/elsa|isabella|alice|federica|paola|fabiola|imelda|irma|palmira|chiara|silvia|sofia|bianca/.test(name)) score += 30;
+      if (/natural|neural|online|wavenet|studio|premium|enhanced|siri/.test(name)) score += 70;
+      if (/-network\b/.test(name) || /-network\b/.test(uri)) score += 65;
+      if (v.localService === false) score += 35;
+      if (name.includes('google')) score += 45;
+      if (/elsa|isabella|alice|federica|paola|fabiola|imelda|irma|palmira|chiara|silvia|sofia|bianca|itd|itc/.test(name)) score += 25;
       if (lang === 'it-it') score += 10;
-      if (/espeak|compact/.test(name)) score -= 35;
+      if (/-local\b/.test(name)) score -= 15;
+      if (/espeak|compact|pico|svox|festival|legacy/.test(name)) score -= 50;
       return score;
     }
 
@@ -1683,14 +1703,12 @@
             } else {
               utter.lang = 'it-IT';
             }
-            const voiceName = (voice && voice.name ? voice.name : '').toLowerCase();
-            const isNatural = /natural|neural|online/.test(voiceName);
             if (voicePrefs.style === 'calm') {
-              utter.pitch = 1.0;
-              utter.rate = 0.88;
+              utter.pitch = 0.98;
+              utter.rate = 0.90;
             } else {
-              utter.pitch = isNatural ? 1.07 : 1.18;
-              utter.rate = isNatural ? 0.98 : 0.96;
+              utter.pitch = 1.02;
+              utter.rate = 0.98;
             }
             if (typeof opts.pitch === 'number') utter.pitch = opts.pitch;
             if (typeof opts.rate === 'number') utter.rate = opts.rate;
@@ -1719,8 +1737,12 @@
     }
 
     function speakAnswerResult(inputType, value, isCorrect, onDone) {
+      const outcome = pickOutcomePhrase(isCorrect);
+      if (inputType === 'lr') {
+        speakText(outcome, { onDone });
+        return;
+      }
       const label = formatAnswerSpoken(inputType, value);
-      const outcome = isCorrect ? 'Risposta corretta!' : 'Risposta errata!';
       speakText(`${label}! ${outcome}`, { onDone });
     }
 
