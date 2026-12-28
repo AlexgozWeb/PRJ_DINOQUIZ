@@ -8,7 +8,7 @@ Mini web app educativa statica pensata per bambini di 3–4 anni, con zero dipen
 - **Avanzamento automatico dopo 1 secondo**: nessuna conferma e nessun pulsante "Prossima domanda" da toccare.
 - **Dino Felice** e **Dino Brontolone** ai lati con stato iniziale + 10 evoluzioni SVG ciascuno.
 - **Assistente di lettura migliorato**: scelta automatica della migliore voce italiana naturale disponibile sul dispositivo, lettura automatica delle domande, esclamazioni simpatiche brevi e pulsante `🎙️` in alto per scegliere voce, stile ("Voce simpatica" / "Voce calma") e lettura automatica.
-- **Effetti sonori** (`Web Audio API`) e **coriandoli** su Canvas.
+- **Effetti sonori** (`Web Audio API`), **musica di sottofondo continua** (con tasto rapido `🎵 / 🔇`, controllo volume nel pannello `🎙️` e abbassamento automatico mentre parla la voce) e **coriandoli** su Canvas.
 
 ## Struttura della cartella
 - `index.html` — Solo motore dell'app, grafica UI, dinosauri laterali, assistente vocale e meta tag PWA.
@@ -16,6 +16,7 @@ Mini web app educativa statica pensata per bambini di 3–4 anni, con zero dipen
 - `images-config.js` — Tutti i collegamenti alle immagini (`scenes`, `items`, `itemBackgrounds`, `dinos` opzionale, `questionOverrides` opzionale).
 - `images/scenes/` — Le 11 illustrazioni cartoon PNG (`800×500`) delle domande SÌ/NO.
 - `images/items/` — Le 13 icone degli oggetti da contare (12 `.svg` + `cosciotti.png`).
+- `audio/bg-music.mp3` — Musica di sottofondo continua in loop.
 - `manifest.json` — Manifest Web App (`Dino Quiz!`, modalità `standalone`, colori coerenti col gioco).
 - `icon.svg` — Icona vettoriale del dinosauro in stile cartone animato.
 - `.gitignore` — Esclude file di sistema, editor e cartella locale `.vercel`.

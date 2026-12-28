@@ -60,6 +60,11 @@ window.DINO_IMAGES = {
     mele: '#f5fbe7'
   },
 
+  // Musica di sottofondo (sostituisci il file in audio/ o cambia il percorso qui)
+  audio: {
+    bgMusic: './audio/bg-music.mp3'
+  },
+
   // Opzionale: sostituisci Dino Felice / Dino Brontolone laterali con immagini fisse
   // Esempio: happy: './images/dinos/happy.png'
   dinos: {

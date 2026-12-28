@@ -176,6 +176,42 @@
       justify-content: center;
       flex-shrink: 0;
     }
+    .music-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 999px;
+      background: var(--leaf);
+      color: #fff;
+      font-size: 1.4rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .music-btn.is-muted {
+      background: #d6dce0;
+      color: #555;
+    }
+    .voice-divider {
+      border-top: 2.5px dashed #d7d2c5;
+      margin: 2px 0;
+    }
+    .volume-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .volume-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--leaf);
+      cursor: pointer;
+    }
+    .volume-val {
+      min-width: 38px;
+      text-align: right;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
     .top-bar { position: relative; }
     .voice-panel {
       position: absolute;
@@ -676,6 +712,7 @@
   </style>
 </head>
 <body>
+  <audio id="bg-music" loop preload="auto" playsinline></audio>
 
   <!-- Sagome decorative di contorno nello sfondo -->
   <div class="bg-doodles" aria-hidden="true">
@@ -728,15 +765,28 @@
             <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
           </svg>
         </button>
-        <button id="voice-settings-btn" class="cartoon-btn voice-btn" type="button" aria-label="Impostazioni voce" aria-expanded="false" title="Impostazioni voce">🎙️</button>
+        <button id="music-toggle-btn" class="cartoon-btn music-btn" type="button" aria-label="Attiva o disattiva musica" title="Musica di sottofondo">🎵</button>
+        <button id="voice-settings-btn" class="cartoon-btn voice-btn" type="button" aria-label="Impostazioni audio e voce" aria-expanded="false" title="Impostazioni audio e voce">🎙️</button>
       </div>
 
-      <!-- Pannello impostazioni assistente di lettura -->
-      <div id="voice-panel" class="voice-panel" role="dialog" aria-label="Impostazioni assistente vocale">
+      <!-- Pannello impostazioni audio e assistente di lettura -->
+      <div id="voice-panel" class="voice-panel" role="dialog" aria-label="Impostazioni audio e voce">
         <div class="voice-panel-head">
-          <span>Assistente vocale</span>
+          <span>Audio e Voce</span>
           <button id="voice-close-btn" class="voice-close-btn" type="button" aria-label="Chiudi">×</button>
         </div>
+        <label class="voice-toggle-row" for="music-enabled-toggle">
+          <span>Musica di sottofondo</span>
+          <input id="music-enabled-toggle" type="checkbox" checked />
+        </label>
+        <label class="voice-field" for="music-volume-slider">
+          <span>Volume musica</span>
+          <div class="volume-row">
+            <input id="music-volume-slider" type="range" min="0" max="100" step="1" value="18" />
+            <span id="music-volume-value" class="volume-val">18%</span>
+          </div>
+        </label>
+        <div class="voice-divider"></div>
         <label class="voice-toggle-row" for="auto-read-toggle">
           <span>Leggi domande in automatico</span>
           <input id="auto-read-toggle" type="checkbox" checked />
@@ -984,7 +1034,127 @@
       return italian[0];
     }
 
+    // Preferenze musica di sottofondo salvate sul dispositivo
+    const MUSIC_PREFS_KEY = 'dinoquiz_music_prefs';
+    const DEFAULT_MUSIC_PREFS = { enabled: true, volume: 0.18 };
+    let musicPrefs = loadMusicPrefs();
+    let isVoiceSpeaking = false;
+    let musicStarted = false;
+    let musicUnlockAttached = false;
+
+    const bgMusicEl = document.getElementById('bg-music');
+    const musicToggleBtn = document.getElementById('music-toggle-btn');
+    const musicEnabledToggle = document.getElementById('music-enabled-toggle');
+    const musicVolumeSlider = document.getElementById('music-volume-slider');
+    const musicVolumeValue = document.getElementById('music-volume-value');
+
+    function loadMusicPrefs() {
+      try {
+        const raw = localStorage.getItem(MUSIC_PREFS_KEY);
+        if (!raw) return { ...DEFAULT_MUSIC_PREFS };
+        const parsed = JSON.parse(raw);
+        const vol = typeof parsed.volume === 'number' && !Number.isNaN(parsed.volume)
+          ? Math.max(0, Math.min(1, parsed.volume))
+          : DEFAULT_MUSIC_PREFS.volume;
+        return {
+          enabled: typeof parsed.enabled === 'boolean' ? parsed.enabled : true,
+          volume: vol
+        };
+      } catch (e) {
+        return { ...DEFAULT_MUSIC_PREFS };
+      }
+    }
+
+    function saveMusicPrefs() {
+      try {
+        localStorage.setItem(MUSIC_PREFS_KEY, JSON.stringify(musicPrefs));
+      } catch (e) {}
+    }
+
+    function initBgMusicSource() {
+      if (!bgMusicEl) return;
+      const cfg = window.DINO_IMAGES || {};
+      const src = (cfg.audio && cfg.audio.bgMusic) || './audio/bg-music.mp3';
+      if (bgMusicEl.getAttribute('src') !== src) {
+        bgMusicEl.setAttribute('src', src);
+      }
+      bgMusicEl.loop = true;
+    }
+
+    function applyMusicState() {
+      const effectiveOn = musicPrefs.enabled && musicPrefs.volume > 0;
+      const pct = Math.round(musicPrefs.volume * 100);
+      if (bgMusicEl) {
+        const targetVol = effectiveOn
+          ? (isVoiceSpeaking ? musicPrefs.volume * 0.45 : musicPrefs.volume)
+          : 0;
+        bgMusicEl.volume = Math.max(0, Math.min(1, targetVol));
+        bgMusicEl.muted = !effectiveOn;
+      }
+      if (musicToggleBtn) {
+        musicToggleBtn.textContent = effectiveOn ? '🎵' : '🔇';
+        musicToggleBtn.classList.toggle('is-muted', !effectiveOn);
+        musicToggleBtn.setAttribute('aria-pressed', String(effectiveOn));
+        musicToggleBtn.title = effectiveOn ? 'Disattiva musica' : 'Attiva musica';
+      }
+      if (musicEnabledToggle) musicEnabledToggle.checked = effectiveOn;
+      if (musicVolumeSlider) musicVolumeSlider.value = String(pct);
+      if (musicVolumeValue) musicVolumeValue.textContent = `${pct}%`;
+    }
+
+    const UNLOCK_EVENTS = ['pointerdown', 'touchstart', 'click', 'keydown'];
+    function removeMusicUnlockListeners() {
+      if (!musicUnlockAttached) return;
+      musicUnlockAttached = false;
+      UNLOCK_EVENTS.forEach(ev => document.removeEventListener(ev, onFirstInteractionForMusic, true));
+    }
+
+    function onFirstInteractionForMusic() {
+      if (!musicPrefs.enabled || musicPrefs.volume <= 0) {
+        removeMusicUnlockListeners();
+        return;
+      }
+      tryStartBgMusic();
+    }
+
+    function attachMusicUnlockListeners() {
+      if (musicUnlockAttached) return;
+      musicUnlockAttached = true;
+      UNLOCK_EVENTS.forEach(ev => document.addEventListener(ev, onFirstInteractionForMusic, { capture: true, passive: true }));
+    }
+
+    function tryStartBgMusic() {
+      if (!bgMusicEl) return;
+      applyMusicState();
+      if (!musicPrefs.enabled || musicPrefs.volume <= 0) {
+        try { bgMusicEl.pause(); } catch (e) {}
+        return;
+      }
+      if (!bgMusicEl.paused && musicStarted) {
+        removeMusicUnlockListeners();
+        return;
+      }
+      try {
+        const p = bgMusicEl.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => {
+            musicStarted = true;
+            removeMusicUnlockListeners();
+          }).catch(() => {
+            attachMusicUnlockListeners();
+          });
+        } else {
+          musicStarted = true;
+          removeMusicUnlockListeners();
+        }
+      } catch (e) {
+        attachMusicUnlockListeners();
+      }
+    }
+
     function setSpeakingVisual(active) {
+      isVoiceSpeaking = !!active;
+      applyMusicState();
       const s1 = document.getElementById('speak-btn');
       const s2 = document.getElementById('top-speak-btn');
       const qt = document.getElementById('question-text');
@@ -1660,7 +1830,55 @@
       window.speechSynthesis.onvoiceschanged = populateVoiceSelect;
     }
 
+    // Eventi musica di sottofondo
+    if (musicToggleBtn) {
+      musicToggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (musicPrefs.enabled && musicPrefs.volume > 0) {
+          musicPrefs.enabled = false;
+        } else {
+          musicPrefs.enabled = true;
+          if (musicPrefs.volume <= 0) musicPrefs.volume = DEFAULT_MUSIC_PREFS.volume;
+        }
+        saveMusicPrefs();
+        tryStartBgMusic();
+      });
+    }
+    if (musicEnabledToggle) {
+      musicEnabledToggle.addEventListener('change', () => {
+        musicPrefs.enabled = musicEnabledToggle.checked;
+        if (musicPrefs.enabled && musicPrefs.volume <= 0) {
+          musicPrefs.volume = DEFAULT_MUSIC_PREFS.volume;
+        }
+        saveMusicPrefs();
+        tryStartBgMusic();
+      });
+    }
+    if (musicVolumeSlider) {
+      musicVolumeSlider.addEventListener('input', () => {
+        const vol = Math.max(0, Math.min(1, Number(musicVolumeSlider.value) / 100));
+        musicPrefs.volume = vol;
+        musicPrefs.enabled = vol > 0;
+        saveMusicPrefs();
+        tryStartBgMusic();
+      });
+    }
+    document.addEventListener('visibilitychange', () => {
+      if (!bgMusicEl) return;
+      if (document.hidden) {
+        try { bgMusicEl.pause(); } catch (e) {}
+      } else if (musicPrefs.enabled && musicPrefs.volume > 0) {
+        tryStartBgMusic();
+      }
+    });
+    window.addEventListener('pagehide', () => {
+      try { if (bgMusicEl) bgMusicEl.pause(); } catch (e) {}
+    });
+
     // Avvio
+    initBgMusicSource();
+    applyMusicState();
+    tryStartBgMusic();
     syncVoiceUI();
     buildNumberButtons();
     startNewGame();
