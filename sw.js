@@ -1,5 +1,5 @@
 /* Service Worker di Dino Quiz! per funzionamento completo offline */
-const CACHE_NAME = 'dino-quiz-v1';
+const CACHE_NAME = 'dino-quiz-v3';
 
 const PRECACHE_URLS = [
   './',
@@ -12,13 +12,14 @@ const PRECACHE_URLS = [
   './images-config.js',
   './questions.js',
   './audio/bg-music.mp3',
-  // 11 scene WebP
+  // 12 scene WebP
   './images/scenes/egg.webp',
   './images/scenes/fly.webp',
   './images/scenes/food.webp',
   './images/scenes/green.webp',
   './images/scenes/longneck.webp',
   './images/scenes/sleep.webp',
+  './images/scenes/stegosaurus.webp',
   './images/scenes/tech.webp',
   './images/scenes/trex.webp',
   './images/scenes/triceratops.webp',
@@ -37,7 +38,18 @@ const PRECACHE_URLS = [
   './images/items/pesci.svg',
   './images/items/stelle.svg',
   './images/items/uova.svg',
-  './images/items/vulcani.svg'
+  './images/items/vulcani.svg',
+  // 10 scene Sinistra / Destra
+  './images/lr/brachio_food.svg',
+  './images/lr/dino_danger.svg',
+  './images/lr/egg_mom.svg',
+  './images/lr/plesiosaur_home.svg',
+  './images/lr/pterodactyl_home.svg',
+  './images/lr/sleep_time.svg',
+  './images/lr/stego_grow.svg',
+  './images/lr/trex_food.svg',
+  './images/lr/trex_grow.svg',
+  './images/lr/triceratops_food.svg'
 ];
 
 self.addEventListener('install', (event) => {

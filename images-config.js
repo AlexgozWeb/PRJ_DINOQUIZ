@@ -11,12 +11,13 @@
  * 3) Se aggiungi un nuovo oggetto/scena per il quiz, collegalo poi in questions.js.
  */
 window.DINO_IMAGES = {
-  // 11 scene principali usate dalle domande SÌ / NO
+  // 12 scene principali usate dalle domande SÌ / NO
   scenes: {
     trex: './images/scenes/trex.webp',
     longneck: './images/scenes/longneck.webp',
     fly: './images/scenes/fly.webp',
     triceratops: './images/scenes/triceratops.webp',
+    stegosaurus: './images/scenes/stegosaurus.webp',
     egg: './images/scenes/egg.webp',
     sleep: './images/scenes/sleep.webp',
     green: './images/scenes/green.webp',
@@ -24,6 +25,21 @@ window.DINO_IMAGES = {
     food: './images/scenes/food.webp',
     velociraptor_cosciotto: './images/scenes/velociraptor_cosciotto.webp',
     water: './images/scenes/water.webp'
+  },
+
+  // 10 scene per le domande Sinistra / Destra (dinosauro al centro + 2 scelte ai lati)
+  // Puoi sostituire ogni .svg con un tuo .webp/.png aggiornando qui il percorso.
+  lrScenes: {
+    triceratops_food: './images/lr/triceratops_food.svg',
+    trex_grow: './images/lr/trex_grow.svg',
+    trex_food: './images/lr/trex_food.svg',
+    pterodactyl_home: './images/lr/pterodactyl_home.svg',
+    plesiosaur_home: './images/lr/plesiosaur_home.svg',
+    brachio_food: './images/lr/brachio_food.svg',
+    egg_mom: './images/lr/egg_mom.svg',
+    sleep_time: './images/lr/sleep_time.svg',
+    dino_danger: './images/lr/dino_danger.svg',
+    stego_grow: './images/lr/stego_grow.svg'
   },
 
   // 13 icone degli oggetti usate nelle domande di conteggio (1-10)

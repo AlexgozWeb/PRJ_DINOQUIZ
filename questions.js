@@ -32,7 +32,8 @@ window.DINO_QUESTIONS = {
     { key: 'mele',      question: 'Quante mele vuole mangiare il dinosauro?' }
   ],
 
-  // 103 domande SÌ / NO uniche: [domanda, 'SI' | 'NO', chiave_scena]
+  // 170 domande SÌ / NO uniche: [domanda, 'SI' | 'NO', chiave_scena]
+  // Totale archivio: 130 numeriche + 170 SÌ/NO + 20 Sinistra/Destra = 320 domande uniche
   yesNo: [
     // 1-20
     ['Il T-Rex sa volare nel cielo?', 'NO', 'trex'],
@@ -141,6 +142,110 @@ window.DINO_QUESTIONS = {
     ['È questo il cibo preferito dal Velociraptor?', 'SI', 'velociraptor_cosciotto'],
     ['Il Velociraptor mangiava la carne?', 'SI', 'velociraptor_cosciotto'],
     ['Il Velociraptor mangiava solo insalata?', 'NO', 'velociraptor_cosciotto'],
-    ['Le domande sui dinosauri sono divertenti?', 'SI', 'green']
+    ['Le domande sui dinosauri sono divertenti?', 'SI', 'green'],
+    // 104-115: Stegosauro (12)
+    ['Lo Stegosauro ha delle grandi placche sulla schiena?', 'SI', 'stegosaurus'],
+    ['Lo Stegosauro ha le punte sulla coda?', 'SI', 'stegosaurus'],
+    ['Lo Stegosauro cammina su quattro zampe?', 'SI', 'stegosaurus'],
+    ['Lo Stegosauro sa volare come un uccellino?', 'NO', 'stegosaurus'],
+    ['Lo Stegosauro mangiava le piante verdi?', 'SI', 'stegosaurus'],
+    ['Lo Stegosauro portava gli occhiali da sole?', 'NO', 'stegosaurus'],
+    ['Lo Stegosauro aveva le ruote al posto delle zampe?', 'NO', 'stegosaurus'],
+    ['Lo Stegosauro era un dinosauro erbivoro?', 'SI', 'stegosaurus'],
+    ['Lo Stegosauro suonava la chitarra elettrica?', 'NO', 'stegosaurus'],
+    ['Lo Stegosauro usava la coda con le punte per difendersi?', 'SI', 'stegosaurus'],
+    ['Lo Stegosauro viveva dentro una casa di mattoni?', 'NO', 'stegosaurus'],
+    ['Lo Stegosauro aveva la testa più piccola del corpo?', 'SI', 'stegosaurus'],
+    // 116-123: Velociraptor (8)
+    ['Il Velociraptor era un dinosauro veloce?', 'SI', 'velociraptor_cosciotto'],
+    ['Il Velociraptor aveva artigli affilati sulle zampe?', 'SI', 'velociraptor_cosciotto'],
+    ['Il Velociraptor camminava su due zampe?', 'SI', 'velociraptor_cosciotto'],
+    ['Il Velociraptor sapeva andare sullo skateboard?', 'NO', 'velociraptor_cosciotto'],
+    ['Il Velociraptor aveva una coda lunga per stare in equilibrio?', 'SI', 'velociraptor_cosciotto'],
+    ['Il Velociraptor mangiava i lecca-lecca?', 'NO', 'velociraptor_cosciotto'],
+    ['Il Velociraptor era un dinosauro carnivoro?', 'SI', 'velociraptor_cosciotto'],
+    ['Il Velociraptor nuotava come una balena?', 'NO', 'velociraptor_cosciotto'],
+    // 124-130: Acqua (7)
+    ['Alcuni rettili preistorici avevano le pinne per nuotare?', 'SI', 'water'],
+    ['Il rettile in figura sta nuotando nell’acqua?', 'SI', 'water'],
+    ['L’acqua del fiume in figura è blu?', 'SI', 'water'],
+    ['Il rettile in figura sta guidando una barca a motore?', 'NO', 'water'],
+    ['I rettili marini preistorici sapevano nuotare bene?', 'SI', 'water'],
+    ['Il rettile in figura indossa il salvagente a paperella?', 'NO', 'water'],
+    ['Sotto il cielo azzurro si vedono le onde dell’acqua?', 'SI', 'water'],
+    // 131-136: Uovo (6)
+    ['L’uovo in figura è appoggiato dentro un nido?', 'SI', 'egg'],
+    ['L’uovo di dinosauro in figura ha delle macchie colorate?', 'SI', 'egg'],
+    ['L’uovo di dinosauro è fatto di cioccolato?', 'NO', 'egg'],
+    ['Mamma dinosauro proteggeva le sue uova nel nido?', 'SI', 'egg'],
+    ['Le uova di dinosauro erano fatte di ferro?', 'NO', 'egg'],
+    ['Dalle uova di dinosauro nascevano dei piccoli cuccioli?', 'SI', 'egg'],
+    // 137-142: Notte / Nanna (6)
+    ['Nel cielo notturno in figura ci sono le stelle?', 'SI', 'sleep'],
+    ['Il dinosauro in figura dorme sull’erba?', 'SI', 'sleep'],
+    ['Il dinosauro in figura sta saltando sul trampolino?', 'NO', 'sleep'],
+    ['Quando è notte il cielo diventa scuro?', 'SI', 'sleep'],
+    ['Il dinosauro in figura indossa il pigiama a righe?', 'NO', 'sleep'],
+    ['Anche i cuccioli di dinosauro avevano bisogno di riposare?', 'SI', 'sleep'],
+    // 143-148: Pterodattilo (6)
+    ['Lo Pterodattilo poteva guardare la terra dall’alto?', 'SI', 'fly'],
+    ['Lo Pterodattilo dormiva in fondo al mare come uno squalo?', 'NO', 'fly'],
+    ['Lo Pterodattilo in figura è di colore arancione?', 'SI', 'fly'],
+    ['Lo Pterodattilo aveva bisogno del paracadute per volare?', 'NO', 'fly'],
+    ['Lo Pterodattilo aveva due grandi ali?', 'SI', 'fly'],
+    ['Lo Pterodattilo volava nel cielo insieme alle nuvole?', 'SI', 'fly'],
+    // 149-153: Triceratopo (5)
+    ['Il Triceratopo aveva tre corna sul muso?', 'SI', 'triceratops'],
+    ['Il Triceratopo in figura è di colore azzurro?', 'SI', 'triceratops'],
+    ['Il Triceratopo aveva le corna gialle in figura?', 'SI', 'triceratops'],
+    ['Il Triceratopo guidava il trattore?', 'NO', 'triceratops'],
+    ['Il Triceratopo mangiava le piante del prato?', 'SI', 'triceratops'],
+    // 154-158: Brachiosauro (5)
+    ['Il Brachiosauro era più alto di un gatto?', 'SI', 'longneck'],
+    ['Il Brachiosauro in figura arriva fino alla cima dell’albero?', 'SI', 'longneck'],
+    ['Il Brachiosauro portava la sciarpa di lana sul collo?', 'NO', 'longneck'],
+    ['Il Brachiosauro era un dinosauro molto alto?', 'SI', 'longneck'],
+    ['Il Brachiosauro dormiva dentro una scatola da scarpe?', 'NO', 'longneck'],
+    // 159-162: Cibo (4)
+    ['I dinosauri mangiavano le caramelle gommose?', 'NO', 'food'],
+    ['Il dinosauro in figura guarda una fetta di pizza?', 'SI', 'food'],
+    ['I dinosauri ordinavano la pizza al ristorante?', 'NO', 'food'],
+    ['I dinosauri bevevano la cioccolata calda nella tazza?', 'NO', 'food'],
+    // 163-166: Tecnologia (4)
+    ['I dinosauri scattavano foto con la macchina fotografica?', 'NO', 'tech'],
+    ['I dinosauri giocavano con il telefono cellulare?', 'NO', 'tech'],
+    ['Il dinosauro in figura sembra stupito davanti allo smartphone?', 'SI', 'tech'],
+    ['I dinosauri guardavano i cartoni animati sul telefono?', 'NO', 'tech'],
+    // 167-168: Dino verde (2)
+    ['Il dinosauro in figura ha un bel sorriso?', 'SI', 'green'],
+    ['Il dinosauro in figura sta facendo la spesa con il carrello?', 'NO', 'green'],
+    // 169-170: T-Rex (2)
+    ['Il T-Rex aveva due zampe molto forti?', 'SI', 'trex'],
+    ['Il T-Rex portava lo zaino per andare a scuola?', 'NO', 'trex']
+  ],
+
+  // 20 domande Sinistra / Destra: [domanda, 'LEFT' | 'RIGHT', chiave_lrScene]
+  // Dinosauro al centro dell'immagine, due scelte ai lati (sinistra e destra)
+  leftRight: [
+    ['Qual è il cibo preferito del dinosauro al centro?', 'LEFT', 'triceratops_food'],
+    ['Quale cibo NON mangia il Triceratopo erbivoro al centro?', 'RIGHT', 'triceratops_food'],
+    ['Come diventerà da grande il dinosauro al centro?', 'RIGHT', 'trex_grow'],
+    ['Quale dei due NON è il papà del cucciolo al centro?', 'LEFT', 'trex_grow'],
+    ['Qual è il cibo preferito del T-Rex al centro?', 'RIGHT', 'trex_food'],
+    ['Quale cibo lascia nel piatto il T-Rex carnivoro?', 'LEFT', 'trex_food'],
+    ['Dove vuole volare lo Pterodattilo al centro?', 'LEFT', 'pterodactyl_home'],
+    ['Dove NON può volare lo Pterodattilo al centro?', 'RIGHT', 'pterodactyl_home'],
+    ['Dove vuole nuotare il dinosauro marino al centro?', 'RIGHT', 'plesiosaur_home'],
+    ['Quale posto è troppo asciutto per il dinosauro marino?', 'LEFT', 'plesiosaur_home'],
+    ['Cosa vuole mangiare il Brachiosauro al centro?', 'LEFT', 'brachio_food'],
+    ['Quale cibo NON mangia il Brachiosauro al centro?', 'RIGHT', 'brachio_food'],
+    ['Dove deve stare al sicuro l’uovo di dinosauro al centro?', 'LEFT', 'egg_mom'],
+    ['Dove NON deve finire l’uovo di dinosauro?', 'RIGHT', 'egg_mom'],
+    ['Quando va a fare la nanna il dinosauro assonnato?', 'RIGHT', 'sleep_time'],
+    ['Quando invece il dinosauro gioca all’aperto?', 'LEFT', 'sleep_time'],
+    ['Verso quale posto sicuro deve andare il cucciolo al centro?', 'LEFT', 'dino_danger'],
+    ['Da quale pericolo deve scappare il cucciolo al centro?', 'RIGHT', 'dino_danger'],
+    ['Come diventerà da grande questo cucciolo con le placche?', 'LEFT', 'stego_grow'],
+    ['Quale dei due NON è della famiglia dello Stegosauro?', 'RIGHT', 'stego_grow']
   ]
 };

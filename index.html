@@ -721,6 +721,110 @@
     }
     .yn-btn.yes { background: var(--leaf); }
     .yn-btn.no { background: var(--coral); }
+    .lr-btn.left { background: var(--sky); }
+    .lr-btn.right { background: var(--orange); }
+
+    .question-id-footer {
+      margin-top: 2px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: rgba(43, 41, 39, 0.65);
+      background: rgba(255, 253, 245, 0.78);
+      border: 2px solid rgba(43, 41, 39, 0.25);
+      border-radius: 999px;
+      padding: 3px 12px;
+    }
+
+    .review-link-btn {
+      background: none;
+      border: none;
+      color: #2b5b9e;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+    .review-link-btn:hover { color: #193e73; }
+
+    .review-card {
+      width: 100%;
+      max-width: 580px;
+      max-height: 88dvh;
+      padding: 20px 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .review-list {
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-right: 4px;
+      text-align: left;
+    }
+    .review-item {
+      border: 3px solid var(--ink);
+      border-radius: 14px;
+      padding: 9px 12px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .review-item.ok { background: #eefcf4; }
+    .review-item.ko { background: #fff3eb; }
+    .review-item-top {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+    .review-id {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: var(--sun);
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      padding: 1px 7px;
+      font-size: 0.8rem;
+    }
+    .review-type {
+      background: var(--sage);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 1px 8px;
+      font-size: 0.76rem;
+    }
+    .review-q {
+      font-size: 0.96rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+    .review-a {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #444;
+    }
+    .review-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .review-copy-btn {
+      width: 100%;
+      background: var(--mint);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 11px 16px;
+      font-size: 1rem;
+      font-weight: 800;
+    }
     .yn-icon {
       width: 36px;
       height: 36px;
@@ -1016,6 +1120,31 @@
         <span>NO</span>
       </button>
     </section>
+
+    <!-- 2 GRANDI PULSANTI SINISTRA E DESTRA -->
+    <section id="leftright-zone" class="yesno-zone is-hidden" aria-label="Pulsanti Sinistra e Destra">
+      <button id="btn-left" class="cartoon-btn yn-btn lr-btn left" type="button">
+        <span class="yn-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"/>
+            <polyline points="12 19 5 12 12 5"/>
+          </svg>
+        </span>
+        <span>SINISTRA</span>
+      </button>
+
+      <button id="btn-right" class="cartoon-btn yn-btn lr-btn right" type="button">
+        <span>DESTRA</span>
+        <span class="yn-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </span>
+      </button>
+    </section>
+
+    <div id="question-id-footer" class="question-id-footer" aria-label="ID domanda">ID #001</div>
   </div>
 
   <!-- MODALE DI FINE PARTITA -->
@@ -1039,6 +1168,22 @@
       <div class="win-actions">
         <button id="restart-btn" class="cartoon-btn restart-btn" type="button">Gioca ancora! 🦖</button>
         <button id="win-menu-btn" class="cartoon-btn menu-back-btn" type="button">Menu principale 🏠</button>
+      </div>
+      <button id="win-review-link" class="review-link-btn" type="button">📋 Rivedi le domande di questa partita (ID)</button>
+    </div>
+  </div>
+
+  <!-- MODALE REVISIONE DOMANDE DI FINE PARTITA -->
+  <div id="review-modal" class="overlay-modal" role="dialog" aria-modal="true" aria-labelledby="review-title">
+    <div class="cartoon-card review-card">
+      <div class="voice-panel-head">
+        <span id="review-title">📋 Domande di questa partita</span>
+        <button id="review-close-btn" class="voice-close-btn" type="button" aria-label="Chiudi">×</button>
+      </div>
+      <div id="review-list" class="review-list"></div>
+      <div class="review-actions">
+        <button id="review-copy-btn" class="cartoon-btn review-copy-btn" type="button">📋 Copia elenco ID</button>
+        <button id="review-done-btn" class="cartoon-btn options-done-btn" type="button">Chiudi</button>
       </div>
     </div>
   </div>
@@ -1280,10 +1425,17 @@
     let voicePrefs = loadVoicePrefs();
     let cachedVoices = [];
     let speakDelayTimer = null;
-    let happyPhraseIdx = 0;
-    let grumpyPhraseIdx = 0;
-    const HAPPY_PHRASES = ['Bravo!', 'Evviva!', 'Super!', 'Fantastico!', 'Urrà!', 'Grande!'];
-    const GRUMPY_PHRASES = ['Ops!', 'Quasi!', 'Pazienza!', 'Oh no!'];
+    const SPOKEN_NUMBERS = ['Uno', 'Due', 'Tre', 'Quattro', 'Cinque', 'Sei', 'Sette', 'Otto', 'Nove', 'Dieci'];
+
+    function formatAnswerSpoken(inputType, value) {
+      if (inputType === 'num') {
+        return SPOKEN_NUMBERS[value - 1] || String(value);
+      }
+      if (inputType === 'lr') {
+        return value === 'LEFT' ? 'Sinistra' : 'Destra';
+      }
+      return value === 'SI' ? 'Sì' : 'No';
+    }
 
     function loadVoicePrefs() {
       try {
@@ -1477,9 +1629,24 @@
     }
 
     function speakText(text, opts = {}) {
+      let doneCalled = false;
+      const callDone = () => {
+        if (doneCalled) return;
+        doneCalled = true;
+        if (typeof opts.onDone === 'function') {
+          try { opts.onDone(); } catch (e) {}
+        }
+      };
+
       try {
-        if (!('speechSynthesis' in window) || !text) return;
-        if (!opts.force && (!voicePrefs.enabled || voicePrefs.volume <= 0)) return;
+        if (!('speechSynthesis' in window) || !text) {
+          callDone();
+          return;
+        }
+        if (!opts.force && (!voicePrefs.enabled || voicePrefs.volume <= 0)) {
+          callDone();
+          return;
+        }
         if (speakDelayTimer) {
           clearTimeout(speakDelayTimer);
           speakDelayTimer = null;
@@ -1511,28 +1678,30 @@
             utter.volume = Math.max(0, Math.min(1, targetVol));
 
             utter.onstart = () => setSpeakingVisual(true);
-            utter.onend = () => setSpeakingVisual(false);
-            utter.onerror = () => setSpeakingVisual(false);
+            utter.onend = () => {
+              setSpeakingVisual(false);
+              callDone();
+            };
+            utter.onerror = () => {
+              setSpeakingVisual(false);
+              callDone();
+            };
             window.speechSynthesis.speak(utter);
           } catch (err) {
             setSpeakingVisual(false);
+            callDone();
           }
         }, 50);
       } catch (e) {
         setSpeakingVisual(false);
+        callDone();
       }
     }
 
-    function speakFeedback(isCorrect) {
-      if (isCorrect) {
-        const phrase = HAPPY_PHRASES[happyPhraseIdx % HAPPY_PHRASES.length];
-        happyPhraseIdx++;
-        speakText(phrase);
-      } else {
-        const phrase = GRUMPY_PHRASES[grumpyPhraseIdx % GRUMPY_PHRASES.length];
-        grumpyPhraseIdx++;
-        speakText(phrase);
-      }
+    function speakAnswerResult(inputType, value, isCorrect, onDone) {
+      const label = formatAnswerSpoken(inputType, value);
+      const outcome = isCorrect ? 'Risposta corretta!' : 'Risposta errata!';
+      speakText(`${label}! ${outcome}`, { onDone });
     }
 
     function unlockAudioOnce() {
@@ -1793,6 +1962,14 @@
       return `<img class="scene-img" src="${src}" alt="" draggable="false" />`;
     }
 
+    function renderLeftRightScene(q) {
+      const cfg = window.DINO_IMAGES || {};
+      const overrides = cfg.questionOverrides || {};
+      const lrScenes = cfg.lrScenes || {};
+      const src = overrides[q.text] || lrScenes[q.scene] || `./images/lr/${q.scene}.svg`;
+      return `<img class="scene-img" src="${src}" alt="" draggable="false" />`;
+    }
+
     function renderDinoVisual(kind, level) {
       const cfg = window.DINO_IMAGES || {};
       const customSrc = cfg.dinos && cfg.dinos[kind];
@@ -1810,6 +1987,7 @@
     const QUESTIONS_CFG = window.DINO_QUESTIONS || {};
     const COUNT_SUBJECTS = Array.isArray(QUESTIONS_CFG.countSubjects) ? QUESTIONS_CFG.countSubjects : [];
     const YESNO_DATA = Array.isArray(QUESTIONS_CFG.yesNo) ? QUESTIONS_CFG.yesNo : [];
+    const LEFTRIGHT_DATA = Array.isArray(QUESTIONS_CFG.leftRight) ? QUESTIONS_CFG.leftRight : [];
 
     // Genera 10 domande numeriche (1..10) per ogni soggetto in COUNT_SUBJECTS
     const NUMERIC_QUESTIONS = [];
@@ -1835,13 +2013,26 @@
       text
     }));
 
-    // Archivio completo caricato dinamicamente da questions.js
-    const QUESTION_BANK = [...NUMERIC_QUESTIONS, ...YESNO_QUESTIONS];
+    const LEFTRIGHT_QUESTIONS = LEFTRIGHT_DATA.map(([text, answer, scene]) => ({
+      id: `lr:${text}`,
+      type: 'lr',
+      answer,
+      scene,
+      text
+    }));
+
+    // Archivio completo con ID sequenziale stabile (#001..#NNN)
+    const QUESTION_BANK = [...NUMERIC_QUESTIONS, ...YESNO_QUESTIONS, ...LEFTRIGHT_QUESTIONS].map((q, idx) => ({
+      ...q,
+      seqId: idx + 1,
+      code: '#' + String(idx + 1).padStart(3, '0')
+    }));
 
     // =========================================================================
     // 6. STATO DEL GIOCO E LOGICA
     // =========================================================================
     let gameQuestions = [];
+    let gameHistory = [];
     let currentIndex = 0;
     let happyCount = 0;
     let grumpyCount = 0;
@@ -1869,8 +2060,12 @@
     const questionTextEl = document.getElementById('question-text');
     const numbersZone = document.getElementById('numbers-zone');
     const yesnoZone = document.getElementById('yesno-zone');
+    const leftrightZone = document.getElementById('leftright-zone');
+    const questionIdFooter = document.getElementById('question-id-footer');
     const btnYes = document.getElementById('btn-yes');
     const btnNo = document.getElementById('btn-no');
+    const btnLeft = document.getElementById('btn-left');
+    const btnRight = document.getElementById('btn-right');
     const landingScreen = document.getElementById('landing-screen');
     const gameScreen = document.getElementById('game-screen');
     const menuResumeGameBtn = document.getElementById('menu-resume-game-btn');
@@ -1909,6 +2104,12 @@
     const winGrumpyLvl = document.getElementById('win-grumpy-lvl');
     const restartBtn = document.getElementById('restart-btn');
     const winMenuBtn = document.getElementById('win-menu-btn');
+    const winReviewLink = document.getElementById('win-review-link');
+    const reviewModal = document.getElementById('review-modal');
+    const reviewCloseBtn = document.getElementById('review-close-btn');
+    const reviewDoneBtn = document.getElementById('review-done-btn');
+    const reviewCopyBtn = document.getElementById('review-copy-btn');
+    const reviewList = document.getElementById('review-list');
 
     const NUM_COLORS = [
       '#ffd93d', '#ff9f43', '#ff6b6b', '#ff8fab', '#a29bfe',
@@ -1987,7 +2188,7 @@
     }
 
     function clearAnswerStates() {
-      document.querySelectorAll('.num-btn, .yn-btn').forEach(b => {
+      document.querySelectorAll('.num-btn, .yn-btn, .lr-btn').forEach(b => {
         b.classList.remove('ans-correct', 'ans-wrong', 'shake');
       });
     }
@@ -2077,6 +2278,7 @@
       winModal.classList.remove('visible');
       optionsModal.classList.remove('visible');
       creditsModal.classList.remove('visible');
+      reviewModal.classList.remove('visible');
       gameScreen.classList.add('is-hidden');
       landingScreen.classList.remove('is-hidden');
       syncLandingMenu();
@@ -2133,6 +2335,91 @@
       creditsModal.classList.remove('visible');
     }
 
+    function getQuestionTypeLabel(type) {
+      if (type === 'num') return '1–10';
+      if (type === 'lr') return 'Sinistra/Destra';
+      return 'SÌ/NO';
+    }
+
+    function openReviewModal() {
+      reviewList.innerHTML = '';
+      if (gameHistory.length === 0) {
+        const empty = document.createElement('p');
+        empty.textContent = 'Nessuna domanda registrata in questa partita.';
+        empty.style.textAlign = 'center';
+        empty.style.fontWeight = '700';
+        reviewList.appendChild(empty);
+      } else {
+        gameHistory.forEach(item => {
+          const row = document.createElement('div');
+          row.className = `review-item ${item.correct ? 'ok' : 'ko'}`;
+
+          const top = document.createElement('div');
+          top.className = 'review-item-top';
+
+          const stepSpan = document.createElement('span');
+          stepSpan.textContent = `${item.correct ? '✅' : '❌'} Domanda ${item.step}`;
+          const idSpan = document.createElement('span');
+          idSpan.className = 'review-id';
+          idSpan.textContent = `ID ${item.code}`;
+          const typeSpan = document.createElement('span');
+          typeSpan.className = 'review-type';
+          typeSpan.textContent = getQuestionTypeLabel(item.type);
+
+          top.append(stepSpan, idSpan, typeSpan);
+
+          const qDiv = document.createElement('div');
+          qDiv.className = 'review-q';
+          qDiv.textContent = item.text;
+
+          const aDiv = document.createElement('div');
+          aDiv.className = 'review-a';
+          aDiv.textContent = item.correct
+            ? `Risposta: ${item.given}`
+            : `Data: ${item.given} — Corretta: ${item.expected}`;
+
+          row.append(top, qDiv, aDiv);
+          reviewList.appendChild(row);
+        });
+      }
+      reviewCopyBtn.textContent = '📋 Copia elenco ID';
+      reviewModal.classList.add('visible');
+    }
+
+    function closeReviewModal() {
+      reviewModal.classList.remove('visible');
+    }
+
+    function copyReviewSummary() {
+      const lines = gameHistory.map(item =>
+        `${item.code} [${getQuestionTypeLabel(item.type)}] ${item.correct ? 'OK' : 'ERR'} - ${item.text} (data: ${item.given}${item.correct ? '' : `, corretta: ${item.expected}`})`
+      );
+      const summaryText = lines.join('\n') || 'Nessuna domanda.';
+      const onCopied = () => {
+        reviewCopyBtn.textContent = '✅ Copiato!';
+        setTimeout(() => { reviewCopyBtn.textContent = '📋 Copia elenco ID'; }, 1800);
+      };
+      const fallback = () => {
+        const ta = document.createElement('textarea');
+        ta.value = summaryText;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          onCopied();
+        } catch (e) {}
+        document.body.removeChild(ta);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(summaryText).then(onCopied).catch(fallback);
+      } else {
+        fallback();
+      }
+    }
+
     function updateDinos(animateWho = null) {
       happyScoreEl.textContent = happyCount;
       grumpyScoreEl.textContent = grumpyCount;
@@ -2163,17 +2450,24 @@
 
       sceneEl.classList.remove('pop-in');
       void sceneEl.offsetWidth;
-      sceneEl.innerHTML = q.type === 'num'
-        ? renderCountScene(q.itemKey, q.answer)
-        : renderYesNoScene(q);
+      if (q.type === 'num') {
+        sceneEl.innerHTML = renderCountScene(q.itemKey, q.answer);
+      } else if (q.type === 'lr') {
+        sceneEl.innerHTML = renderLeftRightScene(q);
+      } else {
+        sceneEl.innerHTML = renderYesNoScene(q);
+      }
       sceneEl.classList.add('pop-in');
 
       feedbackBadge.classList.remove('visible');
       numbersZone.classList.remove('hint-glow');
       yesnoZone.classList.remove('hint-glow');
+      leftrightZone.classList.remove('hint-glow');
       // Mostra solo i pulsanti utili per la domanda corrente
       numbersZone.classList.toggle('is-hidden', q.type !== 'num');
       yesnoZone.classList.toggle('is-hidden', q.type !== 'yn');
+      leftrightZone.classList.toggle('is-hidden', q.type !== 'lr');
+      if (questionIdFooter) questionIdFooter.textContent = `ID ${q.code}`;
 
       if (voicePrefs.autoRead) {
         setTimeout(() => {
@@ -2214,18 +2508,27 @@
         return;
       }
 
-      // Nessuna conferma: feedback rapido + avanzamento automatico dopo 1 secondo
+      // Nessuna conferma: feedback rapido + rinforzo vocale + avanzamento automatico
       answeredCurrent = true;
       clearNextTimer();
       feedbackBadge.classList.remove('visible');
 
-      if (value === q.answer) {
+      const isCorrect = value === q.answer;
+      gameHistory.push({
+        step: currentIndex + 1,
+        code: q.code,
+        type: q.type,
+        text: q.text,
+        given: formatAnswerSpoken(inputType, value),
+        expected: formatAnswerSpoken(q.type, q.answer),
+        correct: isCorrect
+      });
+      if (isCorrect) {
         happyCount = Math.min(10, happyCount + 1);
         updateDinos('happy');
         playHappySound();
         launchConfetti();
         btnEl.classList.add('ans-correct');
-        speakFeedback(true);
       } else {
         grumpyCount = Math.min(10, grumpyCount + 1);
         updateDinos('grumpy');
@@ -2233,12 +2536,38 @@
         btnEl.classList.remove('shake');
         void btnEl.offsetWidth;
         btnEl.classList.add('shake', 'ans-wrong');
-        speakFeedback(false);
+      }
+
+      const voiceActive = voicePrefs.enabled && voicePrefs.volume > 0 && ('speechSynthesis' in window);
+      let minDelayDone = false;
+      let speechDone = !voiceActive;
+      let advanced = false;
+
+      const tryAdvance = () => {
+        if (advanced || !minDelayDone || !speechDone) return;
+        advanced = true;
+        clearNextTimer();
+        goNext();
+      };
+
+      if (voiceActive) {
+        speakAnswerResult(inputType, value, isCorrect, () => {
+          speechDone = true;
+          tryAdvance();
+        });
       }
 
       nextQuestionTimer = setTimeout(() => {
-        nextQuestionTimer = null;
-        goNext();
+        minDelayDone = true;
+        if (speechDone) {
+          tryAdvance();
+        } else {
+          // Tetto massimo di sicurezza su browser mobile se onend non scatta
+          nextQuestionTimer = setTimeout(() => {
+            speechDone = true;
+            tryAdvance();
+          }, 2200);
+        }
       }, 1000);
     }
 
@@ -2305,6 +2634,7 @@
       clearNextTimer();
       clearAnswerStates();
       gameQuestions = pickRandom10();
+      gameHistory = [];
       currentIndex = 0;
       happyCount = 0;
       grumpyCount = 0;
@@ -2312,6 +2642,7 @@
       pendingAdvanceAfterPause = false;
       syncLandingMenu();
       winModal.classList.remove('visible');
+      reviewModal.classList.remove('visible');
       updateDinos();
       loadQuestion();
     }
@@ -2319,6 +2650,8 @@
     // Eventi
     btnYes.addEventListener('click', () => handleAnswer('yn', 'SI', btnYes));
     btnNo.addEventListener('click', () => handleAnswer('yn', 'NO', btnNo));
+    btnLeft.addEventListener('click', () => handleAnswer('lr', 'LEFT', btnLeft));
+    btnRight.addEventListener('click', () => handleAnswer('lr', 'RIGHT', btnRight));
     speakBtn.addEventListener('click', () => speakText(gameQuestions[currentIndex].text));
     topSpeakBtn.addEventListener('click', () => speakText(gameQuestions[currentIndex].text));
     questionTextEl.addEventListener('click', () => speakText(gameQuestions[currentIndex].text));
@@ -2342,10 +2675,18 @@
       if (e.target === creditsModal) closeCreditsModal();
     });
     winMenuBtn.addEventListener('click', showLanding);
+    winReviewLink.addEventListener('click', openReviewModal);
+    reviewCloseBtn.addEventListener('click', closeReviewModal);
+    reviewDoneBtn.addEventListener('click', closeReviewModal);
+    reviewCopyBtn.addEventListener('click', copyReviewSummary);
+    reviewModal.addEventListener('click', (e) => {
+      if (e.target === reviewModal) closeReviewModal();
+    });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closeOptionsModal();
         closeCreditsModal();
+        closeReviewModal();
       }
     });
 

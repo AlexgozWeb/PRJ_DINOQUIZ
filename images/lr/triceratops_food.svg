@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Triceratopo al centro tra lattuga a sinistra e cosciotto di pollo a destra">
+  <!-- Sfondo -->
+  <rect width="800" height="500" fill="#dff5ff"/>
+  <circle cx="400" cy="70" r="38" fill="#ffd93d" stroke="#2b2927" stroke-width="5"/>
+  <path d="M90 88 C70 88 64 70 76 58 C82 40 106 36 122 48 C134 34 162 40 166 58 C182 62 182 88 158 88 Z" fill="#fffdf5" stroke="#2b2927" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M620 96 C600 96 594 78 606 66 C612 48 636 44 652 56 C664 42 692 48 696 66 C712 70 712 96 688 96 Z" fill="#fffdf5" stroke="#2b2927" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M0 370 Q200 322 400 362 Q600 318 800 366 L800 500 L0 500 Z" fill="#9be09f"/>
+  <rect x="0" y="374" width="800" height="126" fill="#6bcb77" stroke="#2b2927" stroke-width="5"/>
+
+  <!-- Cerchi guida sinistra / destra -->
+  <circle cx="145" cy="255" r="108" fill="#fffdf5" fill-opacity="0.92" stroke="#4d96ff" stroke-width="7" stroke-dasharray="14 8"/>
+  <circle cx="655" cy="255" r="108" fill="#fffdf5" fill-opacity="0.92" stroke="#ff9f43" stroke-width="7" stroke-dasharray="14 8"/>
+  <!-- Freccine discrete -->
+  <path d="M294 255 L264 255 M276 243 L262 255 L276 267" fill="none" stroke="#4d96ff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M506 255 L536 255 M524 243 L538 255 L524 267" fill="none" stroke="#ff9f43" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- SINISTRA: Lattuga verde croccante -->
+  <g transform="translate(145, 255)">
+    <ellipse cx="0" cy="60" rx="54" ry="12" fill="#2b2927" opacity="0.14"/>
+    <path d="M-54 14 C-72 -18 -50 -58 -18 -56 C-12 -74 20 -72 28 -52 C58 -58 76 -22 56 12 C68 38 40 62 0 58 C-40 62 -68 38 -54 14 Z" fill="#6bcb77" stroke="#2b2927" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M-32 10 C-44 -12 -30 -38 -8 -36 C-2 -48 16 -46 22 -32 C42 -36 52 -12 36 10 C42 30 22 44 0 42 C-24 44 -42 28 -32 10 Z" fill="#95e898" stroke="#2b2927" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M0 44 L0 -16 M0 20 L-22 4 M0 12 L22 -4" fill="none" stroke="#2b2927" stroke-width="4.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- DESTRA: Cosciotto di pollo arrosto -->
+  <g transform="translate(655, 255)">
+    <ellipse cx="4" cy="60" rx="54" ry="12" fill="#2b2927" opacity="0.14"/>
+    <g transform="rotate(-20)">
+      <path d="M-30 12 L-64 12 A12 12 0 1 0 -64 26 A12 12 0 1 0 -52 30 L-24 22 Z" fill="#fffdf5" stroke="#2b2927" stroke-width="5.5" stroke-linejoin="round"/>
+      <path d="M-28 16 C-26 -28 24 -58 58 -36 C86 -18 76 32 34 46 C4 56 -28 42 -28 16 Z" fill="#c97a40" stroke="#2b2927" stroke-width="6" stroke-linejoin="round"/>
+      <ellipse cx="38" cy="-8" rx="18" ry="26" transform="rotate(24 38 -8)" fill="#e87a82" stroke="#2b2927" stroke-width="4.5"/>
+      <ellipse cx="38" cy="-8" rx="6" ry="9" transform="rotate(24 38 -8)" fill="#fffdf5" stroke="#2b2927" stroke-width="3"/>
+      <path d="M-6 2 L14 8 M-10 18 L10 22" stroke="#8a4b20" stroke-width="4.5" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- CENTRO: Triceratopo blu curioso -->
+  <g transform="translate(400, 315)">
+    <ellipse cx="0" cy="76" rx="92" ry="15" fill="#46a352" opacity="0.5"/>
+    <!-- Coda -->
+    <path d="M-54 12 Q-92 18 -106 -2 Q-82 -8 -50 -6 Z" fill="#4d96ff" stroke="#2b2927" stroke-width="5.5" stroke-linejoin="round"/>
+    <!-- Zampe posteriori -->
+    <rect x="-54" y="28" width="26" height="46" rx="10" fill="#3575d6" stroke="#2b2927" stroke-width="5"/>
+    <rect x="24" y="28" width="26" height="46" rx="10" fill="#3575d6" stroke="#2b2927" stroke-width="5"/>
+    <!-- Corpo -->
+    <ellipse cx="-2" cy="10" rx="66" ry="44" fill="#4d96ff" stroke="#2b2927" stroke-width="6"/>
+    <ellipse cx="0" cy="24" rx="40" ry="20" fill="#dcebff"/>
+    <!-- Zampe anteriori -->
+    <rect x="-40" y="32" width="28" height="46" rx="10" fill="#4d96ff" stroke="#2b2927" stroke-width="5"/>
+    <rect x="12" y="32" width="28" height="46" rx="10" fill="#4d96ff" stroke="#2b2927" stroke-width="5"/>
+    <!-- Collare viola -->
+    <circle cx="0" cy="-64" r="56" fill="#a29bfe" stroke="#2b2927" stroke-width="6"/>
+    <circle cx="-36" cy="-86" r="6.5" fill="#ffd93d"/>
+    <circle cx="0" cy="-102" r="6.5" fill="#ffd93d"/>
+    <circle cx="36" cy="-86" r="6.5" fill="#ffd93d"/>
+    <!-- Corna -->
+    <path d="M-28 -78 L-58 -124 L-12 -90 Z" fill="#ffd93d" stroke="#2b2927" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M28 -78 L58 -124 L12 -90 Z" fill="#ffd93d" stroke="#2b2927" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Testa -->
+    <circle cx="0" cy="-50" r="42" fill="#4d96ff" stroke="#2b2927" stroke-width="6"/>
+    <!-- Corno centrale -->
+    <path d="M-8 -46 L0 -74 L8 -46 Z" fill="#ffd93d" stroke="#2b2927" stroke-width="4.5" stroke-linejoin="round"/>
+    <!-- Occhi e sorriso -->
+    <circle cx="-18" cy="-58" r="8" fill="#fffdf5" stroke="#2b2927" stroke-width="3.5"/>
+    <circle cx="-18" cy="-58" r="4" fill="#2b2927"/>
+    <circle cx="18" cy="-58" r="8" fill="#fffdf5" stroke="#2b2927" stroke-width="3.5"/>
+    <circle cx="18" cy="-58" r="4" fill="#2b2927"/>
+    <path d="M-16 -32 Q0 -20 16 -32" fill="none" stroke="#2b2927" stroke-width="4.5" stroke-linecap="round"/>
+  </g>
+</svg>
