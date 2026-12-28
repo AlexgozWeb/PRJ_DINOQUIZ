@@ -1,5 +1,5 @@
 /* Service Worker di Dino Quiz! per funzionamento completo offline */
-const CACHE_NAME = 'dino-quiz-v4';
+const CACHE_NAME = 'dino-quiz-v5';
 
 const PRECACHE_URLS = [
   './',
@@ -39,17 +39,27 @@ const PRECACHE_URLS = [
   './images/items/stelle.svg',
   './images/items/uova.svg',
   './images/items/vulcani.svg',
-  // 10 scene Sinistra / Destra
-  './images/lr/brachio_food.svg',
-  './images/lr/dino_danger.svg',
-  './images/lr/egg_mom.svg',
-  './images/lr/plesiosaur_home.svg',
-  './images/lr/pterodactyl_home.svg',
-  './images/lr/sleep_time.svg',
-  './images/lr/stego_grow.svg',
-  './images/lr/trex_food.svg',
-  './images/lr/trex_grow.svg',
-  './images/lr/triceratops_food.svg'
+  // 20 scene animate Sinistra / Destra (WebP 16:9)
+  './images/lr/brachio_food.webp',
+  './images/lr/dino_clean.webp',
+  './images/lr/dino_cold.webp',
+  './images/lr/dino_danger.webp',
+  './images/lr/dino_fast.webp',
+  './images/lr/dino_hot.webp',
+  './images/lr/dino_light.webp',
+  './images/lr/dino_rain.webp',
+  './images/lr/dino_size.webp',
+  './images/lr/dino_strong.webp',
+  './images/lr/dino_tall.webp',
+  './images/lr/dino_world.webp',
+  './images/lr/egg_mom.webp',
+  './images/lr/plesiosaur_home.webp',
+  './images/lr/pterodactyl_home.webp',
+  './images/lr/sleep_time.webp',
+  './images/lr/stego_grow.webp',
+  './images/lr/trex_food.webp',
+  './images/lr/trex_grow.webp',
+  './images/lr/triceratops_food.webp'
 ];
 
 self.addEventListener('install', (event) => {

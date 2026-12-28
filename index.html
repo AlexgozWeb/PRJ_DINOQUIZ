@@ -606,6 +606,9 @@
       align-items: center;
       justify-content: center;
     }
+    .scene-box.is-lr {
+      aspect-ratio: 16 / 9;
+    }
     .scene-box img.scene-img {
       width: 100%;
       height: 100%;
@@ -730,6 +733,15 @@
     .yn-btn.no { background: var(--coral); }
     .lr-btn.left { background: var(--sky); }
     .lr-btn.right { background: var(--orange); }
+    .lr-btn {
+      padding: 14px 20px;
+      min-height: 70px;
+    }
+    .lr-arrow {
+      width: clamp(54px, 12vw, 76px);
+      height: auto;
+      display: block;
+    }
 
     .question-id-footer {
       margin-top: 2px;
@@ -1032,7 +1044,7 @@
         <button id="menu-options-btn" class="cartoon-btn menu-btn options" type="button">⚙️ Opzioni</button>
         <button id="menu-credits-btn" class="cartoon-btn menu-btn credits" type="button">⭐ Crediti</button>
       </nav>
-      <div class="app-version" data-app-version>Versione v1.0.1</div>
+      <div class="app-version" data-app-version>Versione v1.0.2</div>
     </div>
   </section>
 
@@ -1131,28 +1143,22 @@
 
     <!-- 2 GRANDI PULSANTI SINISTRA E DESTRA -->
     <section id="leftright-zone" class="yesno-zone is-hidden" aria-label="Pulsanti Sinistra e Destra">
-      <button id="btn-left" class="cartoon-btn yn-btn lr-btn left" type="button">
-        <span class="yn-icon" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="19" y1="12" x2="5" y2="12"/>
-            <polyline points="12 19 5 12 12 5"/>
-          </svg>
-        </span>
-        <span>SINISTRA</span>
+      <button id="btn-left" class="cartoon-btn yn-btn lr-btn left" type="button" aria-label="Sinistra" title="Sinistra">
+        <svg class="lr-arrow" viewBox="0 0 64 36" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="56" y1="18" x2="10" y2="18"/>
+          <polyline points="24 6 10 18 24 30"/>
+        </svg>
       </button>
 
-      <button id="btn-right" class="cartoon-btn yn-btn lr-btn right" type="button">
-        <span>DESTRA</span>
-        <span class="yn-icon" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="5" y1="12" x2="19" y2="12"/>
-            <polyline points="12 5 19 12 12 19"/>
-          </svg>
-        </span>
+      <button id="btn-right" class="cartoon-btn yn-btn lr-btn right" type="button" aria-label="Destra" title="Destra">
+        <svg class="lr-arrow" viewBox="0 0 64 36" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="8" y1="18" x2="54" y2="18"/>
+          <polyline points="40 6 54 18 40 30"/>
+        </svg>
       </button>
     </section>
 
-    <div id="question-id-footer" class="question-id-footer" aria-label="ID domanda">ID #001</div>
+    <div id="question-id-footer" class="question-id-footer" aria-label="ID domanda">ID N001</div>
   </div>
 
   <!-- MODALE DI FINE PARTITA -->
@@ -1283,7 +1289,7 @@
       <img src="./icon.svg" alt="Logo Dino Quiz!" class="credits-logo" draggable="false" />
       <h2 style="margin:0; font-size:1.85rem;">Dino Quiz! 🦖</h2>
       <div class="credits-author">Creato da AlexgozWeb</div>
-      <div class="app-version" data-app-version>Versione v1.0.1</div>
+      <div class="app-version" data-app-version>Versione v1.0.2</div>
       <button id="credits-back-btn" class="cartoon-btn options-done-btn" type="button">Torna indietro</button>
     </div>
   </div>
@@ -1291,7 +1297,7 @@
   <script src="./images-config.js"></script>
   <script src="./questions.js"></script>
   <script>
-    const APP_VERSION = 'v1.0.1';
+    const APP_VERSION = 'v1.0.2';
 
     // =========================================================================
     // 1. AUDIO SINTETIZZATO (Web Audio API) E VOCE ITALIANA (Web Speech API)
@@ -1980,7 +1986,7 @@
       const cfg = window.DINO_IMAGES || {};
       const overrides = cfg.questionOverrides || {};
       const lrScenes = cfg.lrScenes || {};
-      const src = overrides[q.text] || lrScenes[q.scene] || `./images/lr/${q.scene}.svg`;
+      const src = overrides[q.text] || lrScenes[q.scene] || `./images/lr/${q.scene}.webp`;
       return `<img class="scene-img" src="${src}" alt="" draggable="false" />`;
     }
 
@@ -2035,12 +2041,25 @@
       text
     }));
 
-    // Archivio completo con ID sequenziale stabile (#001..#NNN)
-    const QUESTION_BANK = [...NUMERIC_QUESTIONS, ...YESNO_QUESTIONS, ...LEFTRIGHT_QUESTIONS].map((q, idx) => ({
-      ...q,
-      seqId: idx + 1,
-      code: '#' + String(idx + 1).padStart(3, '0')
-    }));
+    // Archivio completo con ID sequenziale per categoria:
+    // N001..N999 (numeriche), S001..S999 (scena SÌ/NO), D001..D999 (direzione Sinistra/Destra)
+    const QUESTION_BANK = [
+      ...NUMERIC_QUESTIONS.map((q, idx) => ({
+        ...q,
+        seqId: idx + 1,
+        code: 'N' + String(idx + 1).padStart(3, '0')
+      })),
+      ...YESNO_QUESTIONS.map((q, idx) => ({
+        ...q,
+        seqId: idx + 1,
+        code: 'S' + String(idx + 1).padStart(3, '0')
+      })),
+      ...LEFTRIGHT_QUESTIONS.map((q, idx) => ({
+        ...q,
+        seqId: idx + 1,
+        code: 'D' + String(idx + 1).padStart(3, '0')
+      }))
+    ];
 
     // =========================================================================
     // 6. STATO DEL GIOCO E LOGICA
@@ -2540,6 +2559,7 @@
 
       sceneEl.classList.remove('pop-in');
       void sceneEl.offsetWidth;
+      sceneEl.classList.toggle('is-lr', q.type === 'lr');
       if (q.type === 'num') {
         sceneEl.innerHTML = renderCountScene(q.itemKey, q.answer);
       } else if (q.type === 'lr') {

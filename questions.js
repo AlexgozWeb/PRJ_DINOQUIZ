@@ -224,8 +224,8 @@ window.DINO_QUESTIONS = {
     ['Il T-Rex portava lo zaino per andare a scuola?', 'NO', 'trex']
   ],
 
-  // 20 domande Sinistra / Destra: [domanda, 'LEFT' | 'RIGHT', chiave_lrScene]
-  // Dinosauro al centro dell'immagine, due scelte ai lati (sinistra e destra)
+  // 40 domande Sinistra / Destra: [domanda, 'LEFT' | 'RIGHT', chiave_lrScene]
+  // Dinosauro/soggetto al centro dell'immagine, due scelte ai lati (sinistra e destra)
   leftRight: [
     ['Qual è il cibo preferito del dinosauro al centro?', 'LEFT', 'triceratops_food'],
     ['Quale cibo NON mangia il Triceratopo erbivoro al centro?', 'RIGHT', 'triceratops_food'],
@@ -246,6 +246,27 @@ window.DINO_QUESTIONS = {
     ['Verso quale posto sicuro deve andare il cucciolo al centro?', 'LEFT', 'dino_danger'],
     ['Da quale pericolo deve scappare il cucciolo al centro?', 'RIGHT', 'dino_danger'],
     ['Come diventerà da grande questo cucciolo con le placche?', 'LEFT', 'stego_grow'],
-    ['Quale dei due NON è della famiglia dello Stegosauro?', 'RIGHT', 'stego_grow']
+    ['Quale dei due NON è della famiglia dello Stegosauro?', 'RIGHT', 'stego_grow'],
+    // Nuove 10 scene (caldo/freddo, forte/debole, grande/piccolo, ambiente ideale, ecc.)
+    ['Il dinosauro ha tanto freddo! Dove deve andare per scaldarsi?', 'RIGHT', 'dino_cold'],
+    ['Dove invece fa troppo freddo e c’è la neve?', 'LEFT', 'dino_cold'],
+    ['Il dinosauro ha molto caldo! Dove può andare per rinfrescarsi?', 'LEFT', 'dino_hot'],
+    ['Quale posto è troppo caldo e asciutto?', 'RIGHT', 'dino_hot'],
+    ['Chi è abbastanza forte per spostare il masso pesante al centro?', 'RIGHT', 'dino_strong'],
+    ['Chi invece è troppo piccolino e ha le pinne per spostare il masso?', 'LEFT', 'dino_strong'],
+    ['Dove riesce a entrare il dinosauro gigante al centro?', 'LEFT', 'dino_size'],
+    ['Quale tana è troppo piccola per questo dinosauro gigante?', 'RIGHT', 'dino_size'],
+    ['Piove forte! Dove deve andare il dinosauro per ripararsi?', 'RIGHT', 'dino_rain'],
+    ['Dove invece si bagnerebbe ancora di più sotto la pioggia?', 'LEFT', 'dino_rain'],
+    ['Chi è più veloce e arriva per primo al traguardo?', 'LEFT', 'dino_fast'],
+    ['Chi invece è grande, pesante e cammina pianissimo?', 'RIGHT', 'dino_fast'],
+    ['Chi riesce a prendere la mela in cima all’albero al centro?', 'RIGHT', 'dino_tall'],
+    ['Chi invece è troppo basso per arrivare fino alla mela?', 'LEFT', 'dino_tall'],
+    ['Il cucciolo è sporco di fango! Dove deve andare per lavarsi?', 'LEFT', 'dino_clean'],
+    ['Dove invece si sporcherebbe ancora di più di fango?', 'RIGHT', 'dino_clean'],
+    ['Quale oggetto è leggero e vola facilmente nell’aria?', 'RIGHT', 'dino_light'],
+    ['Quale oggetto invece è troppo pesante per volare?', 'LEFT', 'dino_light'],
+    ['Qual è il posto giusto dove viveva il dinosauro al centro?', 'LEFT', 'dino_world'],
+    ['Dove NON vivevano i dinosauri perché non esisteva ancora?', 'RIGHT', 'dino_world']
   ]
 };

@@ -27,19 +27,29 @@ window.DINO_IMAGES = {
     water: './images/scenes/water.webp'
   },
 
-  // 10 scene per le domande Sinistra / Destra (dinosauro al centro + 2 scelte ai lati)
-  // Puoi sostituire ogni .svg con un tuo .webp/.png aggiornando qui il percorso.
+  // 20 scene animate WebP per le domande Sinistra / Destra (dinosauro al centro + 2 scelte ai lati)
+  // Puoi sostituire ogni .webp con un tuo .webp/.gif/.png aggiornando qui il percorso.
   lrScenes: {
-    triceratops_food: './images/lr/triceratops_food.svg',
-    trex_grow: './images/lr/trex_grow.svg',
-    trex_food: './images/lr/trex_food.svg',
-    pterodactyl_home: './images/lr/pterodactyl_home.svg',
-    plesiosaur_home: './images/lr/plesiosaur_home.svg',
-    brachio_food: './images/lr/brachio_food.svg',
-    egg_mom: './images/lr/egg_mom.svg',
-    sleep_time: './images/lr/sleep_time.svg',
-    dino_danger: './images/lr/dino_danger.svg',
-    stego_grow: './images/lr/stego_grow.svg'
+    triceratops_food: './images/lr/triceratops_food.webp',
+    trex_grow: './images/lr/trex_grow.webp',
+    trex_food: './images/lr/trex_food.webp',
+    pterodactyl_home: './images/lr/pterodactyl_home.webp',
+    plesiosaur_home: './images/lr/plesiosaur_home.webp',
+    brachio_food: './images/lr/brachio_food.webp',
+    egg_mom: './images/lr/egg_mom.webp',
+    sleep_time: './images/lr/sleep_time.webp',
+    dino_danger: './images/lr/dino_danger.webp',
+    stego_grow: './images/lr/stego_grow.webp',
+    dino_cold: './images/lr/dino_cold.webp',
+    dino_hot: './images/lr/dino_hot.webp',
+    dino_strong: './images/lr/dino_strong.webp',
+    dino_size: './images/lr/dino_size.webp',
+    dino_rain: './images/lr/dino_rain.webp',
+    dino_fast: './images/lr/dino_fast.webp',
+    dino_tall: './images/lr/dino_tall.webp',
+    dino_clean: './images/lr/dino_clean.webp',
+    dino_light: './images/lr/dino_light.webp',
+    dino_world: './images/lr/dino_world.webp'
   },
 
   // 13 icone degli oggetti usate nelle domande di conteggio (1-10)
