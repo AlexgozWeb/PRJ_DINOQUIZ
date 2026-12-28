@@ -3,11 +3,11 @@
  *
  * Tutto ciò che riguarda domande e risposte è gestito qui, fuori da index.html.
  *
- * COME AGGIUNGERE UN NUOVO OGGETTO DA CONTARE (1-10):
+ * COME AGGIUNGERE UN NUOVO OGGETTO DA CONTARE (1-5):
  * 1) Metti l'icona in images/items/ e registrala in images-config.js (items + itemBackgrounds).
  * 2) Aggiungi una riga in `countSubjects` qui sotto:
  *    { key: 'banane', question: 'Quante banane mangia il dinosauro?' }
- *    (genera automaticamente 10 domande con risposta da 1 a 10).
+ *    (genera automaticamente 5 domande con risposta da 1 a 5).
  *
  * COME AGGIUNGERE UNA DOMANDA SÌ / NO:
  * 1) Assicurati che la scena esista in images-config.js (`scenes`).
@@ -15,7 +15,7 @@
  *    ['Testo della domanda?', 'SI', 'nome_scena']   // oppure 'NO'
  */
 window.DINO_QUESTIONS = {
-  // 13 soggetti × 10 numeri (1-10) = 130 domande numeriche uniche
+  // 13 soggetti × 5 numeri (1-5) = 65 domande numeriche uniche
   countSubjects: [
     { key: 'uova',      question: 'Quante uova ha deposto il dinosauro?' },
     { key: 'foglie',    question: 'Quante foglie mangia il Diplodoco?' },
@@ -33,7 +33,7 @@ window.DINO_QUESTIONS = {
   ],
 
   // 170 domande SÌ / NO uniche: [domanda, 'SI' | 'NO', chiave_scena]
-  // Totale archivio: 130 numeriche + 170 SÌ/NO + 20 Sinistra/Destra = 320 domande uniche
+  // Totale archivio: 65 numeriche (1-5) + 170 SÌ/NO + 40 Sinistra/Destra = 275 domande uniche
   yesNo: [
     // 1-20
     ['Il T-Rex sa volare nel cielo?', 'NO', 'trex'],

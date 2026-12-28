@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140" role="img" aria-label="Mano che indica 5">
+  <!-- Polso -->
+  <rect x="44" y="108" width="44" height="24" rx="10" fill="#f3b68f" stroke="#2b2927" stroke-width="5"/>
+  <!-- Pollice alzato e aperto a sinistra -->
+  <g transform="rotate(-48 34 90)">
+    <rect x="24" y="48" width="19" height="48" rx="9.5" fill="#ffd3b6" stroke="#2b2927" stroke-width="5"/>
+    <rect x="28" y="53" width="11" height="9" rx="4.5" fill="#fff0e6" opacity="0.85"/>
+  </g>
+  <!-- Indice alzato -->
+  <g transform="rotate(-11 39 72)">
+    <rect x="30" y="20" width="17" height="62" rx="8.5" fill="#ffd3b6" stroke="#2b2927" stroke-width="5"/>
+    <rect x="34" y="25" width="9" height="9" rx="4.5" fill="#fff0e6" opacity="0.85"/>
+  </g>
+  <!-- Medio alzato -->
+  <g transform="rotate(-2 57 70)">
+    <rect x="48" y="10" width="17.5" height="68" rx="8.7" fill="#ffd3b6" stroke="#2b2927" stroke-width="5"/>
+    <rect x="52" y="15" width="9.5" height="9" rx="4.5" fill="#fff0e6" opacity="0.85"/>
+  </g>
+  <!-- Anulare alzato -->
+  <g transform="rotate(7 75 72)">
+    <rect x="66" y="17" width="17" height="64" rx="8.5" fill="#ffd3b6" stroke="#2b2927" stroke-width="5"/>
+    <rect x="70" y="22" width="9" height="9" rx="4.5" fill="#fff0e6" opacity="0.85"/>
+  </g>
+  <!-- Mignolo alzato -->
+  <g transform="rotate(16 92 78)">
+    <rect x="84" y="33" width="15.5" height="52" rx="7.7" fill="#ffd3b6" stroke="#2b2927" stroke-width="5"/>
+    <rect x="87.5" y="38" width="8.5" height="8" rx="4" fill="#fff0e6" opacity="0.85"/>
+  </g>
+  <!-- Palmo aperto -->
+  <path d="M32 72 Q32 60 47 60 L85 60 Q101 60 101 76 L101 98 Q101 118 79 118 L55 118 Q32 118 32 98 Z" fill="#ffd3b6" stroke="#2b2927" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Piega morbida del palmo -->
+  <path d="M46 96 Q62 84 82 94" fill="none" stroke="#d9966f" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M52 108 Q66 112 80 106" fill="none" stroke="#d9966f" stroke-width="3" stroke-linecap="round"/>
+</svg>

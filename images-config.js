@@ -52,7 +52,7 @@ window.DINO_IMAGES = {
     dino_world: './images/lr/dino_world.webp'
   },
 
-  // 13 icone degli oggetti usate nelle domande di conteggio (1-10)
+  // 13 icone degli oggetti usate nelle domande di conteggio (1-5)
   items: {
     uova: './images/items/uova.svg',
     foglie: './images/items/foglie.svg',
@@ -69,7 +69,7 @@ window.DINO_IMAGES = {
     mele: './images/items/mele.svg'
   },
 
-  // Colori di sfondo pastello dietro le icone nelle domande di conteggio (1-10)
+  // Colori di sfondo pastello dietro le icone nelle domande di conteggio (1-5)
   itemBackgrounds: {
     uova: '#fff8e1',
     foglie: '#e9f9e6',
@@ -84,6 +84,15 @@ window.DINO_IMAGES = {
     cuori: '#fff0f3',
     cosciotti: '#fff3e0',
     mele: '#f5fbe7'
+  },
+
+  // 5 mani cartoon per i pulsanti numerici da 1 a 5
+  hands: {
+    1: './images/hands/1.svg',
+    2: './images/hands/2.svg',
+    3: './images/hands/3.svg',
+    4: './images/hands/4.svg',
+    5: './images/hands/5.svg'
   },
 
   // Musica di sottofondo (sostituisci il file in audio/ o cambia il percorso qui)

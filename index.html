@@ -682,28 +682,44 @@
       outline-offset: 2px;
     }
 
-    /* Pulsanti numerici 1-10 */
+    /* Pulsanti numerici 1-5 con mani */
     .numbers-zone {
       width: 100%;
-      max-width: 820px;
-      padding: 10px 8px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
+      max-width: 680px;
+      padding: 8px 6px;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: clamp(8px, 1.8vw, 14px);
+      align-items: stretch;
       border-radius: 24px;
     }
     .num-btn {
-      width: clamp(50px, 8.2vw, 66px);
-      height: clamp(50px, 8.2vw, 66px);
-      border-radius: 999px;
-      font-size: clamp(1.3rem, 2.5vw, 1.8rem);
-      font-weight: 800;
+      width: 100%;
+      border-radius: 22px;
+      padding: clamp(7px, 1.4vw, 11px) 4px clamp(6px, 1.2vw, 9px);
       color: var(--ink);
-      display: inline-flex;
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: space-between;
+      gap: 5px;
+    }
+    .hand-icon {
+      width: clamp(44px, 9.5vw, 74px);
+      height: auto;
+      display: block;
+      pointer-events: none;
+      filter: drop-shadow(0 2px 0 rgba(43, 41, 39, 0.16));
+    }
+    .num-digit {
+      font-size: clamp(1.15rem, 2.5vw, 1.6rem);
+      font-weight: 800;
+      line-height: 1;
+      min-width: 30px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(255, 253, 245, 0.9);
+      border: 2.5px solid var(--ink);
     }
 
     /* Pulsanti SÌ e NO */
@@ -994,7 +1010,7 @@
       .brand-pill { padding: 6px 14px; }
       .score-pill { padding: 5px 11px; font-size: 1.05rem; }
       .question-card { padding: 12px 12px 14px; }
-      .numbers-zone { gap: 7px; }
+      .numbers-zone { gap: 6px; }
       .yn-btn { padding: 13px 12px; gap: 8px; }
       .win-dinos { grid-template-columns: 1fr 1fr; gap: 8px; }
     }
@@ -1044,7 +1060,7 @@
         <button id="menu-options-btn" class="cartoon-btn menu-btn options" type="button">⚙️ Opzioni</button>
         <button id="menu-credits-btn" class="cartoon-btn menu-btn credits" type="button">⭐ Crediti</button>
       </nav>
-      <div class="app-version" data-app-version>Versione v1.0.4</div>
+      <div class="app-version" data-app-version>Versione v1.0.5</div>
     </div>
   </section>
 
@@ -1116,8 +1132,8 @@
       </aside>
     </section>
 
-    <!-- 10 PULSANTINI ROTONDI DA 1 A 10 -->
-    <section id="numbers-zone" class="numbers-zone" aria-label="Pulsanti numerici da 1 a 10"></section>
+    <!-- 5 PULSANTI CON MANI DA 1 A 5 -->
+    <section id="numbers-zone" class="numbers-zone" aria-label="Pulsanti numerici da 1 a 5 con mani"></section>
 
     <!-- 2 GRANDI PULSANTI SÌ E NO -->
     <section id="yesno-zone" class="yesno-zone" aria-label="Pulsanti SÌ e NO">
@@ -1289,7 +1305,7 @@
       <img src="./icon.svg" alt="Logo Dino Quiz!" class="credits-logo" draggable="false" />
       <h2 style="margin:0; font-size:1.85rem;">Dino Quiz! 🦖</h2>
       <div class="credits-author">Creato da AlexgozWeb</div>
-      <div class="app-version" data-app-version>Versione v1.0.4</div>
+      <div class="app-version" data-app-version>Versione v1.0.5</div>
       <button id="credits-back-btn" class="cartoon-btn options-done-btn" type="button">Torna indietro</button>
     </div>
   </div>
@@ -1297,7 +1313,7 @@
   <script src="./images-config.js"></script>
   <script src="./questions.js"></script>
   <script>
-    const APP_VERSION = 'v1.0.4';
+    const APP_VERSION = 'v1.0.5';
 
     // =========================================================================
     // 1. AUDIO SINTETIZZATO (Web Audio API) E VOCE ITALIANA (Web Speech API)
@@ -1442,7 +1458,8 @@
     let voicePrefs = loadVoicePrefs();
     let cachedVoices = [];
     let speakDelayTimer = null;
-    const SPOKEN_NUMBERS = ['Uno', 'Due', 'Tre', 'Quattro', 'Cinque', 'Sei', 'Sette', 'Otto', 'Nove', 'Dieci'];
+    const MAX_COUNT_NUM = 5;
+    const SPOKEN_NUMBERS = ['Uno', 'Due', 'Tre', 'Quattro', 'Cinque'];
     const CORRECT_PHRASES = ['Esatto!', 'Bene!', 'Indovinato!', 'Splendido!'];
     const WRONG_PHRASES = ['Sbagliato!', 'Non ci siamo!', 'Peccato, hai sbagliato!', 'Non credo proprio!'];
     let lastCorrectPhraseIdx = -1;
@@ -2392,11 +2409,11 @@
     const YESNO_DATA = Array.isArray(QUESTIONS_CFG.yesNo) ? QUESTIONS_CFG.yesNo : [];
     const LEFTRIGHT_DATA = Array.isArray(QUESTIONS_CFG.leftRight) ? QUESTIONS_CFG.leftRight : [];
 
-    // Genera 10 domande numeriche (1..10) per ogni soggetto in COUNT_SUBJECTS
+    // Genera 5 domande numeriche (1..5) per ogni soggetto in COUNT_SUBJECTS
     const NUMERIC_QUESTIONS = [];
     for (let s = 0; s < COUNT_SUBJECTS.length; s++) {
       const subj = COUNT_SUBJECTS[s];
-      for (let n = 1; n <= 10; n++) {
+      for (let n = 1; n <= MAX_COUNT_NUM; n++) {
         const qText = typeof subj.ask === 'function' ? subj.ask(n) : subj.question;
         NUMERIC_QUESTIONS.push({
           id: `num:${subj.key}:${n}`,
@@ -2527,20 +2544,19 @@
     const reviewCopyBtn = document.getElementById('review-copy-btn');
     const reviewList = document.getElementById('review-list');
 
-    const NUM_COLORS = [
-      '#ffd93d', '#ff9f43', '#ff6b6b', '#ff8fab', '#a29bfe',
-      '#4d96ff', '#4ecdc4', '#6bcb77', '#badc58', '#feca57'
-    ];
+    const NUM_COLORS = ['#ffd93d', '#ff9f43', '#ff8fab', '#4ecdc4', '#6bcb77'];
 
     function buildNumberButtons() {
       numbersZone.innerHTML = '';
-      for (let i = 1; i <= 10; i++) {
+      const handsCfg = (window.DINO_IMAGES && window.DINO_IMAGES.hands) || {};
+      for (let i = 1; i <= MAX_COUNT_NUM; i++) {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'cartoon-btn num-btn';
         btn.style.backgroundColor = NUM_COLORS[i - 1];
-        btn.textContent = i;
         btn.setAttribute('aria-label', `Numero ${i}`);
+        const handSrc = handsCfg[i] || `./images/hands/${i}.svg`;
+        btn.innerHTML = `<img class="hand-icon" src="${handSrc}" alt="" draggable="false" /><span class="num-digit">${i}</span>`;
         btn.addEventListener('click', () => handleAnswer('num', i, btn));
         numbersZone.appendChild(btn);
       }
@@ -2828,7 +2844,7 @@
     }
 
     function getQuestionTypeLabel(type) {
-      if (type === 'num') return '1–10';
+      if (type === 'num') return '1–5';
       if (type === 'lr') return 'Sinistra/Destra';
       return 'SÌ/NO';
     }
@@ -2996,7 +3012,7 @@
           numbersZone.classList.remove('hint-glow');
           void numbersZone.offsetWidth;
           numbersZone.classList.add('hint-glow');
-          showFeedback('Scegli un numero da 1 a 10! 🔢', '#fff3b0');
+          showFeedback('Scegli un numero da 1 a 5! ✋', '#fff3b0');
         }
         return;
       }

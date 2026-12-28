@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140" role="img" aria-label="Mano che indica 1">
+  <!-- Polso -->
+  <rect x="42" y="108" width="44" height="24" rx="10" fill="#f3b68f" stroke="#2b2927" stroke-width="5"/>
+  <!-- Indice alzato -->
+  <rect x="31" y="16" width="19" height="68" rx="9.5" fill="#ffd3b6" stroke="#2b2927" stroke-width="5"/>
+  <rect x="35" y="21" width="11" height="10" rx="5" fill="#fff0e6" opacity="0.85"/>
+  <!-- Palmo a pugno chiuso -->
+  <path d="M29 72 Q29 60 44 60 L82 60 Q98 60 98 76 L98 98 Q98 118 76 118 L52 118 Q29 118 29 98 Z" fill="#ffd3b6" stroke="#2b2927" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Dita piegate (medio, anulare, mignolo) -->
+  <rect x="49" y="56" width="17" height="30" rx="8.5" fill="#f6c19e" stroke="#2b2927" stroke-width="4.5"/>
+  <rect x="65" y="58" width="17" height="29" rx="8.5" fill="#f6c19e" stroke="#2b2927" stroke-width="4.5"/>
+  <rect x="81" y="63" width="16" height="25" rx="8" fill="#f6c19e" stroke="#2b2927" stroke-width="4.5"/>
+  <!-- Pollice ripiegato sul davanti -->
+  <path d="M26 88 Q26 75 40 76 L69 78 Q80 79 79 90 Q78 100 66 99 L44 97 Q26 96 26 88 Z" fill="#ffd3b6" stroke="#2b2927" stroke-width="4.8" stroke-linejoin="round"/>
+  <!-- Linea dolce del palmo -->
+  <path d="M46 108 Q64 114 82 106" fill="none" stroke="#d9966f" stroke-width="3.2" stroke-linecap="round"/>
+</svg>

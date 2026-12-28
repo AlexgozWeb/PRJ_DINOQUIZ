@@ -1,5 +1,5 @@
 /* Service Worker di Dino Quiz! per funzionamento completo offline */
-const CACHE_NAME = 'dino-quiz-v7';
+const CACHE_NAME = 'dino-quiz-v8';
 
 const PRECACHE_URLS = [
   './',
@@ -39,6 +39,12 @@ const PRECACHE_URLS = [
   './images/items/stelle.svg',
   './images/items/uova.svg',
   './images/items/vulcani.svg',
+  // 5 mani cartoon per pulsanti 1-5
+  './images/hands/1.svg',
+  './images/hands/2.svg',
+  './images/hands/3.svg',
+  './images/hands/4.svg',
+  './images/hands/5.svg',
   // 20 scene animate Sinistra / Destra (WebP 16:9)
   './images/lr/brachio_food.webp',
   './images/lr/dino_clean.webp',

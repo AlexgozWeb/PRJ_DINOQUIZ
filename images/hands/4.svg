@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140" role="img" aria-label="Mano che indica 4">
+  <!-- Polso -->
+  <rect x="42" y="108" width="44" height="24" rx="10" fill="#f3b68f" stroke="#2b2927" stroke-width="5"/>
+  <!-- Indice alzato -->
+  <g transform="rotate(-10 35 72)">
+    <rect x="26" y="20" width="17" height="62" rx="8.5" fill="#ffd3b6" stroke="#2b2927" stroke-width="5"/>
+    <rect x="30" y="25" width="9" height="9" rx="4.5" fill="#fff0e6" opacity="0.85"/>
+  </g>
+  <!-- Medio alzato -->
+  <g transform="rotate(-2 53 70)">
+    <rect x="44" y="10" width="17.5" height="68" rx="8.7" fill="#ffd3b6" stroke="#2b2927" stroke-width="5"/>
+    <rect x="48" y="15" width="9.5" height="9" rx="4.5" fill="#fff0e6" opacity="0.85"/>
+  </g>
+  <!-- Anulare alzato -->
+  <g transform="rotate(6 71 72)">
+    <rect x="62" y="17" width="17" height="64" rx="8.5" fill="#ffd3b6" stroke="#2b2927" stroke-width="5"/>
+    <rect x="66" y="22" width="9" height="9" rx="4.5" fill="#fff0e6" opacity="0.85"/>
+  </g>
+  <!-- Mignolo alzato -->
+  <g transform="rotate(14 88 78)">
+    <rect x="80" y="33" width="15.5" height="52" rx="7.7" fill="#ffd3b6" stroke="#2b2927" stroke-width="5"/>
+    <rect x="83.5" y="38" width="8.5" height="8" rx="4" fill="#fff0e6" opacity="0.85"/>
+  </g>
+  <!-- Palmo -->
+  <path d="M29 72 Q29 60 44 60 L82 60 Q98 60 98 76 L98 98 Q98 118 76 118 L52 118 Q29 118 29 98 Z" fill="#ffd3b6" stroke="#2b2927" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Linee nocche dolci -->
+  <path d="M45 64 L45 78 M63 63 L63 78 M81 65 L81 79" stroke="#d9966f" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Pollice ripiegato sul palmo -->
+  <path d="M28 92 Q28 80 42 80 L68 83 Q78 85 77 95 Q76 105 64 103 L42 100 Q28 99 28 92 Z" fill="#ffd3b6" stroke="#2b2927" stroke-width="4.8" stroke-linejoin="round"/>
+</svg>
