@@ -349,6 +349,13 @@
       font-weight: 800;
       box-shadow: 0 4px 0 var(--ink);
     }
+    .app-version {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #6b6b6b;
+      letter-spacing: 0.3px;
+      font-variant-numeric: tabular-nums;
+    }
     .win-actions {
       display: flex;
       flex-wrap: wrap;
@@ -1025,6 +1032,7 @@
         <button id="menu-options-btn" class="cartoon-btn menu-btn options" type="button">⚙️ Opzioni</button>
         <button id="menu-credits-btn" class="cartoon-btn menu-btn credits" type="button">⭐ Crediti</button>
       </nav>
+      <div class="app-version" data-app-version>Versione v1.0.1</div>
     </div>
   </section>
 
@@ -1255,8 +1263,8 @@
         <label class="voice-field" for="music-volume-slider">
           <span>Volume musica</span>
           <div class="volume-row">
-            <input id="music-volume-slider" type="range" min="0" max="100" step="1" value="18" />
-            <span id="music-volume-value" class="volume-val">18%</span>
+            <input id="music-volume-slider" type="range" min="0" max="100" step="1" value="10" />
+            <span id="music-volume-value" class="volume-val">10%</span>
           </div>
         </label>
       </div>
@@ -1275,6 +1283,7 @@
       <img src="./icon.svg" alt="Logo Dino Quiz!" class="credits-logo" draggable="false" />
       <h2 style="margin:0; font-size:1.85rem;">Dino Quiz! 🦖</h2>
       <div class="credits-author">Creato da AlexgozWeb</div>
+      <div class="app-version" data-app-version>Versione v1.0.1</div>
       <button id="credits-back-btn" class="cartoon-btn options-done-btn" type="button">Torna indietro</button>
     </div>
   </div>
@@ -1282,6 +1291,8 @@
   <script src="./images-config.js"></script>
   <script src="./questions.js"></script>
   <script>
+    const APP_VERSION = 'v1.0.1';
+
     // =========================================================================
     // 1. AUDIO SINTETIZZATO (Web Audio API) E VOCE ITALIANA (Web Speech API)
     // =========================================================================
@@ -1500,7 +1511,9 @@
 
     // Preferenze musica di sottofondo salvate sul dispositivo
     const MUSIC_PREFS_KEY = 'dinoquiz_music_prefs';
-    const DEFAULT_MUSIC_PREFS = { enabled: true, volume: 0.18 };
+    const DEFAULT_MUSIC_PREFS = { enabled: true, volume: 0.10 };
+    const MUSIC_GAIN_SCALE = 0.6;
+    const MUSIC_SPEAKING_DUCK = 0.35;
     let musicPrefs = loadMusicPrefs();
     let isVoiceSpeaking = false;
     let musicStarted = false;
@@ -1549,8 +1562,9 @@
       const effectiveOn = musicPrefs.enabled && musicPrefs.volume > 0;
       const pct = Math.round(musicPrefs.volume * 100);
       if (bgMusicEl) {
+        const baseVol = musicPrefs.volume * MUSIC_GAIN_SCALE;
         const targetVol = effectiveOn
-          ? (isVoiceSpeaking ? musicPrefs.volume * 0.45 : musicPrefs.volume)
+          ? (isVoiceSpeaking ? baseVol * MUSIC_SPEAKING_DUCK : baseVol)
           : 0;
         bgMusicEl.volume = Math.max(0, Math.min(1, targetVol));
         bgMusicEl.muted = !effectiveOn;
@@ -2130,8 +2144,19 @@
       }
     }
 
-    // Pesca 10 domande senza ripeterle finché non escono tutte quelle in archivio
+    // Pesca 10 domande con composizione fissa: 3 conteggio + 4 SÌ/NO + 3 Sinistra/Destra,
+    // mischiate in ordine casuale senza ripeterle finché non escono tutte nella rispettiva categoria.
     const SEEN_QUESTIONS_KEY = 'dinoquiz_seen_questions';
+    const GAME_CATEGORY_QUOTAS = [
+      { type: 'num', count: 3 },
+      { type: 'yn', count: 4 },
+      { type: 'lr', count: 3 }
+    ];
+    const POOLS_BY_TYPE = {
+      num: QUESTION_BANK.filter(q => q.type === 'num'),
+      yn: QUESTION_BANK.filter(q => q.type === 'yn'),
+      lr: QUESTION_BANK.filter(q => q.type === 'lr')
+    };
 
     function loadSeenQuestionIds() {
       try {
@@ -2159,32 +2184,97 @@
       return arr;
     }
 
+    function getVisualKey(q) {
+      return q.type === 'num' ? q.itemKey : q.scene;
+    }
+
+    function selectDiverse(candidates, count, usedVisualKeys = new Set()) {
+      const shuffled = shuffleCopy(candidates);
+      const seenVisuals = new Set(usedVisualKeys);
+      const chosen = [];
+      const leftover = [];
+
+      for (const q of shuffled) {
+        if (chosen.length >= count) break;
+        const key = getVisualKey(q);
+        if (key && !seenVisuals.has(key)) {
+          seenVisuals.add(key);
+          chosen.push(q);
+        } else {
+          leftover.push(q);
+        }
+      }
+
+      for (const q of leftover) {
+        if (chosen.length >= count) break;
+        chosen.push(q);
+      }
+
+      return chosen;
+    }
+
+    function pickFromCategoryPool(pool, count, seen) {
+      const target = Math.min(count, pool.length);
+      if (target <= 0) return [];
+      const unseen = pool.filter(q => !seen.has(q.id));
+
+      if (unseen.length >= target) {
+        const picked = selectDiverse(unseen, target);
+        picked.forEach(q => seen.add(q.id));
+        return picked;
+      }
+
+      // Reset solo di questa categoria, senza toccare la cronologia delle altre
+      const firstPart = shuffleCopy(unseen);
+      pool.forEach(q => seen.delete(q.id));
+      const usedIds = new Set(firstPart.map(q => q.id));
+      const usedVisuals = new Set(firstPart.map(getVisualKey).filter(Boolean));
+      const remainder = pool.filter(q => !usedIds.has(q.id));
+      const secondPart = selectDiverse(remainder, target - firstPart.length, usedVisuals);
+      const picked = [...firstPart, ...secondPart];
+      picked.forEach(q => seen.add(q.id));
+      return picked;
+    }
+
+    function shuffleMixedCategories(questions) {
+      const countAdj = (arr) => {
+        let adj = 0;
+        for (let i = 1; i < arr.length; i++) {
+          if (arr[i].type === arr[i - 1].type) adj++;
+        }
+        return adj;
+      };
+
+      let best = shuffleCopy(questions);
+      let bestAdj = countAdj(best);
+      if (bestAdj === 0) return best;
+
+      for (let attempt = 1; attempt < 200; attempt++) {
+        const candidate = shuffleCopy(questions);
+        const adj = countAdj(candidate);
+        if (adj === 0) return candidate;
+        if (adj < bestAdj) {
+          best = candidate;
+          bestAdj = adj;
+        }
+      }
+
+      return best;
+    }
+
     function pickRandom10() {
       const validIds = new Set(QUESTION_BANK.map(q => q.id));
       let seen = loadSeenQuestionIds();
       // Rimuove eventuali ID obsoleti dopo modifiche a questions.js
       seen = new Set([...seen].filter(id => validIds.has(id)));
 
-      const unseen = QUESTION_BANK.filter(q => !seen.has(q.id));
-      let picked = [];
-
-      if (unseen.length >= 10) {
-        picked = shuffleCopy(unseen).slice(0, 10);
-        picked.forEach(q => seen.add(q.id));
-      } else if (unseen.length > 0) {
-        const firstPart = shuffleCopy(unseen);
-        const usedIds = new Set(firstPart.map(q => q.id));
-        const remainderPool = shuffleCopy(QUESTION_BANK.filter(q => !usedIds.has(q.id)));
-        const secondPart = remainderPool.slice(0, 10 - firstPart.length);
-        picked = [...firstPart, ...secondPart];
-        seen = new Set(picked.map(q => q.id));
-      } else {
-        picked = shuffleCopy(QUESTION_BANK).slice(0, 10);
-        seen = new Set(picked.map(q => q.id));
+      const picked = [];
+      for (const { type, count } of GAME_CATEGORY_QUOTAS) {
+        picked.push(...pickFromCategoryPool(POOLS_BY_TYPE[type], count, seen));
       }
 
       saveSeenQuestionIds(seen);
-      return picked;
+      return shuffleMixedCategories(picked);
     }
 
     function clearAnswerStates() {
@@ -2806,6 +2896,9 @@
     });
 
     // Avvio (parte dalla Landing Page con musica continua pronta)
+    document.querySelectorAll('[data-app-version]').forEach(el => {
+      el.textContent = `Versione ${APP_VERSION}`;
+    });
     initBgMusicSource();
     syncAllAudioUI();
     syncLandingMenu();

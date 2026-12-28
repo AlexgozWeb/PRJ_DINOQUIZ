@@ -4,7 +4,7 @@ Mini web app educativa statica pensata per bambini di 3–4 anni, con zero dipen
 
 ## Caratteristiche
 - **Landing page iniziale** con logo **Dino Quiz!** e menu (`Nuova partita`, `Opzioni`, `Crediti` — *Creato da AlexgozWeb*). Quando si torna al menu durante una partita compare anche **Riprendi partita**.
-- **3 tipi di quiz e 320 domande uniche** (`#001`–`#320`), pescate **senza ripetizioni tra una partita e l'altra**:
+- **3 tipi di quiz e 320 domande uniche** (`#001`–`#320`), con **ogni partita sempre composta da 3 numeriche (1–10) + 4 SÌ/NO + 3 Sinistra/Destra**, mischiate in ordine casuale non sequenziale e pescate **senza ripetizioni per categoria tra una partita e l'altra**:
   - **130 domande numeriche** (`1–10` su 13 soggetti).
   - **170 domande SÌ / NO** su 12 scene cartoon `.webp`.
   - **20 domande Sinistra / Destra** (dinosauro al centro + 2 scelte ai lati con frecce `⬅️ SINISTRA` e `➡️ DESTRA`).
